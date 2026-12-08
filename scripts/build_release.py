@@ -144,15 +144,26 @@ def sha256_file(path: Path) -> str:
     return digest.hexdigest()
 
 
+_PRECOMPRESSED_EXTS = {
+    ".png", ".jpg", ".jpeg", ".avif", ".webp",
+    ".ogg", ".mp3", ".flac", ".otf", ".ttf", ".zip", ".gz", ".7z",
+}
+
+
 def zip_directory(src_dir: Path, zip_path: Path, *, prefix: str = "") -> None:
     zip_path.parent.mkdir(parents=True, exist_ok=True)
-    with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as zf:
+    with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=1) as zf:
         for file_path in sorted(src_dir.rglob("*")):
             if not file_path.is_file():
                 continue
             rel = file_path.relative_to(src_dir).as_posix()
             arcname = f"{prefix.rstrip('/')}/{rel}" if prefix else rel
-            zf.write(file_path, arcname=arcname)
+            compress_type = (
+                zipfile.ZIP_STORED
+                if file_path.suffix.lower() in _PRECOMPRESSED_EXTS
+                else zipfile.ZIP_DEFLATED
+            )
+            zf.write(file_path, arcname=arcname, compress_type=compress_type)
 
 
 def copy_tree_overlay(src_dir: Path, dst_dir: Path, *, exclude_names: set[str] | None = None) -> int:
