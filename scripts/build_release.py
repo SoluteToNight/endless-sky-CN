@@ -171,11 +171,23 @@ def copy_tree_overlay(src_dir: Path, dst_dir: Path, *, exclude_names: set[str] |
     return count
 
 
-def extract_game_version_for_plugin(upstream_ref: str, version_label: str) -> str:
+def extract_game_version_for_plugin(
+    upstream_ref: str,
+    version_label: str,
+    upstream_sha: str | None = None,
+) -> str:
     for candidate in (upstream_ref, version_label):
         m = re.search(r"(\d+\.\d+\.\d+)", candidate)
         if m:
             return m.group(1)
+    ref = upstream_sha or upstream_ref
+    try:
+        cmake_text = read_git_file(ref, "CMakeLists.txt").decode("utf-8", errors="replace")
+        m = re.search(r'project\("Endless Sky"\s+VERSION\s+(\d+\.\d+\.\d+)', cmake_text)
+        if m:
+            return m.group(1)
+    except SystemExit:
+        pass
     return "0.11.4"
 
 
@@ -199,10 +211,11 @@ def build_plugin_zip(
     *,
     release_tag: str,
     upstream_ref: str,
+    upstream_sha: str | None = None,
     version_label: str,
     copyright_file: Path,
 ) -> None:
-    game_ver = extract_game_version_for_plugin(upstream_ref, version_label)
+    game_ver = extract_game_version_for_plugin(upstream_ref, version_label, upstream_sha=upstream_sha)
     plugin_txt = (
         'name "Endless Sky 简体中文汉化包 (zh-CN)"\n'
         'about "Endless Sky 简体中文数据译文插件包（由 AgenticRemis 按对应上游版本精确对齐导出）。"\n'
@@ -504,7 +517,7 @@ def main() -> None:
 
     try:
         if not args.skip_build:
-            worktree_root = Path.home() / ".codex" / "worktrees"
+            worktree_root = REPO_ROOT / ".release-worktrees"
             worktree_root.mkdir(parents=True, exist_ok=True)
             safe_wt_name = re.sub(r"[^A-Za-z0-9._-]+", "_", args.release_tag)
             checkout_parent = Path(tempfile.mkdtemp(prefix=f"es-release-{safe_wt_name}-", dir=worktree_root))
@@ -542,6 +555,7 @@ def main() -> None:
             plugin_zip,
             release_tag=args.release_tag,
             upstream_ref=args.upstream_ref,
+            upstream_sha=upstream_sha,
             version_label=ver,
             copyright_file=copyright_src,
         )

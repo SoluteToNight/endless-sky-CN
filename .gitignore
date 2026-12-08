@@ -75,6 +75,8 @@ CMakeUserPresets.json
 /scripts/.injected_files
 /scripts/.injected_state.json
 /scripts/.injected_state.tmp
+/releases/
+/.release-worktrees/
 
 # static code analysis
 /.scannerwork
