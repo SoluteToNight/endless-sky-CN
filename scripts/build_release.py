@@ -249,6 +249,18 @@ def build_plugin_zip(
     plugin_zip.parent.mkdir(parents=True, exist_ok=True)
     root_folder = "endless-sky-zh-CN"
     with zipfile.ZipFile(plugin_zip, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as zf:
+        # Endless Sky's ZipFile::Exists() checks unzLocateFile(..., "dir/") for plugin detection,
+        # so explicit directory entries are required for unextracted .zip plugin loading.
+        written_dirs: set[str] = set()
+
+        def ensure_dir(dir_arcname: str) -> None:
+            arc = dir_arcname.rstrip("/") + "/"
+            if arc not in written_dirs:
+                zf.writestr(zipfile.ZipInfo(arc), b"")
+                written_dirs.add(arc)
+
+        ensure_dir(root_folder)
+        ensure_dir(f"{root_folder}/data")
         zf.writestr(f"{root_folder}/plugin.txt", plugin_txt.encode("utf-8"))
         zf.writestr(f"{root_folder}/README.md", readme_md.encode("utf-8"))
         if copyright_file.is_file():
@@ -260,6 +272,11 @@ def build_plugin_zip(
             if rel == "release_package_manifest.json":
                 zf.write(file_path, arcname=f"{root_folder}/{rel}")
             else:
+                parts = rel.split("/")[:-1]
+                cur = f"{root_folder}/data"
+                for part in parts:
+                    cur = f"{cur}/{part}"
+                    ensure_dir(cur)
                 zf.write(file_path, arcname=f"{root_folder}/data/{rel}")
 
 
