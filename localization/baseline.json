@@ -81,7 +81,7 @@
     "localization/zh_ui/ratings.txt": "6aae80dea0237898a27e89d4f51380b9dc18d7a443cff897a50e602bc1e7d04f",
     "localization/zh_ui/swizzles.txt": "c7569e2c031d86a3157f905d78a3b242d978d9f1da913ed0e9e5551228f18b2c",
     "localization/zh_ui/tooltips.txt": "aeebdcf7149810a4605c850b9d64ba31d496b3ca13ad4c8708648759c82fe5f3",
-    "localization/hardcoded_zh.json": "255c3d4da98afcb08db1a10b95d6d7ccb24ef753e3f51ea7a45f9586e1dbd6b0",
-    "scripts/inject_hardcoded.py": "59aa33abe607cdc09a1053b2015dba29e8f1491b7e80f8c47e092456cbe66f94"
+    "localization/hardcoded_zh.json": "aac092fb946ac6a471853350a383ab026e73b1c677272e19f0963d90a14143cf",
+    "scripts/inject_hardcoded.py": "9731237fe7870dda8617281a67d4e383a5488943c076638453efbb35ee5f8d27"
   }
 }
