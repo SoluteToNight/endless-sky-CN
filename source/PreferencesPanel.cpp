@@ -22,6 +22,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "Files.h"
 #include "text/Font.h"
 #include "text/FontSet.h"
+#include "text/DisplayLabel.h"
 #include "GameData.h"
 #include "Information.h"
 #include "Interface.h"
@@ -788,7 +789,7 @@ void PreferencesPanel::DrawSettings()
 			isCategory = false;
 			table.DrawGap(10);
 			table.DrawUnderline(medium);
-			table.Draw(setting, bright);
+			table.Draw(CjkDisplay::Label(setting), bright);
 			table.Advance();
 			table.DrawGap(5);
 			continue;
@@ -807,7 +808,7 @@ void PreferencesPanel::DrawSettings()
 		}
 		else if(setting == selectedItem)
 		{
-			auto width = FontSet::Get(14).Width(displayName);
+			auto width = FontSet::Get(14).Width(CjkDisplay::Label(displayName));
 			table.SetHighlight(-120, width - 110);
 			table.DrawHighlight(back);
 		}
@@ -815,8 +816,8 @@ void PreferencesPanel::DrawSettings()
 		// Get the text for this setting. Setting "isOn"
 		// draws the setting "bright" (i.e. the setting is active).
 		auto [text, isOn] = Preferences::DisplayValue(setting);
-		table.Draw(displayName, isOn ? medium : dim);
-		table.Draw(text, isOn ? bright : medium);
+		table.Draw(CjkDisplay::Label(displayName), isOn ? medium : dim);
+		table.Draw(CjkDisplay::Label(text), isOn ? bright : medium);
 	}
 
 	// Sync the currently selected item after the preferences map has been populated.
