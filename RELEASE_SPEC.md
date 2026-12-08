@@ -30,9 +30,10 @@
 ### 2.1 分支模型
 ```text
 master                     ← 纯上游镜像（fast-forward 同步 upstream/master）
-feature/cjk-localization   ← 滚动汉化主线（定期 rebase 到最新 master）
-release/v<X.Y.Z>-cn        ← 历史/正式稳定版维护分支（基于上游 tag v<X.Y.Z> 移植 CJK + 对齐 localization/）
+feature/cjk-localization   ← 滚动汉化主线（持续向前维护，定期同步上游 master，直接打发版 Tag）
 ```
+
+> **历史版本说明**：`v0.11.0-cn` 至 `v0.11.4-cn` 为一次性历史补发，以**附注 Tag** 永久锚定对应移植提交，不保留常驻 `release/*` 分支。未来上游发布新版本（如 `v0.11.5`）时，直接在 `feature/cjk-localization` 对齐该上游 Tag 的提交上打 `v0.11.5-cn` Tag；若极少数情况下需对已封版旧 Tag 发热修，临时从该 Tag 切出分支修完打 `v<X.Y.Z>-cn.<rev>` Tag 后删除临时分支。
 
 ### 2.2 Git Tag 与 GitHub Release 命名
 | 发布通道 | Git Tag | Release 类型 | 产物版本标识 `<ver>` | 说明 |
@@ -96,7 +97,7 @@ dependencies
    - 将目标 `--build-ref` 中的 `localization/zh_ui/*.txt` 覆盖到导出树的 `_ui/`；
    - 打包 `EndlessSky-<ver>-zh-CN-data.zip` 与 `EndlessSky-<ver>-zh-CN-plugin.zip`。
 4. **隔离 Worktree 双变体编译与打包**：
-   - 使用 `git worktree add --detach` 在 `~/.codex/worktrees/` 下创建带本次发布标识的独立目录，检出 `--build-ref`；
+   - 使用 `git worktree add --detach` 在仓库 `.release-worktrees/`（已加入 `.gitignore`）下创建带本次发布标识的独立目录，检出 `--build-ref`；
    - 将中文译文树叠加到该临时 worktree 的 `data/`（保证 `cmake --install` 与 `cpack` 打包出的安装程序均内含完整中文 `data/`）；
    - **Clean 变体**：配置（可复用主仓库 `build/mingw` vcpkg 依赖缓存）→ 编译 → `cmake --install` → 打包 `-win64-clean.zip` → `cpack -G NSIS` 生成 `-win64-clean-setup.exe`；
    - **Hardcoded 变体**：运行 `scripts/inject_hardcoded.py --report-json ...`（`try/finally --restore` 保护）→ 增量编译（仅重编被注入的少数 `.cpp`）→ `cmake --install` → 打包 `-win64-hardcoded.zip` → `cpack -G NSIS` 生成 `-win64-hardcoded-setup.exe`；
@@ -113,27 +114,27 @@ dependencies
 ### 5.1 本地构建滚动最新 Commit 版（`continuous-cn`）
 ```powershell
 # 仅本地出包验收（不推送 GitHub）
-./scripts/release.ps1 -BuildRef release/continuous-cn -UpstreamRef 8d2a587513f1013887064d196c4fde668b51b98c -ReleaseTag continuous-cn -VersionLabel continuous -Prerelease
+./scripts/release.ps1 -BuildRef feature/cjk-localization -UpstreamRef master -ReleaseTag continuous-cn -VersionLabel continuous -Prerelease
 
 # 验收无误后推送至 GitHub Release（草稿或正式）
-./scripts/release.ps1 -BuildRef release/continuous-cn -UpstreamRef 8d2a587513f1013887064d196c4fde668b51b98c -ReleaseTag continuous-cn -VersionLabel continuous -Prerelease -Publish
+./scripts/release.ps1 -BuildRef feature/cjk-localization -UpstreamRef master -ReleaseTag continuous-cn -VersionLabel continuous -Prerelease -Publish
 ```
 
 ### 5.2 本地构建某个正式稳定版（例如 `v0.11.4`）
 ```powershell
-# 前提：已存在基于上游 v0.11.4 的汉化维护分支 release/v0.11.4-cn
-./scripts/release.ps1 -BuildRef release/v0.11.4-cn -UpstreamRef v0.11.4 -ReleaseTag v0.11.4-cn -VersionLabel v0.11.4
+# 历史一次性补发版直接以对应 Release Tag 作为 BuildRef
+./scripts/release.ps1 -BuildRef v0.11.4-cn -UpstreamRef v0.11.4 -ReleaseTag v0.11.4-cn -VersionLabel v0.11.4
 
 # 附带自动推送 Release（先以 Draft 发布确认后公开）
-./scripts/release.ps1 -BuildRef release/v0.11.4-cn -UpstreamRef v0.11.4 -ReleaseTag v0.11.4-cn -VersionLabel v0.11.4 -Publish -Draft
+./scripts/release.ps1 -BuildRef v0.11.4-cn -UpstreamRef v0.11.4 -ReleaseTag v0.11.4-cn -VersionLabel v0.11.4 -Publish -Draft
 ```
 
 ### 5.3 仅导出纯译文包与插件包（跳过 C++ 编译，数秒完成）
 ```powershell
-./scripts/release.ps1 -BuildRef release/v0.11.4-cn -UpstreamRef v0.11.4 -ReleaseTag v0.11.4-cn -VersionLabel v0.11.4 -SkipBuild
+./scripts/release.ps1 -BuildRef v0.11.4-cn -UpstreamRef v0.11.4 -ReleaseTag v0.11.4-cn -VersionLabel v0.11.4 -SkipBuild
 ```
 
-每个历史维护分支都从同名上游 tag 建立，包含已移植的 CJK 渲染器和对应译文基线。常规修订从维护分支继续提交。滚动版更新时将最新上游提交合入现有 CJK 基线，重新核对 `_ui`、整行映射及清单中的完整 SHA。上游新增预发布或正式版时，再建立相应维护分支。
+仓库仅常驻 `master` 与 `feature/cjk-localization` 两条分支。`v0.11.0-cn`–`v0.11.4-cn` 为一次性补发附注 Tag，未来仅沿 `feature/cjk-localization` 向前维护新版本并在对齐提交上直接打 `v<X.Y.Z>-cn` Tag。
 
 ---
 

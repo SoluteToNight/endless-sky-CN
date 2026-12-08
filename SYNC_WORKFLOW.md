@@ -134,8 +134,11 @@ python scripts/inject_hardcoded.py --restore
 
 ### 汉化映射表格式
 
-映射表位于仓库之外：`../es_translation/hardcoded_zh.json`，**不受 git 管理**，需手工维护。
-它按**整行**匹配，每条的 `line` 与 `zh` 都是完整源码行，注入时整行替换：
+映射表与 UI 译文已纳入本仓库统一版本管理，位于 `localization/` 目录（**不在 `data/` 下，避免被游戏引擎重复加载**）：
+- `localization/hardcoded_zh.json`：硬编码 C++ 整行汉化映射（按版本对齐）
+- `localization/zh_ui/`：`_ui/*.txt` 中文 UI 译文（打包/发布时覆盖到 `data/_ui/`）
+
+`localization/hardcoded_zh.json` 按**整行**匹配，每条的 `line` 与 `zh` 都是完整源码行，注入时整行替换：
 
 ```json
 {
