@@ -22,6 +22,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "Depreciation.h"
 #include "shader/FillShader.h"
 #include "text/Format.h"
+#include "text/DisplayLabel.h"
 #include "GameData.h"
 #include "Outfit.h"
 #include "PlayerInfo.h"
@@ -118,7 +119,7 @@ void ShipInfoDisplay::DrawAttributes(const Point &topLeft, const bool sale) cons
 	for(unsigned i = 0; i < tableLabels.size(); ++i)
 	{
 		CheckHover(table, tableLabels[i]);
-		table.Draw(tableLabels[i], labelColor);
+		table.Draw(CjkDisplay::Label(tableLabels[i]), labelColor);
 		table.Draw(energyTable[i], valueColor);
 		table.Draw(heatTable[i], valueColor);
 	}
