@@ -1,0 +1,199 @@
+{
+  "schema": 1,
+  "upstream_ref": "v0.11.2",
+  "upstream_commit": "3b92d7944523ec8d040d39f0f44bc831e33a59f6",
+  "ui_coverage": {
+    "flight checks.txt": {
+      "display_tokens": 10,
+      "translated_tokens": 10
+    },
+    "help.txt": {
+      "display_tokens": 119,
+      "translated_tokens": 113
+    },
+    "interfaces.txt": {
+      "display_tokens": 228,
+      "translated_tokens": 225
+    },
+    "landing messages.txt": {
+      "display_tokens": 8,
+      "translated_tokens": 8
+    },
+    "messages.txt": {
+      "display_tokens": 26,
+      "translated_tokens": 26
+    },
+    "ratings.txt": {
+      "display_tokens": 42,
+      "translated_tokens": 42
+    },
+    "swizzles.txt": {
+      "display_tokens": 0,
+      "translated_tokens": 0
+    },
+    "tooltips.txt": {
+      "display_tokens": 628,
+      "translated_tokens": 628
+    }
+  },
+  "hardcoded_port": {
+    "display_at_draw": 137,
+    "exact": 504,
+    "reviewed_variant": 18,
+    "display_call_changed": 26,
+    "ui_data": 5,
+    "map_legend_moved": 20,
+    "no_op": 2,
+    "unresolved": 13,
+    "indentation": 1,
+    "reviewed_replacements": 23,
+    "display_labels_for_version": 248
+  },
+  "unmatched_donor_rows": [
+    {
+      "row": 511,
+      "file": "source/text/Format.h",
+      "line": "result += \" and \" + std::to_string(remaining) + \" more.\";",
+      "upstream_evidence": {
+        "same_literals": [
+          "return result + \" and \" + toString(*it);"
+        ],
+        "similar": []
+      }
+    },
+    {
+      "row": 516,
+      "file": "source/BoardingPanel.cpp",
+      "line": "AddMessage(\"Illegal outfits can attract heavy penalties.\");",
+      "upstream_evidence": {
+        "same_literals": [],
+        "similar": []
+      }
+    },
+    {
+      "row": 517,
+      "file": "source/BoardingPanel.cpp",
+      "line": "AddMessage(\"You may wish to avoid law enforcement!\");",
+      "upstream_evidence": {
+        "same_literals": [],
+        "similar": []
+      }
+    },
+    {
+      "row": 579,
+      "file": "source/OutfitterPanel.cpp",
+      "line": "errors.push_back(TonsFree(cargoNeeded, cargoSpace, \"cargo space\"));",
+      "upstream_evidence": {
+        "same_literals": [
+          "+ Format::CargoString(freeCargo, \"cargo space\") + \" free.\"};"
+        ],
+        "similar": []
+      }
+    },
+    {
+      "row": 626,
+      "file": "source/OutfitterPanel.cpp",
+      "line": "message += \"'s largest cargo hold only has \" + Format::CargoString(largestHold, \"cargo space\") + \".\";",
+      "upstream_evidence": {
+        "same_literals": [
+          "\"You don't have any \" + selectedOutfit->PluralName() + \" in cargo to \" + actionName + \".\"};",
+          "\"You don't have any \" + selectedOutfit->PluralName() + \" in storage to \" + actionName + \".\"};",
+          "\"You don't have any \" + selectedOutfit->PluralName() + \" to \" + actionName + \".\"};",
+          "+ Format::CargoString(freeCargo, \"cargo space\") + \" free.\"};",
+          "message += \" It will cost \" + Format::CreditString(cost) + \".\";",
+          "return \"You cannot place licenses into \" + LocationName(toLocation) + \".\";"
+        ],
+        "similar": []
+      }
+    },
+    {
+      "row": 652,
+      "file": "source/GamerulesPanel.cpp",
+      "line": "string message = \"Set the minimum system arrival distance when the arrival distance is based on the \"",
+      "upstream_evidence": {
+        "same_literals": [],
+        "similar": [
+          "string message = \"Set the minimum system arrival distance. (Any decimal value.)\";"
+        ]
+      }
+    },
+    {
+      "row": 653,
+      "file": "source/GamerulesPanel.cpp",
+      "line": "\"habitable distance of the system. (Decimal value greater than or equal to 0.)\";",
+      "upstream_evidence": {
+        "same_literals": [],
+        "similar": []
+      }
+    },
+    {
+      "row": 654,
+      "file": "source/GamerulesPanel.cpp",
+      "line": "string message = \"Set the maximum system arrival distance when the arrival distance is based on the \"",
+      "upstream_evidence": {
+        "same_literals": [],
+        "similar": [
+          "string message = \"Set the minimum system arrival distance. (Any decimal value.)\";"
+        ]
+      }
+    },
+    {
+      "row": 683,
+      "file": "source/AI.cpp",
+      "line": "message += \" \" + to_string(badlyDamaged) + \" badly damaged \"",
+      "upstream_evidence": {
+        "same_literals": [],
+        "similar": []
+      }
+    },
+    {
+      "row": 684,
+      "file": "source/AI.cpp",
+      "line": "+ (badlyDamaged == 1 ? \"ship has\" : \"ships have\") + \" been forced to deploy.\";",
+      "upstream_evidence": {
+        "same_literals": [],
+        "similar": []
+      }
+    },
+    {
+      "row": 685,
+      "file": "source/AI.cpp",
+      "line": "message += \" Deployed ships will remain in combat until manually recalled.\";",
+      "upstream_evidence": {
+        "same_literals": [],
+        "similar": []
+      }
+    },
+    {
+      "row": 686,
+      "file": "source/AI.cpp",
+      "line": "message += \" \" + to_string(badlyDamaged) + \" badly damaged \"",
+      "upstream_evidence": {
+        "same_literals": [],
+        "similar": []
+      }
+    },
+    {
+      "row": 687,
+      "file": "source/AI.cpp",
+      "line": "+ (badlyDamaged == 1 ? \"ship\" : \"ships\") + \" will remain docked until repaired.\";",
+      "upstream_evidence": {
+        "same_literals": [],
+        "similar": []
+      }
+    }
+  ],
+  "sha256": {
+    "localization/zh_ui/display labels.txt": "2cf2c5426a97c19d2d28b294890da8c2ab49837e56dde1c888adf2b67c214d9a",
+    "localization/zh_ui/flight checks.txt": "39fa72fc2b3f711b70458bff368618c45c09d86dba6758e8ce35b2492a668ade",
+    "localization/zh_ui/help.txt": "73647f2b6b5aa28314ea50d73000a5175136ffd09f11730eea4179350a8b6c03",
+    "localization/zh_ui/interfaces.txt": "39920a04ba26e8a891a0f347dcc9d20625d8029d871f6619c784127b0eacddfa",
+    "localization/zh_ui/landing messages.txt": "33768672191d0a78db9ec247cdc2a85ee4af56bd1d02c0cb702d47edda42f6a5",
+    "localization/zh_ui/messages.txt": "26ebe0fab0cf337de2f07e9bd6a52548b24125a9f3268d58454b156347d371c2",
+    "localization/zh_ui/ratings.txt": "6aae80dea0237898a27e89d4f51380b9dc18d7a443cff897a50e602bc1e7d04f",
+    "localization/zh_ui/swizzles.txt": "c7569e2c031d86a3157f905d78a3b242d978d9f1da913ed0e9e5551228f18b2c",
+    "localization/zh_ui/tooltips.txt": "07e6b93837f8da0308a0d7f6d943efa7d0a46e690dd9891821702ea3a9d0707b",
+    "localization/hardcoded_zh.json": "a6a8123a6cc67c01f876a9d7ab87f37724ee7bc0ccbecd822975feb770783878",
+    "scripts/inject_hardcoded.py": "59aa33abe607cdc09a1053b2015dba29e8f1491b7e80f8c47e092456cbe66f94"
+  }
+}
