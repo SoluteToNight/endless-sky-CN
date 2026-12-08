@@ -21,6 +21,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "text/Font.h"
 #include "text/FontSet.h"
 #include "text/Format.h"
+#include "text/DisplayLabel.h"
 #include "GameData.h"
 #include "Gamerules.h"
 #include "Information.h"
@@ -467,7 +468,7 @@ void GamerulesPanel::DrawGamerules()
 			isCategory = false;
 			table.DrawGap(10);
 			table.DrawUnderline(medium);
-			table.Draw(gamerule, bright);
+			table.Draw(CjkDisplay::Label(gamerule), bright);
 			table.Advance();
 			table.DrawGap(5);
 			continue;
@@ -617,13 +618,13 @@ void GamerulesPanel::DrawGamerules()
 		}
 		else if(gamerule == selectedItem)
 		{
-			auto width = FontSet::Get(14).Width(gamerule);
+			auto width = FontSet::Get(14).Width(CjkDisplay::Label(gamerule));
 			table.SetHighlight(-120, width - 110);
 			table.DrawHighlight(back);
 		}
 
-		table.Draw(gamerule, isOn ? medium : dim);
-		table.Draw(text, isOn ? bright : medium);
+		table.Draw(CjkDisplay::Label(gamerule), isOn ? medium : dim);
+		table.Draw(CjkDisplay::Label(text), isOn ? bright : medium);
 	}
 
 	// Sync the currently selected item after the gamerules map has been populated.
