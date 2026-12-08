@@ -39,15 +39,15 @@
   "hardcoded_port": {
     "display_at_draw": 137,
     "exact": 413,
-    "reviewed_variant": 31,
+    "reviewed_variant": 34,
     "indentation": 11,
     "display_call_changed": 35,
-    "unresolved": 68,
+    "unresolved": 65,
     "ui_data": 5,
     "identical-expression": 4,
     "map_legend_moved": 20,
     "no_op": 2,
-    "reviewed_replacements": 35,
+    "reviewed_replacements": 43,
     "display_labels_for_version": 193
   },
   "unmatched_donor_rows": [
@@ -297,35 +297,6 @@
       "upstream_evidence": {
         "same_literals": [],
         "similar": []
-      }
-    },
-    {
-      "row": 461,
-      "file": "source/HailPanel.cpp",
-      "line": "message += \"This act may hurt your reputation severely with the \" + gov->DisplayName() + \" government. \";",
-      "upstream_evidence": {
-        "same_literals": [],
-        "similar": []
-      }
-    },
-    {
-      "row": 462,
-      "file": "source/HailPanel.cpp",
-      "line": "message += \"Do you want to proceed?\";",
-      "upstream_evidence": {
-        "same_literals": [],
-        "similar": []
-      }
-    },
-    {
-      "row": 484,
-      "file": "source/TradingPanel.cpp",
-      "line": "str += \"minables.\";",
-      "upstream_evidence": {
-        "same_literals": [],
-        "similar": [
-          "str += \"outfits.\";"
-        ]
       }
     },
     {
@@ -711,7 +682,7 @@
     "localization/zh_ui/ratings.txt": "6aae80dea0237898a27e89d4f51380b9dc18d7a443cff897a50e602bc1e7d04f",
     "localization/zh_ui/swizzles.txt": "c7569e2c031d86a3157f905d78a3b242d978d9f1da913ed0e9e5551228f18b2c",
     "localization/zh_ui/tooltips.txt": "a86e02f71b1990646e2e5c900119d0c6fccd5d43758bc8b1c5e8a8746ecb60d8",
-    "localization/hardcoded_zh.json": "13b24bed0cb7bdb697c9cbb9986ab8355525b2e9d74d9c460508f2a13b7fc2b1",
+    "localization/hardcoded_zh.json": "e8d5d5ce79e6bafbb33b457bc712cf3f19949918c5e89dd37d82c7da1a691b89",
     "scripts/inject_hardcoded.py": "9731237fe7870dda8617281a67d4e383a5488943c076638453efbb35ee5f8d27"
   }
 }
