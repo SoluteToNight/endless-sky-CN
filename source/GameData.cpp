@@ -254,8 +254,10 @@ void GameData::LoadShaders()
 	BatchShader::Init();
 	RenderBuffer::Init();
 
-	FontSet::Add(Files::Images() / "font/ubuntu14r.png", 14);
-	FontSet::Add(Files::Images() / "font/ubuntu18r.png", 18);
+	const vector<filesystem::path> fontPaths = {Files::Data() / "Ubuntu-Regular.ttf",
+		Files::Data() / "SourceHanSansCN-Regular.otf"};
+	FontSet::Add(fontPaths, 14);
+	FontSet::Add(fontPaths, 18);
 
 	background.Init(16384, 4096);
 }
