@@ -20,6 +20,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "shader/FillShader.h"
 #include "text/FontSet.h"
 #include "text/Format.h"
+#include "text/DisplayLabel.h"
 #include "GameData.h"
 #include "Rectangle.h"
 #include "Screen.h"
@@ -173,7 +174,7 @@ Point ItemInfoDisplay::Draw(Point point, const vector<string> &labels, const vec
 		}
 
 		CheckHover(table, labels[i]);
-		table.Draw(labels[i], values[i].empty() ? valueColor : labelColor);
+		table.Draw(CjkDisplay::Label(labels[i]), values[i].empty() ? valueColor : labelColor);
 		table.Draw(values[i], valueColor);
 	}
 	return table.GetPoint();
