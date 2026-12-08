@@ -1,0 +1,2196 @@
+# Copyright (c) 2016 by Michael Zahniser
+#
+# Endless Sky is free software: you can redistribute it and/or modify it under the
+# terms of the GNU General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+#
+# Endless Sky is distributed in the hope that it will be useful, but WITHOUT ANY
+# WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+# PARTICULAR PURPOSE. See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along with
+# this program. If not, see <https://www.gnu.org/licenses/>.
+
+# Fleet management:
+tip "parked"
+	`（停泊）`
+
+
+# Ship tooltips:
+
+## Ship info:
+tip "ship: model:"
+	`这艘飞船的型号。`
+
+tip "ship: category:"
+	`这艘飞船所属的型号类别。`
+
+tip "ship: license:"
+	`购买这艘飞船所需的执照。`
+	`执照可以单独购买，也可通过完成某些任务取得。`
+
+tip "ship: This ship will sell for:"
+	`这艘飞船的价值明细。`
+
+tip "ship: empty hull:"
+	`卸下全部装备后，空船的出售价格。`
+
+tip "ship:   + outfits:"
+	`这艘飞船所有装备的出售总价。`
+
+tip "ship: cost:"
+	`这艘飞船的总价值，单位为信用点。`
+	`物品的价值会随时间折旧。如果你今天卖过二手物品，当天仍可原价买回。`
+
+tip "ship: rewiring cost:"
+	`为这艘飞船重布线路的费用。完成后可解锁所有系统。`
+
+tip "ship: fleet cost:"
+	`此船占用的舰队容量。旗舰与停泊护航舰不计。着陆可超容量，但超容量无法离港。`
+
+tip "ship: shields:"
+	`护盾总强度。`
+	`大多数武器要在护盾耗尽后才能伤及船体。护盾消失后，热量伤害等武器效果会更加严重。`
+
+tip "ship: shields (charge):"
+	`总护盾强度及每秒恢复率`
+	`大多数武器要在护盾耗尽后才能伤及船体。护盾消失后，热量伤害等武器效果会更加严重。`
+
+tip "ship: hull:"
+	`船体总强度。`
+	`船体越坚固的飞船，失去行动能力前可承受的损伤占总强度的比例越高。最小的飞船约在剩余 45% 船体时失去行动能力，大型飞船则接近 10%。`
+
+tip "ship: hull (repair):"
+	`船体总强度及每秒维修量。`
+	`船体越坚固的飞船，失去行动能力前可承受的损伤占总强度的比例越高。最小的飞船约在剩余 45% 船体时失去行动能力，大型飞船则接近 10%。`
+
+tip "ship: disabled at:"
+	`当船体完整度低于此值时，飞船会失去行动能力。失去行动能力的飞船无法运作，可由其他飞船协助，也可被登舰洗劫或俘获。`
+	`船体越坚固的飞船，失去行动能力前可承受的损伤占总强度的比例越高。最小的飞船约在剩余 45% 船体时失去行动能力，大型飞船则接近 10%。`
+
+tip "ship: mass:"
+	`质量，以吨为单位。`
+	`发动机相同时，飞船质量越大，转向和加速越慢，过热前能承受的最高热量也越高。`
+
+tip "ship: mass with no cargo:"
+	`飞船不载货物和战斗机时的质量。`
+	`发动机相同时，飞船质量越大，转向和加速越慢，过热前能承受的最高热量也越高。`
+
+tip "ship: cargo space:"
+	`此船可携带的货物吨数（商品、任务货物、掠夺装备）。`
+
+tip "ship: required crew / bunks:"
+	`操作该舰所需船员数及可用铺位总数。多余铺位可用于载客或额外船员。`
+
+tip "ship: fuel:"
+	`飞船当前燃料量。一次普通超空间跳跃消耗100燃料。`
+
+tip "ship: fuel capacity:"
+	`这艘飞船可装载的燃料量。一次普通超空间跳跃消耗100燃料。降落在有人居住的星球时会免费补充燃料。`
+
+tip "ship: movement:"
+	`加速与转向速度。`
+
+tip "ship: movement (full - no cargo):"
+	`满载与空载时加速与转向性能对比。`
+
+tip "ship: max speed:"
+	`使用推进器时的最高船速。不包括加力燃烧室效果，除非未安装常规推进器。`
+
+tip "ship: acceleration:"
+	`这艘船加速的快慢。飞船的质量（包括所载货物或战斗机的质量）越大，加速越慢。`
+
+tip "ship:     w/ afterburner:"
+	`同时使用主推进器与加力燃烧室时的移动能力。`
+
+tip "ship:     reversed:"
+	`使用反向推进器时的移动状态。`
+
+tip "ship: turning:"
+	`转向速率，单位：度/秒。飞船质量（包括所载货物或战斗机）越大，转向越慢。`
+
+tip "ship: outfit space free:"
+	`这艘船有大量空间用于装备（包括武器和引擎）。`
+
+tip "ship:     weapon capacity:"
+	`该船可装载的武器吨数。（安装武器时，还需有足够的通用配件空间。）`
+
+tip "ship:     engine capacity:"
+	`本船可装载的引擎吨数。（安装引擎需有足够装备空间。）`
+
+tip "ship: gun ports free:"
+	`舰船可装载的火炮数量。包括多数导弹及直射副武器。`
+
+tip "ship: turret mounts free:"
+	`本舰可安装的炮塔数量。炮塔会朝当前所选目标方向射击，而非像火炮那样直射。`
+
+tip "ship: fighter bays:"
+	`该飞船可搭载的战斗机数量。`
+
+tip "ship: drone bays:"
+	`该舰船可携带的“无人机”类别飞船数量。`
+
+
+## Ship heat and energy summary fields:
+tip "ship: idle:"
+	`飞船闲置时（即不开火、不移动、不使用任何其他系统）每秒产生的能量与热量。`
+
+tip "ship: moving:"
+	`飞船转向和推进时每秒消耗的能量与产生的热量。若已装备加力燃烧室则包含其耗用；若反向推力的耗用高于正向推力，则以反向推力的耗用计入。这是在“闲置”量之外的部分。`
+
+tip "ship: thrusting:"
+	`飞船推进时每秒消耗的能量与产生的热量。这是在“闲置”量之外的部分。`
+
+tip "ship: reversing:"
+	`飞船使用反向推进器时每秒消耗的能量与产生的热量。这是在“闲置”量之外的部分。`
+
+tip "ship: afterburner:"
+	`飞船使用加力燃烧室时每秒消耗的能量与产生的热量。这是在“闲置”量之外的部分。`
+
+tip "ship: turning:"
+	`飞船转向时每秒消耗的能量与产生的热量。这是在“闲置”量之外的部分。`
+
+tip "ship: firing:"
+	`飞船开火所有武器时每秒消耗的能量与产生的热量。这是在“闲置”量之外的部分。请注意，武器在开火瞬间消耗或产生的能量与热量可能高于此值，此处显示的是随时间变化的平均值。`
+
+tip "ship: shields / hull:"
+	`飞船同时为护盾充能并修复船体时每秒消耗的能量与产生的热量。这是在“闲置”量之外的部分。`
+
+tip "ship: repairing hull:"
+	`飞船修复船体时每秒消耗的能量与产生的热量。这是在“闲置”量之外的部分。`
+
+tip "ship: charging shields:"
+	`飞船为护盾充能时每秒消耗的能量与产生的热量。这是在“闲置”量之外的部分。`
+
+tip "ship: net change:"
+	`以上各项每秒消耗的能量与产生的热量之和，代表所有可能的系统同时运行时的最坏情况。`
+
+tip "ship: capacity:"
+	`能量容量允许飞船临时提取超出自身发电量的能量，安装电池可提升此值。`
+	`热量上限是飞船在不会最终过热的前提下所能承受的最高发热量，并受飞船质量影响。若热量的“净变化”数值大于此值，飞船就可能自行过热。单发热量很高的武器即使“净变化”低于热量上限，也可能使你过热。`
+
+tip "ship: surge:"
+	`此船没有能量储存。因此，这是船上任一系统在同一瞬间可提取的最大能量，例如一件武器单发所需的能量。启动所需能量超过此值的系统将无法使用。`
+
+
+## Outfit categories:
+tip "ship: Guns:"
+	`固定式武器（朝飞船指向方向开火），无需弹药。`
+
+tip "ship: Turrets:"
+	`可全向射击并跟踪当前选定目标。`
+
+tip "ship: Secondary Weapons:"
+	`需要弹药（需单独购买）的武器。`
+
+tip "ship: Ammunition:"
+	`作为其他武器的弹药。需对应发射器。`
+
+tip "ship: Systems:"
+	`占用通用空间而非引擎或武器专用空间的设备。`
+
+tip "ship: Power:"
+	`供能或储能的装备。`
+
+tip "ship: Engines:"
+	`推进器与转向系统，影响飞船移动速度。`
+
+tip "ship: Hand to Hand:"
+	`船员用于登船捕获的武器。`
+
+tip "ship: Special:"
+	`无法归入其他类别的装备。`
+
+tip "ship: Unique:"
+	`极其罕见的装备，一旦遗失便无法再次获得。`
+
+
+
+# Outfit tooltips:
+
+## Outfitter labels:
+tip "license:"
+	`购买这件装备所需的执照。`
+	`执照可以单独购买，也可通过完成某些任务取得。`
+
+tip "sells for:"
+	`该装备的出售价（信用点）。装备和飞船随时间贬值（转售价值降低），掠夺品初始即已完全贬值。`
+
+
+## Boolean attributes:
+tip "This outfit is considered an atrocity."
+	`会扫描非法货物的政府，若在太空中发现你携带此物便会攻击你，或在着陆时逮捕你。`
+
+
+## Normal attributes:
+tip "acceleration multiplier:"
+	`按给定倍数修改飞船的加速度。`
+
+tip "active cooling:"
+	`全功率运行时每秒提供的冷却量。主动冷却需要能量，但如果热量较低，则会以较低的冷却速率和能耗运行。冷却量与船体温度成正比，仅当即将过热时达到全功率。`
+
+tip "afterburner energy:"
+	`此加力燃烧室每秒消耗的能量。`
+
+tip "afterburner shields:"
+	`使用此加力燃烧器时，每秒对舰船造成的护盾伤害。`
+
+tip "afterburner hull:"
+	`加力时每秒对船体造成的伤害。`
+
+tip "afterburner fuel:"
+	`加力燃烧室每秒燃料消耗。`
+
+tip "afterburner discharge:"
+	`加力燃烧室发射时每秒护盾放电累积量`
+
+tip "afterburner corrosion:"
+	`开火时每秒积累的船体腐蚀`
+
+tip "afterburner ion:"
+	`启动加力燃烧室时每秒累积的电离量。`
+
+tip "afterburner scramble:"
+	`此加力燃烧器开火时的每秒干扰累积量。`
+
+tip "afterburner leakage:"
+	`启动加力时每秒燃料泄漏累积`
+
+tip "afterburner burn:"
+	`加力燃烧时每秒累积的放热反应`
+
+tip "afterburner slowing:"
+	`使用此加力燃烧室时每秒累积的引擎干扰`
+
+tip "afterburner disruption:"
+	`使用该加力燃烧室时每秒累积的护盾干扰。`
+
+tip "afterburner heat:"
+	`使用该加速器时每秒产生的热量。`
+
+tip "afterburner thrust:"
+	`加力燃烧室推力`
+
+tip "asteroid scan power:"
+	`允许扫描小行星。扫描范围与该项数值的平方根成正比。`
+
+tip "atmosphere scan:"
+	`你的飞船无法执行此类扫描，但此装备可能对某些任务有用。`
+
+tip "automaton:"
+	`有该属性的飞船无需船员即可操作，即使装备了需额外船员的配件。但此状态下不能作为旗舰。`
+
+tip "bunks:"
+	`飞船可容纳的人数（乘客或船员）`
+
+tip "burn protection:"
+	`提供灼烧防护。按给定系数提升飞船在温度显著上升前所能承受的灼烧伤害量。`
+
+tip "burn resistance:"
+	`每秒灼烧伤害抵抗`
+
+tip "burn resistance energy:"
+	`抵抗燃烧伤害时每秒消耗的能量。`
+
+tip "burn resistance fuel:"
+	`抵抗灼烧伤害时每秒燃油消耗`
+
+tip "burn resistance heat:"
+	`抵抗灼烧伤害时每秒产生的热量。`
+
+tip "capture attack:"
+	`攻击捕获敌舰时，提升一名船员的“力量”。每名船员每次只能使用一件武器，但会选用威力最高的。`
+
+tip "capture defense:"
+	`抵御夺船攻击时，提升一名船员的“强度”。每名船员每次只能使用一件武器，但会选用威力最强的装备。`
+
+tip "cargo:"
+	`当前载货量（吨）/ 最大载货量`
+
+tip "cargo scan:"
+	`允许在至多此距离内扫描目标飞船的货物。`
+
+tip "cargo scan power:"
+	`允许扫描目标舰船货物。扫描范围与此值的平方根成正比。`
+
+tip "cargo scan speed:"
+	`决定货舱扫描所需时间。数值越高，扫描越快。`
+
+tip "cargo scan efficiency:"
+	`货舱扫描仪的最大速度与此值的平方根成正比。实际扫描速度受多种因素影响。目标越远或货舱越大，扫描所需时间越长。`
+
+tip "cargo scan opacity:"
+	`增加其他飞船扫描本船货舱所需时间。数值1的效果相当于增加1吨货舱扫描量。`
+
+tip "cargo space:"
+	`这件装备为商品、任务货物和缴获装备增加的货舱空间，以吨为单位。`
+
+tip "cargo space needed:"
+	`此装备占用大量货舱空间。`
+
+tip "cloak:"
+	`该装备可使你的飞船隐形。数值表示完全启动或关闭隐形所需时间。飞船在隐形状态下不能开火，除非拥有相关的“隐形射击”属性。`
+
+tip "cloak by mass:"
+	`此装置能让飞船隐形。数值表示对质量为1000的飞船完全启动或解除隐形所需时间。飞船质量越大，隐形越慢；质量越小，隐形越快。隐形时无法开火，除非有相关“隐形开火”属性。`
+
+tip "cloaking energy:"
+	`隐形时每秒能量消耗。`
+
+tip "cloaking fuel:"
+	`隐身时每秒消耗的燃料。`
+
+tip "cloaking heat:"
+	`隐身时每秒产热。`
+
+tip "cloaking shields:"
+	`隐身时护盾消耗/秒`
+
+tip "cloaking shield delay:"
+	`隐形时无法恢复护盾，护盾恢复延迟随隐形时间增长。`
+
+tip "cloaking hull:"
+	`隐身时每秒船体消耗。`
+
+tip "cloaking repair delay:"
+	`此舰在隐身时无法修复船体，且修复延迟会随隐身时间增加而增长。`
+
+tip "cloak hull protection:"
+	`隐身时船体防护系数。承受船体伤害时能量损失按因子减少。`
+
+tip "cloak shield protection:"
+	`启动隐形时，提供针对护盾伤害武器的防护。按系数提高舰船在失去等量能量前可承受的护盾伤害量。`
+
+tip "cloak phasing:"
+	`隐身时，武器无法命中，直接穿过。`
+
+tip "cloaked firing:"
+	`此装置可让你在隐身时开火，期间会消耗一定隐身值，之后重新隐身。负值表示开火完全不影响隐身。`
+
+tip "cloak hull threshold:"
+	`船体值低于此数值（0到1）时，隐形装置无法运作。`
+
+tip "cooling:"
+	`每秒散热量。内置散热不足时防止过热。`
+
+tip "cooling energy:"
+	`主动冷却全速运转时每秒消耗的能量（因飞船温度接近过热阈值）。`
+
+tip "cooling inefficiency:"
+	`干扰飞船的冷却能力。冷却效率不足为5时，冷却系统仅约75%有效；不足为10时，仅30%有效。`
+
+tip "corrosion protection:"
+	`提供腐蚀防护。按给定倍数增加舰船在承受与无防护船体等量损失前可抵御的腐蚀伤害。`
+
+tip "corrosion resistance:"
+	`每秒抗腐蚀伤害`
+
+tip "corrosion resistance energy:"
+	`抵抗腐蚀伤害时每秒消耗的能量。`
+
+tip "corrosion resistance fuel:"
+	`抵抗腐蚀伤害时每秒消耗的燃料。`
+
+tip "corrosion resistance heat:"
+	`抵抗腐蚀伤害时每秒产生的热量。`
+
+tip "cost:"
+	`这件装备的价格，单位为信用点。`
+	`物品的价值会随时间折旧。如果你今天卖过二手物品，当天仍可原价买回。`
+
+tip "discharge protection:"
+	`提供护盾放电防护，按倍数提高飞船承受放电伤害的阀值，直至护盾损失等同于无防护状态。`
+
+tip "discharge resistance:"
+	`该船每秒可抵抗的护盾放电伤害。`
+
+tip "discharge resistance energy:"
+	`抵抗放电伤害时每秒消耗能量。`
+
+tip "discharge resistance fuel:"
+	`抵挡放电伤害时每秒消耗的燃料。`
+
+tip "discharge resistance heat:"
+	`每秒抵抗放电伤害产生的热量。`
+
+tip "disruption protection:"
+	`提供针对护盾干扰伤害的防护。按给定倍数提升舰船在护盾被干扰至与未防护舰船同等程度前所能承受的干扰伤害量。`
+
+tip "disruption resistance:"
+	`每秒抵抗的护盾干扰伤害`
+
+tip "disruption resistance energy:"
+	`抵抗干扰伤害时每秒消耗的能量。`
+
+tip "disruption resistance fuel:"
+	`抵抗干扰伤害时每秒燃料消耗。`
+
+tip "disruption resistance heat:"
+	`抵抗干扰损伤时每秒产生的热量。`
+
+tip "drag:"
+	`限制飞船最高速度。`
+
+tip "drag reduction:"
+	`减少阻力。按给定倍数提升舰船最高速度。`
+
+tip "energy capacity:"
+	`增加飞船能量容量，允许临时使用超出发电量的电力。`
+
+tip "energy consumption:"
+	`飞行时每秒消耗的能量。`
+
+tip "energy generation:"
+	`每秒产生的能量。如果您的飞船拥有非光束武器，可能还需要电池来储存能量。`
+
+tip "docked energy generation:"
+	`每秒产生、用来为停靠战斗机充电的能量。`
+
+tip "docked energy heat:"
+	`为停靠战斗机充电时每秒产生的热量。`
+
+tip "engine capacity needed:"
+	`此装备占用大量引擎空间。`
+
+tip "energy protection:"
+	`对能量伤害的防护。按给定倍数提升舰船在损失同等能量前能承受的能量伤害量。`
+
+tip "flotsam chance:"
+	`该装备在安装船被摧毁时作为残骸掉落的几率。`
+
+tip "force protection:"
+	`抵御武器命中力。按指定倍数提升舰船在位移前承受外部冲击的能力。`
+
+tip "fuel capacity:"
+	`这件装备为飞船增加的燃料容量。普通超空间引擎每次跃迁消耗 100 单位燃料，在有人居住的行星降落时可免费补充。`
+
+tip "fuel consumption:"
+	`飞行时每秒燃料消耗`
+
+tip "fuel energy:"
+	`燃料消耗时每秒产生的能量。`
+
+tip "fuel generation:"
+	`每秒燃料生成`
+
+tip "docked fuel generation:"
+	`每秒产生、用来为停靠战斗机补给的燃料。`
+
+tip "fuel heat:"
+	`每秒燃料消耗产生的热量。`
+
+tip "fuel protection:"
+	`按倍数提升舰船在损失等量燃料前可承受的燃料伤害。`
+
+tip "gun ports needed:"
+	`此武器占用一个炮位。火炮始终向前射击；炮塔向当前选中的目标方向射击。`
+
+tip "heat dissipation:"
+	`舰船散热效率。`
+
+tip "heat generation:"
+	`每秒产生的热量。热量可以通过“冷却”装备来抵消。如果飞船超过最大热量，必须暂时停机冷却。`
+
+tip "docked heat generation:"
+	`有战斗机停靠时每秒产生的热量。`
+
+tip "heat protection:"
+	`热伤害防护。数值为舰船能承受额外热伤害的倍数。`
+
+tip "heat capacity:"
+	`提高飞船过热前能承受的最大热量。数值1的影响等同于1吨质量，但不影响移动。`
+
+tip "hull (repair):"
+	`船体总强度及每秒维修量。`
+
+tip "hull:"
+	`增加飞船的船体总强度。`
+
+tip "hull energy:"
+	`修复船体时每秒消耗的能量。`
+
+tip "docked hull energy:"
+	`维修停靠战斗机的船体时每秒消耗的能量。`
+
+tip "delayed hull energy:"
+	`修复延迟期后，船体修复每秒额外消耗的能量。`
+
+tip "hull energy multiplier:"
+	`按给定系数修改船体修复所消耗的能量。`
+
+tip "hull fuel:"
+	`修复船体时每秒消耗的燃料`
+
+tip "docked hull fuel:"
+	`维修停靠战斗机的船体时每秒消耗的燃料。`
+
+tip "delayed hull fuel:"
+	`延迟修复后，每秒额外消耗的燃料。`
+
+tip "hull fuel multiplier:"
+	`按给定系数修改修复船体时消耗的燃料。`
+
+tip "hull heat:"
+	`修理船体时每秒产生的热量`
+
+tip "docked hull heat:"
+	`维修停靠战斗机的船体时每秒产生的热量。`
+
+tip "delayed hull heat:"
+	`修复延迟期后，船体每秒修复产生的额外热量。`
+
+tip "hull heat multiplier:"
+	`按给定倍数修改修复船体时产生的热量。`
+
+tip "hull multiplier:"
+	`按给定系数修正飞船船体总强度。`
+
+tip "hull repair rate:"
+	`每秒船体修复量。修复消耗能量，并可能产生热量。`
+
+tip "docked hull repair rate:"
+	`每秒可为停靠战斗机恢复的船体强度。维修通常消耗能量，有时还会产热。`
+
+tip "delayed hull repair rate:"
+	`修理延迟期过后每秒可额外修复的船体强度。`
+
+tip "repair delay:"
+	`受到船体损伤后，开始额外修理所需的秒数。`
+
+tip "disabled repair delay:"
+	`瘫痪后开始船体修复所需的秒数。`
+
+tip "disabled recovery time:"
+	`瘫痪飞船自我修复所需的秒数。`
+
+tip "disabled recovery energy:"
+	`瘫痪飞船自修复能量消耗`
+
+tip "disabled recovery fuel:"
+	`损坏飞船自我修复所需的燃料消耗。`
+
+tip "disabled recovery heat:"
+	`瘫痪自修复产热量`
+
+tip "disabled recovery ionization:"
+	`瘫痪舰船自修复时受到的离子伤害。`
+
+tip "disabled recovery scrambling:"
+	`瘫痪修复时的扰频伤害。`
+
+tip "disabled recovery disruption:"
+	`瘫痪飞船自行修复时所受的干扰伤害。`
+
+tip "disabled recovery slowing:"
+	`瘫痪飞船自修时的减速伤害。`
+
+tip "disabled recovery discharge:"
+	`瘫痪恢复时受到的放电伤害。`
+
+tip "disabled recovery corrosion:"
+	`瘫痪舰船自修造成腐蚀伤害`
+
+tip "disabled recovery leak:"
+	`瘫痪舰船自我修复时承受的泄漏伤害。`
+
+tip "disabled recovery burning:"
+	`瘫痪飞船自修时的燃烧伤害。`
+
+tip "self destruct time:"
+	`飞船失去行动能力后，到自毁为止所需的秒数。`
+
+tip "random self destruct time:"
+	`飞船失去行动能力后的自毁倒计时最多可浮动这么长时间。`
+
+tip "absolute threshold:"
+	`飞船瘫痪时的剩余船体强度。此属性优先于其他改变瘫痪阈值的属性。`
+
+tip "hull threshold:"
+	`修改船体瘫痪阈值。`
+
+tip "threshold percentage:"
+	`调整舰船瘫痪的剩余船体强度百分比阈值。`
+
+tip "hull protection:"
+	`抵御直接船体伤害，使船体能承受的伤害按给定倍数提升。`
+
+tip "hull repair multiplier:"
+	`按指定倍数调整每秒船体修复量。`
+
+tip "cloaked repair multiplier:"
+	`隐形装置激活时，按给定倍数修改每秒修复的船体强度。`
+
+tip "illegal:"
+	`携带此装备的罚款金额`
+
+tip "income:"
+	`拥有此装备时每日获得的信用点，即使不在使用中。`
+
+tip "inertia reduction:"
+	`减少有效舰船质量，按指定系数提升加速度。`
+
+tip "ion protection:"
+	`针对离子伤害的防护。按给定因子调整飞船在失去相当于无防护飞船能量前所能承受的离子伤害量。`
+
+tip "scramble protection:"
+	`提供对抗武器扰乱伤害的防护。按给定倍数提升舰船承受扰乱伤害的阈值，直至武器扰乱程度与无防护舰船相同。`
+
+tip "ion resistance:"
+	`每秒抵抗的离子伤害。`
+
+tip "ion resistance energy:"
+	`抵抗离子伤害时每秒消耗的能量`
+
+tip "ion resistance fuel:"
+	`每秒抵抗离子伤害消耗的燃料。`
+
+tip "ion resistance heat:"
+	`抵抗离子伤害时每秒产生的热量。`
+
+tip "landing speed:"
+	`降落或穿越虫洞的速度`
+
+tip "scramble resistance:"
+	`每秒干扰伤害抵抗`
+
+tip "scramble resistance energy:"
+	`抵抗扰频伤害时每秒消耗的能量。`
+
+tip "scramble resistance fuel:"
+	`每秒抵抗干扰损伤的燃料消耗。`
+
+tip "scramble resistance heat:"
+	`抵抗干扰伤害时每秒产生的热量。`
+
+tip "jump speed:"
+	`飞船能启动跃迁的最大飞行速度。`
+
+tip "jump duration:"
+	`启动跃迁后，到飞船进入目标星系所需的时间。`
+
+tip "hyperdrive fuel:"
+	`使用此超空间引擎跳跃时消耗的燃料。`
+
+tip "jump drive fuel:"
+	`使用该跳跃引擎在星系间跳跃时消耗的燃料。`
+
+tip "jump range:"
+	`该驱动器能跃迁的最大距离。`
+
+tip "jump mass cost:"
+	`跳跃时每100吨质量消耗的燃料。与跳跃燃料叠加。`
+
+tip "jump base mass:"
+	`修改飞船质量对跳跃成本的影响。低于该质量的飞船跳跃成本比基础跳跃燃料成本更低，高于该质量的则更高。`
+
+tip "leak protection:"
+	`针对泄漏伤害的防护。按给定倍数提升飞船在未防护状态下的泄漏伤害承受能力，直至燃料损失量相同。`
+
+tip "leak resistance:"
+	`每秒抵抗的泄露伤害。`
+
+tip "leak resistance energy:"
+	`抵抗泄露伤害时每秒消耗的能量。`
+
+tip "leak resistance fuel:"
+	`抵抗泄漏时每秒消耗的燃料。`
+
+tip "leak resistance heat:"
+	`抵抗泄露时每秒产热量`
+
+tip "maintenance costs:"
+	`每日维护此装备所需信用点。即使飞船停泊或装备在货舱，也需支付。`
+
+tip "map:"
+	`此地图中的星系数。`
+
+tip "mass:"
+	`质量，以吨为单位。`
+	`发动机相同时，飞船质量越大，转向和加速越慢，过热前能承受的最高热量也越高。`
+
+tip "operating costs:"
+	`此装备在启用状态下每日消耗的信用点。`
+
+tip "operating income:"
+	`此装备每日使用时获得的信用点。`
+
+tip "outfit scan:"
+	`可在此距离内扫描目标舰船装备`
+
+tip "outfit scan power:"
+	`允许扫描目标飞船的装备。扫描仪范围与该值的平方根成比例。`
+
+tip "outfit scan speed:"
+	`决定装备扫描所需时间，数值越高扫描越快。`
+
+tip "outfit scan efficiency:"
+	`此装备扫描仪的最高速度与此值的平方根成正比。实际扫描速度受多种因素影响，目标距离越远或装备容量越大，扫描所需时间越长。`
+
+tip "outfit scan opacity:"
+	`增加其他飞船扫描本船装备所需的时间。数值为一时，效果相当于增加一吨装备空间被扫描。`
+
+tip "outfit space added:"
+	`提供大量通用空间`
+
+tip "outfit space needed:"
+	`该装备占用的通用空间（吨）。某些装备还会占用武器空间或引擎空间。`
+
+tip "overheat damage rate:"
+	`过热时每秒承受的船体伤害，随超出过热阈值的程度增加。`
+
+tip "overheat damage threshold:"
+	`提高超过过热后开始过热伤害的百分比阈值。`
+
+tip "optical jamming:"
+	`降低光学制导导弹追踪能力，对大型船尤佳。干扰越多，干扰距离越远，导弹随机偏转几率越高。`
+
+tip "optical size:"
+	`影响以本船为目标的光学制导导弹的跟踪强度。数值越大，越容易被锁定。`
+
+tip "piercing:"
+	`目标护盾激活时该武器伤害穿透至船体的百分比。`
+
+tip "piercing protection:"
+	`针对穿刺武器的防护。按指定倍数提高所需穿刺值，使相同比例武器伤害穿透护盾。`
+
+tip "piercing resistance:"
+	`对所有来袭投射物抵抗穿透伤害，防止伤害穿透护盾损伤船体。`
+
+tip "radar jamming:"
+	`减少雷达制导导弹追踪你的飞船的能力。安装的雷达干扰越多，可干扰导弹的距离越远，且被干扰的导弹随机飞走的几率越大。`
+
+tip "ramscoop:"
+	`通过收集恒星风补充燃料。离恒星越近效果越好。多个冲压集气器的效率会递减：四个集气器才能达到一个的加倍充能速度。`
+
+tip "required crew:"
+	`按此值更改所需船员数。`
+
+tip "mandatory crew:"
+	`按此数值改变本舰所需的船员数量。必需船员无法由自动化替代。`
+
+tip "reverse thrust:"
+	`引擎产生的反向推力，使飞船无需转向即可减速。`
+
+tip "reverse thrusting energy:"
+	`反向推进每秒能耗`
+
+tip "reverse thrusting heat:"
+	`反向推进器点火时每秒产生的热量。`
+
+tip "reverse thrusting shields:"
+	`当反向推进器启动时，每秒对飞船造成的护盾伤害。`
+
+tip "reverse thrusting hull:"
+	`反向推进时对船体的每秒伤害。`
+
+tip "reverse thrusting fuel:"
+	`逆向推进时每秒燃料消耗。`
+
+tip "reverse thrusting discharge:"
+	`逆向推进时每秒护盾放电量`
+
+tip "reverse thrusting corrosion:"
+	`使用反向推进器时每秒累积的船体腐蚀。`
+
+tip "reverse thrusting ion:"
+	`反向推进时每秒电离累积。`
+
+tip "reverse thrusting scramble:"
+	`反向推进每秒干扰累积`
+
+tip "reverse thrusting leakage:"
+	`逆向推进每秒累积燃油泄漏`
+
+tip "reverse thrusting burn:"
+	`反向推进器开火时每秒累积的放热交互。`
+
+tip "reverse thrusting slowing:"
+	`每秒反向推进引擎干扰累积量。`
+
+tip "reverse thrusting disruption:"
+	`反向推进时每秒累计护盾干扰。`
+
+tip "scan interference:"
+	`舰船携带非法装备或货物时，扫描干扰可规避探测。干扰1阻挡50%扫描；3阻挡75%；9阻挡90%。`
+
+tip "scram drive:"
+	`速度与跳跃方向对齐在一定范围内时，无需停船即可跳跃。`
+
+tip "self destruct:"
+	`登船或俘获时自毁几率`
+
+tip "board self destruct:"
+	`尝试登上这艘飞船时，目标自毁的概率。`
+
+tip "capture self destruct:"
+	`尝试俘获这艘飞船时，目标自毁的概率。`
+
+tip "shield energy:"
+	`护盾充能每秒能耗。`
+
+tip "docked shield energy:"
+	`为停靠战斗机的护盾充能时每秒消耗的能量。`
+
+tip "delayed shield energy:"
+	`护盾延迟期后，每秒额外消耗能量用于护盾充能。`
+
+tip "shield energy multiplier:"
+	`按给定倍率调整护盾充能能量消耗。`
+
+tip "shield fuel:"
+	`护盾充能时每秒燃料消耗。`
+
+tip "docked shield fuel:"
+	`为停靠战斗机的护盾充能时每秒消耗的燃料。`
+
+tip "delayed shield fuel:"
+	`护盾延迟期后充能时每秒额外燃料消耗。`
+
+tip "shield fuel multiplier:"
+	`按指定因子修改护盾充能时的燃油消耗。`
+
+tip "shield heat:"
+	`护盾充能时每秒产生的热量。`
+
+tip "docked shield heat:"
+	`为停靠战斗机的护盾充能时每秒产生的热量。`
+
+tip "delayed shield heat:"
+	`护盾延迟期过后，护盾充能时每秒额外产生的热量。`
+
+tip "shield heat multiplier:"
+	`修改护盾充能时的产热倍率。`
+
+tip "shield generation:"
+	`每秒回复的护盾值。护盾充能通常消耗能量，也可能产生热量。`
+
+tip "docked shield generation:"
+	`每秒可为停靠战斗机恢复的护盾点数。充能通常消耗能量，也可能产热。`
+
+tip "delayed shield generation:"
+	`护盾延迟期过后每秒额外恢复的护盾值。`
+
+tip "shield generation multiplier:"
+	`按给定倍数改变每秒恢复的护盾值。`
+
+tip "cloaked regen multiplier:"
+	`在隐形装置激活时，按指定倍率修改每秒护盾恢复量`
+
+tip "high shield permeability:"
+	`护盾满时，此百分比的所有伤害将绕过护盾直接作用于船体。`
+
+tip "low shield permeability:"
+	`当护盾值趋近于零时，此百分比的伤害将穿透护盾直接作用于船体。`
+
+tip "cloaked shield permeability:"
+	`隐身时，所有受到的伤害中按此百分比穿透护盾直接作用于船体。`
+
+tip "shields:"
+	`增加飞船的护盾总强度。`
+
+tip "shield multiplier:"
+	`按系数调节飞船总护盾强度。`
+
+tip "shield delay:"
+	`受到护盾伤害后开始额外护盾生成所需的秒数。`
+
+tip "depleted shield delay:"
+	`护盾耗尽后重新生成所需秒数。`
+
+tip "shield protection:"
+	`护盾保护倍数。提高舰船在损失同等护盾值前能承受的护盾伤害。`
+
+tip "silent jumps:"
+	`进入或离开星系时不发出超空间驱动或跳跃驱动音效。`
+
+tip "silent scans:"
+	`防止飞船发出扫描音。`
+
+tip "slowing protection:"
+	`减速伤害防护：按倍数提升舰船承受减速伤害的阈值（相对无防护舰船）。`
+
+tip "slowing resistance:"
+	`每秒减免的减速伤害。`
+
+tip "slowing resistance energy:"
+	`抵抗减速伤害每秒消耗的能量。`
+
+tip "slowing resistance fuel:"
+	`减速抗性燃料消耗`
+
+tip "slowing resistance heat:"
+	`抵抗减速伤害时每秒产生的热量。`
+
+tip "solar collection:"
+	`产生的能量取决于飞船与星系中心恒星的距离。`
+
+tip "solar heat:"
+	`产生的热量取决于飞船与星系中心恒星的距离。`
+
+tip "strategic scan power:"
+	`战略扫描仪可查看水流目标的距离、主炮最大射程、炮塔最大射程、水流速度、最大加速度及转弯速度（在范围内）。扫描范围与该值平方根成正比。`
+
+tip "tactical scan power:"
+	`战术扫描仪可让你在射程内查看当前目标的船员人数、燃料、热量和能量等级。射程与该数值的平方根成正比。`
+
+tip "acceleration scan power:"
+	`机动扫描仪允许你查看当前目标在当前范围内可达到的最大加速度。范围与该值的平方根成正比。`
+
+tip "crew scan power:"
+	`船员扫描仪可以让您在射程内查看当前目标的船员配置。射程与该值的平方根成正比。`
+
+tip "energy scan power:"
+	`能量扫描仪可让你在目标处于范围内时查看其当前能量水平。范围与这个值的平方根成正比。`
+
+tip "fuel scan power:"
+	`燃料扫描仪可让你在目标处于范围内时查看其当前燃料量。范围与此数值的平方根成正比。`
+
+tip "maneuver scan power:"
+	`机动扫描仪使你能在范围内查看当前目标的最大转向速度。范围与该值的平方根成正比。`
+
+tip "mobility scan power:"
+	`移动扫描器可在范围内显示当前目标的速度与最大加速度。范围与扫描功率的平方根成正比。`
+
+tip "range finder power:"
+	`测距仪显示飞船中心到当前目标中心的距离，无距离限制。`
+
+tip "thermal scan power:"
+	`热扫描仪可在范围内查看当前目标的热信号，范围与此值的平方根成正比。`
+
+tip "velocity scan power:"
+	`移动扫描仪允许你在目标处于范围内时查看其当前速度。范围与此值的平方根成正比。`
+
+tip "weapon scan power:"
+	`武器扫描仪可在目标处于扫描范围内时，显示其炮台和炮塔挂载点武器的最远射程（含武器偏移），即从舰船中心可达的最大距离。扫描范围与此值平方根成正比。`
+
+tip "thrust:"
+	`引擎推力。推力越高，加速度与最高速度越大。飞船质量越大，所需推力越大。`
+
+tip "thrusting energy:"
+	`推进器每秒能量消耗`
+
+tip "thrusting heat:"
+	`推进器每秒产热。`
+
+tip "thrusting shields:"
+	`启动推进器时每秒对飞船造成的护盾伤害。`
+
+tip "thrusting hull:"
+	`推进器点火时每秒对飞船造成的船体伤害。`
+
+tip "thrusting fuel:"
+	`推进器点火时每秒消耗的燃料。`
+
+tip "thrusting discharge:"
+	`使用推进器时每秒护盾放电量。`
+
+tip "thrusting corrosion:"
+	`推进器开火时每秒船体腐蚀量。`
+
+tip "thrusting ion:"
+	`推进器点火时每秒累积电离量。`
+
+tip "thrusting scramble:"
+	`推进器每秒累积扰动`
+
+tip "thrusting leakage:"
+	`推进器每秒燃料泄漏累积量`
+
+tip "thrusting burn:"
+	`推进器点火时每秒放热累积量`
+
+tip "thrusting slowing:"
+	`推进器点火时每秒累积的引擎干扰。`
+
+tip "thrusting disruption:"
+	`推进器开火时每秒护盾干扰累积。`
+
+tip "turn:"
+	`引擎产生的转向力。飞船质量越大，达到相同转向速率所需的转向力越大。`
+
+tip "turn multiplier:"
+	`按给定系数调整飞船转向速率。`
+
+tip "turning energy:"
+	`转向时每秒能耗。`
+
+tip "turning heat:"
+	`转向时每秒产生的热量。`
+
+tip "turning shields:"
+	`转向时每秒护盾伤害`
+
+tip "turning hull:"
+	`转向时每秒造成的船体伤害。`
+
+tip "turning fuel:"
+	`转向时每秒燃料消耗。`
+
+tip "turning discharge:"
+	`转向时每秒累计护盾放电量。`
+
+tip "turning corrosion:"
+	`转弯时每秒累计船体腐蚀。`
+
+tip "turning ion:"
+	`转身时每秒累积离子量`
+
+tip "turning scramble:"
+	`转向时每秒累积扰动。`
+
+tip "turning leakage:"
+	`转向时每秒累积的燃料泄漏`
+
+tip "turning burn:"
+	`转向时每秒放热累积`
+
+tip "turning slowing:"
+	`每秒转向时累积的引擎干扰。`
+
+tip "turning disruption:"
+	`转向时每秒累计护盾干扰。`
+
+tip "inertialess thrust:"
+	`发动机产生的无惯性推力。推力越大，飞船的加速度和极速越高。飞船越重，达到相同加速度所需的推力越大。`
+	`无惯性飞行通过调节油门来控制速度。飞船始终以油门所设速度沿机首方向移动。`
+
+tip "inertialess braking:"
+	`发动机产生的无惯性制动力，决定无惯性飞行时降低油门的速度。`
+
+tip "inertialess flight energy:"
+	`无惯性飞行时每秒消耗的能量，随发动机油门大小变化。`
+
+tip "inertialess flight heat:"
+	`无惯性飞行时每秒产生的热量，随发动机油门大小变化。`
+
+tip "inertialess flight shields:"
+	`无惯性飞行时每秒受到的护盾伤害，随发动机油门大小变化。`
+
+tip "inertialess flight hull:"
+	`无惯性飞行时每秒受到的船体伤害，随发动机油门大小变化。`
+
+tip "inertialess flight fuel:"
+	`无惯性飞行时每秒消耗的燃料，随发动机油门大小变化。`
+
+tip "inertialess flight discharge:"
+	`无惯性飞行时每秒累积的护盾放电效应，随发动机油门大小变化。`
+
+tip "inertialess flight corrosion:"
+	`无惯性飞行时每秒累积的腐蚀效应，随发动机油门大小变化。`
+
+tip "inertialess flight ion:"
+	`无惯性飞行时每秒累积的电离效应，随发动机油门大小变化。`
+
+tip "inertialess flight scramble:"
+	`无惯性飞行时每秒累积的扰乱效应，随发动机油门大小变化。`
+
+tip "inertialess flight leakage:"
+	`无惯性飞行时每秒累积的燃料泄漏效应，随发动机油门大小变化。`
+
+tip "inertialess flight burn:"
+	`无惯性飞行时每秒累积的放热效应，随发动机油门大小变化。`
+
+tip "inertialess flight slowing:"
+	`无惯性飞行时每秒累积的发动机干扰效应，随发动机油门大小变化。`
+
+tip "inertialess flight disruption:"
+	`无惯性飞行时每秒累积的护盾干扰效应，随发动机油门大小变化。`
+
+tip "turret mounts needed:"
+	`该武器可向任意方向开火，追踪当前所选目标。占用一个炮塔安装位。`
+
+tip "weapon capacity needed:"
+	`占用武器空间（吨）`
+
+tip "scan brightness:"
+	`影响此非法装备在货物扫描中的暴露概率。亮度越高，被发现的几率越大。亮度值5对应5吨装备的扫描几率。`
+
+tip "scan concealment:"
+	`隐藏等质量非法货物，避免被扫描罚款。10点扫描隐藏可遮蔽10吨非法货物。`
+
+
+## Weapon attributes:
+tip "ammo:"
+	`开火时消耗的装备类型。`
+
+tip "ammo usage:"
+	`此武器每次开火消耗的弹药量。`
+
+tip "range:"
+	`此武器的总射程。`
+
+tip "velocity:"
+	`此武器发射弹丸的初速度。部分武器的弹丸在飞行中会加速或减速。`
+
+tip "dropoff modifier:"
+	`弹丸最大衰减范围伤害倍率`
+
+tip "dropoff range:"
+	`武器伤害从100%降至显示的衰减修正值的起始和结束射程。`
+
+tip "shield damage / second:"
+	`每秒护盾伤害`
+
+tip "hull damage / second:"
+	`每秒造成的船体伤害。`
+
+tip "minable damage / second:"
+	`每秒采矿伤害`
+
+tip "fuel damage / second:"
+	`此武器击中目标后，目标每秒损失的燃料量。目标护盾开启时效果减半。负值表示增加燃料。`
+
+tip "heat damage / second:"
+	`每秒增加目标热量。护盾开启时效果减半。`
+
+tip "energy damage / second:"
+	`每秒减少目标能量值。当目标护盾开启时效果减半。`
+
+tip "ion damage / second:"
+	`降低目标能量。目标护盾开启时效果减半。电离效果随时间缓慢消退。`
+
+tip "scrambling damage / second:"
+	`增加目标武器故障几率。若目标护盾开启，效果减半。干扰效果随时间缓慢消退。`
+
+tip "slowing damage / second:"
+	`降低目标的转向率、加速能力和最高速度。当目标护盾开启时效果减半。减速效果随时间消退。`
+
+tip "disruption damage / second:"
+	`即使护盾未破，武器伤害也能“穿透”至船体。护盾扰乱随时间衰减，当伤害穿透而非扰乱时，附加扰乱效果更困难。`
+
+tip "discharge damage / second:"
+	`该武器每秒对护盾的持续伤害。`
+
+tip "corrosion damage / second:"
+	`此武器每秒对船体造成的持续伤害`
+
+tip "leak damage / second:"
+	`每秒燃料伤害`
+
+tip "burn damage / second:"
+	`此武器每秒造成的持续热伤害。`
+
+tip "% shield damage / second:"
+	`每秒护盾伤害，占目标总护盾强度的百分比。`
+
+tip "% hull damage / second:"
+	`每秒造成的船体伤害，占目标总船体强度的百分比。`
+
+tip "% minable damage / second:"
+	`每秒造成的可采矿伤害，占目标总生命值的百分比。`
+
+tip "% fuel damage / second:"
+	`每秒造成目标总燃料容量一定百分比的燃料损失。当目标护盾激活时效果减半。`
+
+tip "% heat damage / second:"
+	`每秒对目标造成其最大热量容量一定百分比的升温。目标护盾开启时效果减半。`
+
+tip "% energy damage / second:"
+	`每秒按目标能量容量百分比减少其能量。目标护盾升起时效果减半。`
+
+tip "firing energy / second:"
+	`每秒能量消耗`
+
+tip "firing heat / second:"
+	`每秒生成热量。`
+
+tip "firing fuel / second:"
+	`每秒燃料消耗。`
+
+tip "firing hull / second:"
+	`每秒船体伤害`
+
+tip "firing shields / second:"
+	`每秒护盾伤害`
+
+tip "firing ion / second:"
+	`开火后暂时降低能量等级。`
+
+tip "firing scramble / second:"
+	`发射后一段时间内增加武器故障几率。`
+
+tip "firing slowing / second:"
+	`开火时降低舰船的转向率、加速度和最高速度。减速效果随时间衰减。`
+
+tip "firing disruption / second:"
+	`发射此武器后干扰目标护盾，即使护盾仍在，敌方武器的伤害也能“穿透”至船体。护盾干扰随时间消退，但对自己施加干扰时，护盾越脆弱，效果不会降低。`
+
+tip "firing discharge / second:"
+	`发射后短时间内减少护盾。`
+
+tip "firing corrosion / second:"
+	`发射后暂时削减船体`
+
+tip "firing leak / second:"
+	`发射后暂时减少燃料。`
+
+tip "firing burn / second:"
+	`开火后短时增热。`
+
+tip "% firing energy / second:"
+	`每秒能量消耗（占能量总量百分比）`
+
+tip "% firing heat / second:"
+	`每秒按最大热容量百分比增加热量。`
+
+tip "% firing fuel / second:"
+	`每秒燃料消耗/损失（占飞船总燃料的百分比）`
+
+tip "% firing hull / second:"
+	`每秒船体伤害（占船体总强度百分比）`
+
+tip "% firing shields / second:"
+	`每秒对飞船护盾造成的伤害，占护盾总强度的百分比。`
+
+tip "shots / second:"
+	`此武器每秒发射的射弹数。若飞船每秒能量产出高于武器每秒开火能量，连续射击武器无需电池。部分连续武器仅部分时间开火，此时飞船能量产出需高于开火能量除以开火时间才能无需电池。`
+
+tip "turret turn rate:"
+	`炮塔每秒转动度数`
+
+tip "turret turn multiplier:"
+	`按给定系数修改本舰炮塔的转向速率。`
+
+tip "arc:"
+	`此武器提供的防护角度范围（度）`
+
+tip "homing type:"
+	`此弹丸如何追踪目标。带“直射”属性的弹丸将直线飞向目标，带“预判”属性的弹丸则会计算提前量。`
+
+tip "tracking:"
+	`该投射物维持目标锁定的能力。`
+
+tip "optical tracking:"
+	`此弹体的光学锁定能力取决于目标大小，受光学干扰设备影响。`
+
+tip "infrared tracking:"
+	`红外锁定能力取决于目标热信号与距离；导弹越近，精度越高。`
+
+tip "radar tracking:"
+	`弹体维持雷达锁定目标的能力；受目标舰船雷达干扰设备削弱。`
+
+tip "shield damage / shot:"
+	`每发护盾伤害。`
+
+tip "hull damage / shot:"
+	`每发造成的船体伤害。`
+
+tip "minable damage / shot:"
+	`每发对可采矿物的伤害（替代船体伤害）`
+
+tip "fuel damage / shot:"
+	`该武器每次命中时目标损失的燃料量。若目标护盾开启则效果减半。负值表示增加燃料。`
+
+tip "heat damage / shot:"
+	`每次射击增加目标飞船的热量。当目标护盾开启时效果减半。`
+
+tip "energy damage / shot:"
+	`每发减少目标飞船的能量。目标护盾升起时效果减半。`
+
+tip "ion damage / shot:"
+	`每次命中增加目标电离值。目标护盾开启时效果减半。电离会减少目标能量，并随时间缓慢消退。`
+
+tip "scrambling damage / shot:"
+	`增加目标武器故障几率。若目标护盾开启，效果减半。干扰效果随时间缓慢消退。`
+
+tip "slowing damage / shot:"
+	`降低目标的转向率、加速能力和最高速度。当目标护盾开启时效果减半。减速效果随时间消退。`
+
+tip "disruption damage / shot:"
+	`即使护盾未破，武器伤害也能“穿透”至船体。护盾扰乱随时间衰减，当伤害穿透而非扰乱时，附加扰乱效果更困难。`
+
+tip "discharge damage / shot:"
+	`每次射击护盾持续伤害`
+
+tip "corrosion damage / shot:"
+	`每发造成的持续船体伤害。`
+
+tip "leak damage / shot:"
+	`每发造成的燃油持续伤害。`
+
+tip "burn damage / shot:"
+	`每发持续热伤害`
+
+tip "% shield damage / shot:"
+	`每发造成的护盾伤害，占目标总护盾强度的百分比。`
+
+tip "% hull damage / shot:"
+	`每发射击造成的船体伤害（占目标总船体强度的百分比）`
+
+tip "% minable damage / shot:"
+	`按目标总血量百分比造成的可采矿伤害，替代相对船体伤害。`
+
+tip "% fuel damage / shot:"
+	`每发子弹造成的燃油损失（目标最大燃油量的百分比）。目标护盾开启时效果减半。`
+
+tip "% heat damage / shot:"
+	`每发提升目标最大热量的百分比。护盾开启时效果减半。`
+
+tip "% energy damage / shot:"
+	`每发造成目标能量容量百分比的能量伤害。目标护盾开启时效果减半。`
+
+tip "firing energy / shot:"
+	`每发消耗的能量。若飞船电池储能不足，武器将无法开火。`
+
+tip "firing heat / shot:"
+	`每发热量`
+
+tip "firing fuel / shot:"
+	`每发消耗燃料。`
+
+tip "firing hull / shot:"
+	`每发对您的飞船造成的船体伤害。`
+
+tip "firing shields / shot:"
+	`每发子弹造成的护盾伤害。`
+
+tip "firing ion / shot:"
+	`降低飞船能量。电离效果随时间逐渐消退。`
+
+tip "firing scramble / shot:"
+	`发射后一段时间内增加武器故障几率。`
+
+tip "firing slowing / shot:"
+	`降低飞船转向率、加速度和最高速度。减速效果随时间逐渐消退。`
+
+tip "firing disruption / shot:"
+	`允许武器伤害“泄漏”至船体，即使护盾仍在。护盾干扰效果随时间消退，但在自身护盾变得更易泄漏时，对自身施加干扰仍不会降低效果。`
+
+tip "firing discharge / shot:"
+	`每发子弹对护盾造成的持续伤害`
+
+tip "firing corrosion / shot:"
+	`每发造成的持续船体伤害`
+
+tip "firing leak / shot:"
+	`每次射击持续造成的燃油伤害。`
+
+tip "firing burn / shot:"
+	`每发对你飞船造成的持续热能伤害。`
+
+tip "% firing energy / shot:"
+	`每发能量消耗（占飞船总能量容量百分比）`
+
+tip "% firing heat / shot:"
+	`每发射击产生的热量，占舰船最大热容量的百分比。`
+
+tip "% firing fuel / shot:"
+	`每射击消耗或损失燃料，占飞船总燃料的百分比。`
+
+tip "% firing hull / shot:"
+	`每发对船体造成的伤害，基于总船体强度的百分比。`
+
+tip "% firing shields / shot:"
+	`每次射击造成的护盾伤害（占护盾总量的百分比）`
+
+tip "inaccuracy:"
+	`该武器的最大误差角度，单位为度。值为1表示武器的瞄准最多偏离目标1度。`
+
+tip "blast radius:"
+	`此距离内的所有物体（包括友方飞船）在武器命中时都会受到伤害。`
+
+tip "missile strength:"
+	`导弹对反导拦截的抵抗力。`
+
+tip "anti-missile:"
+	`反导弹射击的威力。数值越高，越容易摧毁更强的投射物。`
+
+tip "tractor beam:"
+	`基础牵引速度。较重的漂浮物更难牵引。`
+
+tip "mining precision:"
+	`衡量该武器在采矿时防止损坏有价值材料的能力。正精度的武器产量更高，负精度的武器产量更低。某些可采矿物体更为坚硬，因而其产量不易受影响。`
+
+
+
+# Shop Tips:
+tip "outfitter: b"
+	`从装备商购买并安装到当前选中的飞船上。`
+	`按住 Shift、Control 或 Alt 可一次购买 5、20 或 500 件装备。同时按住这些键的组合可购买更多数量。`
+
+tip "outfitter: s"
+	`依次从货舱、仓储或当前选中的飞船上出售。`
+	`按住 Shift、Control 或 Alt 可一次出售 5、20 或 500 件装备。同时按住这些键的组合可出售更多数量。`
+
+tip "outfitter: i"
+	`依次从货舱或仓储安装到当前选中的飞船上。`
+	`按住 Shift、Control 或 Alt 可一次安装 5、20 或 500 件装备。同时按住这些键的组合可安装更多数量。`
+
+tip "outfitter: u"
+	`将装备从当前选中的飞船上卸下：货舱有空间时放入货舱，否则放入仓储。`
+	`按住 Shift、Control 或 Alt 可一次卸下 5、20 或 500 件装备。同时按住这些键的组合可卸下更多数量。`
+
+tip "outfitter: c"
+	`将装备从行星仓储转移到货舱；若不可行，则从装备商处购买。`
+	`按住 Shift、Control 或 Alt 可一次转移 5、20 或 500 件装备。同时按住这些键的组合可转移更多数量。`
+
+tip "outfitter: r"
+	`依次从货舱、当前选中的飞船或装备商处将装备移入行星仓储。`
+	`按住 Shift、Control 或 Alt 可一次存入 5、20 或 500 件装备。同时按住这些键的组合可存入更多数量。`
+
+tip "shipyard: b"
+	`购买此飞船。`
+	`按住 Shift、Control 或 Alt 可一次购买 5、20 或 500 艘飞船。同时按住这些键的组合可购买更多数量。`
+
+tip "shipyard: s"
+	`出售所选飞船及其装备。`
+
+tip "shipyard: r"
+	`为选中的飞船重布线路，以解锁其机载计算机。`
+
+tip "shipyard: u"
+	`出售所选飞船船体，装备保留仓库。`
+
+
+
+# Flight checks:
+tip "no bunks!"
+	`这艘船缺少船员床位。`
+
+tip "overheating!"
+	`这艘飞船的装备产生大量热量，一起飞就会过热。你必须增加散热设备，或移除部分产热装备。`
+
+tip "no energy!"
+	`本舰没有任何能源为系统供电。您必须安装某种发电机。`
+
+tip "no fuel!"
+	`本舰燃料不足，无法为系统供电。请提升燃料容量。`
+
+tip "no thruster!"
+	`无法移动，需安装推进器。`
+
+tip "no steering!"
+	`这艘船无法转向。你必须安装转向系统。`
+
+tip "locked systems"
+	`你无法访问这艘飞船的计算机系统。在船厂重布线路之前，部分功能受限，也不能将其设为旗舰。`
+
+tip "insufficient bunks?"
+	`这艘船没有足够的床位给船员，可能会随机失去响应。`
+
+tip "insufficient heat?"
+	`这艘飞船在闲置时因温度过低而无法使用部分引擎。如无其他热源，其机动性将受影响。`
+
+tip "afterburner only?"
+	`这艘船唯一的推进器是加力燃烧室。如果加力燃烧室燃料耗尽，它可能无法移动。`
+
+tip "reverse only?"
+	`该舰只有反向推进器而无正向推进器，机动极其困难。`
+
+tip "battery only?"
+	`此飞船无能量生成能力，电池耗尽后可能抛锚无法移动。`
+
+tip "limited thrust?"
+	`能量不足以让推进器满功率运行，最高速度和加速度将降低。`
+
+tip "limited turn?"
+	`能源不足，转向速率降低。`
+
+tip "limited movement?"
+	`此船的能量供应不足以同时驱动推进器与转向器，其移动能力将下降。`
+
+tip "solar power?"
+	`全太阳能飞船。远离恒星时引擎功率不足，难以操控。`
+
+tip "fuel?"
+	`燃料储存不足，起飞即耗尽。`
+
+tip "no hyperdrive?"
+	`这艘飞船没有超空间引擎。如果它起飞，将无法离开这个星系。`
+
+tip "no fuel?"
+	`燃料不足，无法进行超空间跳跃。起飞后将无法离开本星系。`
+
+tip "no bays?"
+	`没有足够的船位运载此船。若起飞，将无法离开本星系。`
+
+tip "insufficient energy to fire?"
+	`此船的能量储存不足以开火已安装的武器。请安装提升能量储存的装备；若完全没有能量储存，请确保“浪涌”能量大于武器的单发耗能。`
+
+
+
+# Controls
+tip "Forward thrust"
+	`向前加速旗舰`
+
+tip "Turn left"
+	`旗舰左转`
+
+tip "Turn right"
+	`旗舰右转`
+
+tip "Reverse"
+	`将旗舰转向飞行反方向。若装有反向推进器，则向后加速。`
+	`<shift>：停船`
+
+tip "Fire afterburner"
+	`启动旗舰加力燃烧室（若已安装）。`
+
+tip "Auto steer"
+	`按住此键临时启用自动瞄准（若设置关闭）`
+
+tip "Land on planet / station"
+	`登陆所选星球。未选定时自动选择一颗星球，或（低速时）尝试登陆正上方的星球。若已选定，双击可切换至下一颗。`
+
+tip "Initiate hyperspace jump"
+	`发起超空间跳跃以遵循当前航行计划。若无航行计划，则向当前朝向角度最近的方向跳跃。按住时命令护航舰准备跳跃，松开时执行跳跃。`
+	`使用<shift>后，舰队会在旅行计划中的每个星系所有舰船准备就绪后才跳跃，无需在每个星系长按按键。`
+
+tip "View star map"
+	`打开星图面板`
+
+tip "View player info"
+	`打开玩家信息面板`
+
+tip "Select nearest hostile ship"
+	`选择最近的敌对飞船。`
+	`使用 <shift> 选择最近的舰船，无论敌我。`
+
+tip "Select next ship"
+	`选择系统中下一艘非护卫舰船，循环遍历所有舰船。`
+	`用<shift>切换僚机`
+
+tip "Talk to selected ship"
+	`呼叫选中的飞船或星球。若同时选定两者，则呼叫飞船。`
+	`<shift>呼叫星球`
+
+tip "Board selected ship"
+	`登船所选飞船。若未选中可登船飞船，则根据“登船目标优先级”设置选择登船目标。`
+	`使用 <shift> 选择护卫登船`
+
+tip "Select nearest asteroid"
+	`按“Target asteroid based on”设置选择最近小行星。`
+
+tip "Scan selected ship"
+	`扫描所选飞船，若安装了装备或货舱扫描仪。`
+
+tip "Fire primary weapon"
+	`发射旗舰所有主武器。“自动开火”仅射击目标射程内的武器。`
+
+tip "Toggle turret tracking"
+	`在“集中”和“伺机”之间切换“炮塔追踪”设置。详情参见设置页。`
+
+tip "Select secondary weapon"
+	`循环切换旗舰的下一副武器。逐个循环所有副武器后，同时选中全部，再取消选中。`
+	`也可以点击抬头显示界面中的副武器图标来选择副武器。按住 Ctrl 单击可以多选。`
+
+tip "Fire secondary weapon"
+	`发射旗舰选定的副武器。`
+
+tip "Toggle cloaking device"
+	`激活或停用舰队的隐形装置（若已安装）`
+
+tip "Turret aim override (hold)"
+	`当按住此键时，炮塔会瞄准你的光标。如果启用了“用鼠标瞄准炮塔”设置，则效果相反。`
+
+tip "Mouse turning (hold)"
+	`按住此键时旗舰朝向鼠标转动。若需始终启用鼠标转动，请激活“鼠标控制飞船”设置。若该设置已激活，按住此键则停用鼠标转动。`
+
+tip "Show main menu"
+	`打开主菜单。`
+
+tip "Toggle fullscreen"
+	`切换全屏`
+
+tip "Toggle fast-forward"
+	`切换3倍速度快进。快进可能会被“中断快进”设置自动停用。如果将按键设置为大写锁定键，则使用大写锁定状态来决定快进状态。`
+
+tip "Pause"
+	`暂停游戏。你仍可选中飞船、下达命令、与菜单交互。`
+
+tip "Show help"
+	`显示与当前UI面板和情境相关的帮助对话框。使用“Reactivate first-time help”设置中的相同帮助对话框，强制它们再次显示，即使之前已经看过。`
+
+tip "View message log"
+	`打开日志面板，显示自水流领航星载入以来的状态消息和其他飞船的问候。`
+
+tip "Toggle performance info"
+	`切换“显示CPU/GPU负载”设置。`
+
+tip "Deploy / recall fighters"
+	`在舰队中部署或召回所搭载的舰船（如战斗机、无人机）。需要母舰有足够的搭载空间。`
+	`根据“受损战斗机撤退”设置，所搭载舰船受损时可自动返回母舰，修复后自动再次部署。`
+	`在按住 <shift> 使用，或上述设置被关闭时，战斗机将保持部署状态，直至手动召回。`
+
+tip "Fleet: Fight my target"
+	`命令整个舰队集火攻击选定目标。若仅选中部分护航舰，则该指令仅发送给这些护航舰。也可通过右键点击敌对飞船来下达此指令。`
+
+tip "Fleet: Toggle hold fire"
+	`命令舰队停止开火，除非之后指定了具体射击目标。如果只选中部分护航舰，则仅向这些护航舰发送命令。`
+
+tip "Fleet: Gather around me"
+	`命令舰队集结到你的旗舰周围。如果只选中部分护航舰，则仅向它们发送指令。你也可以右键点击友方舰船，命令护航舰向其集结。`
+	`使用 <shift> 更改舰队阵型。`
+
+tip "Fleet: Hold position"
+	`命令舰队保持当前位置。若仅选中部分护航舰，则只向它们发送命令。也可右键点击空白区域执行。`
+
+tip "Fleet: Toggle ammo usage"
+	`切换“护航舰消耗弹药”设置。`
+
+tip "Fleet: Harvest flotsam"
+	`命令舰队收集附近漂浮物（如丢弃的货物）。需开启“漂浮物收集”设置，护卫舰才能拾取。`
+
+tip "Fleet: Scan my target"
+	`命令你的舰队扫描目标。需要你的护卫舰安装货舱或装备扫描仪。如果只选择了部分护卫舰，则仅向它们发送命令。`
+
+
+
+# Settings
+tip "Main zoom factor"
+	`增加主缩放倍率（UI和游戏画面尺寸）。超出屏幕限制时回绕至100%。`
+
+tip "View zoom factor"
+	`增加飞行时游戏画面的缩放倍数。也可通过+和-键及滚轮调整。`
+
+tip "Text alignment"
+	`设置UI段落文本水平对齐。`
+	`- "left": 左对齐。`
+	`- "right": 对齐到右侧。`
+	`- “居中”：将文本居中。`
+	`- "两端对齐"：在单词间增加额外空格以对齐两侧边距。`
+
+tip "UI font size"
+	`设置界面各处文本所用的字号。请注意，这只影响那些所在区域可以扩展或滚动以容纳更大字号的文本。如果想放大全部文本，应调整主缩放系数。`
+
+tip "Screen mode"
+	`切换窗口或全屏模式。也可通过“切换全屏”控制键切换。`
+
+tip "VSync"
+	`切换垂直同步：关闭、开启、自适应（如电脑支持）。`
+
+tip "Camera acceleration"
+	`决定加速时屏幕中心相对于旗舰的位置。`
+	`- "关闭": 相机固定在旗舰上。`
+	`- "开": 相机拖尾。`
+	`- "反向"：相机超前移动。`
+
+tip "Show CPU / GPU load"
+	`在屏幕顶部显示CPU负载、GPU负载和虚拟内存使用量。CPU和GPU负载分别表示为计算或绘制每一帧所需的时间。百分比表示计算或绘制每一帧相对于目标帧率所花费的时间，GPU的目标帧率为60帧/秒，CPU为60 ticks/秒（启用快进时为180 ticks/秒）。超过100%的负载意味着游戏将慢于目标帧率运行。`
+
+tip "Render motion blur"
+	`切换所有移动物体的运动模糊渲染。`
+
+tip "Reduce large graphics"
+	`将非常大（≥100万像素）或所有图形的大小缩小至一半。UI精灵除外。（不建议在高分辨率显示器上使用，但可用于释放内存。需要重启游戏。）`
+
+tip "Defer loading images"
+	`延迟加载某些图像，使其在需要时才加载，而非在游戏首次打开时加载。这将加快启动速度并降低显存使用，但可能会在精灵加载时出现闪现。建议显存低的系统使用。（需重启游戏。）`
+
+tip "Draw background haze"
+	`在飞行时显示背景阴霾。`
+
+tip "Draw starfield"
+	`飞行时绘制背景星场。`
+
+tip "Fixed starfield zoom"
+	`以固定缩放级别绘制背景星域，而非随视图缩放级别变化。`
+
+tip "Parallax background"
+	`为背景中的对象添加视差效果，包括阴霾星和星空。`
+	`- "fancy": 三层视差背景。`
+	`- "fast": 一层视差。`
+	`- "关": 无视差。`
+
+tip "Animate main menu background"
+	`在主菜单中使背景星空与雾霭产生动画。`
+
+tip "Show hyperspace flash"
+	`超空间跃迁时显示白色闪光。`
+
+tip "Extended jump effects"
+	`为星系间跳跃时的背景添加额外动态模糊效果。中等和重度选项控制效果强度。`
+
+tip "Ship outlines in shops"
+	`控制船坞或装备店中舰队飞船图标的显示。`
+	`- "fancy": 对所有飞船应用索贝尔滤镜。可能导致大型舰队或低性能电脑GPU负载过高。`
+	`- "fast": 仅使用飞船的精灵图。`
+
+tip "Ship outlines in HUD"
+	`控制HUD中旗舰与目标飞船图标的显示。`
+	`- "fancy"：对飞船图像应用Sobel滤镜。在某些老旧或低性能电脑上，部分飞船可能会造成较高的GPU负载。`
+	`- "fast": 仅使用飞船的精灵图。`
+
+tip "Cloaked ship outlines"
+	`控制隐形僚机的显示。`
+	`- "fancy"：使飞船透明，并显示红色轮廓。`
+	`- "fast": 将飞船变为红色。`
+
+tip "Texture filtering"
+	`选择采样纹理时所用的插值方式。（需要重启游戏。）`
+	`- "linear"：图像更平滑、更模糊。`
+	`- "nearest"：图像更锐利、更有块状感。`
+
+tip "Show status overlays"
+	`飞行时在所有飞船上显示状态覆盖层，展示护盾与船体。`
+	`- "关闭": 叠加层永不显示。`
+	`- "始终开启"：叠加层始终显示。`
+	`- "damaged"：覆盖层仅出现在已受损的飞船上。`
+	`- “命中时”：覆盖层在刚受击的飞船上短暂显示。`
+	`- "--": 此设置在下方的子设置中按船只类别细分。`
+
+tip "   Show flagship overlay"
+	`飞行时显示旗舰状态覆盖层。`
+
+tip "   Show escort overlays"
+	`飞行时在护航舰上方显示状态覆盖。`
+
+tip "   Show enemy overlays"
+	`飞行时在敌对飞船上显示状态覆盖。`
+
+tip "   Show neutral overlays"
+	`飞行时在友方与中立飞船上显示状态覆盖层。`
+
+tip "Show missile overlays"
+	`在敌对导弹上显示覆盖层。覆盖层指示导弹的危险程度，相对于你的旗舰生命值越强大的导弹指示越强烈。`
+
+tip "Turret overlays"
+	`在旗舰炮塔上显示存在盲区的覆盖层。设为“仅盲区”时，只在盲区阻挡炮塔射击时显示。`
+
+tip "Show asteroid scanner overlay"
+	`若旗舰装有小行星扫描仪，显示附近小行星叠加层。`
+
+tip "Highlight ships"
+	`控制飞行中是否高亮显示飞船。`
+	`- "旗舰"：绿色高亮标记您的旗舰。`
+	`- “己方飞船”：高亮显示你的旗舰及所有护航船。`
+	`- "all"：所有飞船在雷达上以对应颜色高亮`
+
+tip "Rotate flagship in HUD"
+	`在HUD中旋转旗舰图标以匹配实际旋转角度。`
+
+tip "Show planet labels"
+	`在附近可着陆的星球和空间站上显示覆盖标识。`
+
+tip "Show mini-map"
+	`控制附近星系迷你地图的显示。`
+	`- "off": 从不显示小地图。`
+	`-“跳跃时”：小地图仅在启动超空间跳跃时显示。`
+	`- "始终显示"：飞行时小地图始终可见。`
+
+tip "Clickable radar display"
+	`启用星系雷达小地图指挥护卫`
+
+tip "Alert indicator"
+	`控制一个指示器，当敌对飞船进入你的水流星系时触发。`
+	`- "off"：不显示指示器。`
+	`- “音频”：播放警报声。`
+	`- "visual": 在星系雷达旁显示警报图标。`
+	`- “两者”：音频和视觉指示均触发。`
+
+tip "Extra fleet status messages"
+	`显示舰队中护卫的额外状态信息，如船员不足或收集漂浮物时。`
+
+tip "Control ship with mouse"
+	`如果启用，你的旗舰将始终转向鼠标位置。若要通过按键激活鼠标转向，请参阅“鼠标转向（按住）”控制项。`
+
+tip "Control ship with orders"
+	`启用后，可像选择护航舰一样选择旗舰，并向它下达舰队指令。直接操纵旗舰移动会取消当前指令。`
+
+tip "Aim turrets with mouse"
+	`如果开启，炮塔将瞄准鼠标位置。按住“炮塔瞄准覆盖（按住）”键可切换此模式。`
+
+tip "Automatic aiming"
+	`自动将飞船转向目标以瞄准固定武器。`
+	`若你有多个弹道速度不同的固定武器，将使用每秒伤害最高的武器进行瞄准。`
+	`若你有已装载并启用的、使用弹药的非追踪武器，为节省有限的弹药，将优先使用它们瞄准，即使你的主武器每秒伤害更高。`
+
+tip "Automatic firing"
+	`敌人在武器射程内时自动发射主武器。`
+
+tip "Turret tracking"
+	`炮塔瞄准敌舰的策略。`
+	`- "集中"：所有炮塔将攻击同一目标。`
+	`- "机会主义"：炮塔自动瞄准最近敌舰，可同时攻击多个敌人。`
+
+tip "Asteroid targeting"
+	`“选择最近小行星”控制项在选择小行星时采用的策略。`
+	`- "proximity"：选择距离最近的小行星。`
+	`- "expected value"：选择摧毁后所有掉落物期望价值最高的小行星。`
+	`- "quality"：选择矿石价值最高的小行星。`
+
+tip "Boarding target priority"
+	`无目标时，"登船选定舰船"控制选择舰船的策略。`
+	`- "proximity": 选择最近的飞船。`
+	`- "value": 选择价值最高的飞船，若尚未扫描其装备，价值将为估算值。`
+	`- "混合": 根据价值与距离的比值。`
+
+tip "Escorts expend ammo"
+	`你的护卫舰决定何时发射副武器的策略。可通过“舰队：切换弹药使用”控制项开关。`
+	`- "never"：你的护卫舰绝不会使用副武器。`
+	`- "frugal"：仅当护卫舰耐久较低，或星系内的敌对势力强于你的舰队与友军时，才使用副武器。`
+	`- "always"：护卫舰开火时始终使用副武器。`
+
+tip "   Regenerating ammo"
+	`如果副武器用的弹药能在飞行中补充，例如用冲压集气器收集燃料，就可以允许护航舰更自由地使用这种武器。`
+	`- “默认”：护航舰对可以补充弹药的副武器使用普通副武器的规则。`
+	`- “遵守禁用”：当“护航舰消耗弹药”设为“节俭”或“始终”时允许使用可补充的弹药，设为“从不”时仍禁用。`
+	`- “自由使用”：当护航舰开火时，允许使用弹药可补充的副武器，即使“护航舰消耗弹药”设为“从不”。`
+
+tip "Flotsam collection"
+	`控制哪些飞船可以拾取漂浮物（太空中的货物）。重叠时自动拾取。`
+	`- "关闭": 你的飞船将永远不会拾取漂浮物。`
+	`- "仅旗舰"：只有旗舰会拾取漂浮物。`
+	`- "仅限护航舰"：只有你的护航舰会拾取漂浮物。`
+	`- “开”：你的整个舰队将收集漂浮物。`
+
+tip "Repair fighters in"
+	`用于修理你舰队中停靠在母舰上的搭载舰船（如战斗机、无人机）的策略。`
+	`- "series": 修理血量最高的飞船，直到完全修复，然后转向下一个。`
+	`- "parallel"：始终修理生命值最低的飞船，使所有飞船的生命值一同提升。`
+
+tip "Damaged fighters retreat"
+	`部署后，若你的战斗机与无人机的耐久低于 50%，将自动召回母舰；若未下达手动召回命令，在耐久恢复到 75% 以上后将自动再次部署。`
+	`若你的战斗机停靠母舰期间无法修复到该阈值以上，在未按住 <shift> 的情况下下达部署命令，它们也不会离开母舰。`
+	`飞船的耐久按其护盾加上飞船瘫痪前的船体量计算。`
+
+tip "Fighters transfer cargo"
+	`战斗机停靠时会将其货物转移至母舰。`
+
+tip "Rehire extra crew when lost"
+	`着陆时自动重新招募飞行中损失的额外船员。`
+
+tip "Automatically unpark flagship"
+	`将拖到飞船列表首位的飞船自动取消停放，并设为旗舰。`
+
+tip "Prioritize flagship use"
+	`起飞时分配货物与乘客，优先分配给旗舰而非护航舰队。（若旗舰空间不足，部分任务货物或乘客仍可能转移至其他飞船。）`
+
+tip "Deadline blink by distance"
+	`对于加急任务，从截止时间中减去到目的地的距离，以确定地图标记闪烁的速度。`
+
+tip "Hide unexplored map regions"
+	`在未探索的星系区域覆盖一层暗影。探索星系后暗影会消散。`
+
+tip "Show escort systems on map"
+	`有护卫时，在星图上标记其所在星系。`
+
+tip "Show stored outfits on map"
+	`若你在某星球存储了装备，星图上会标记该星系。`
+
+tip "Always underline shortcuts"
+	`始终为按钮的快捷键加下划线。关闭时，可在任意面板按住 Alt 临时显示下划线。如果字符有双下划线，请按 Shift 加该字符对应的键。`
+
+tip "Reactivate first-time help"
+	`重新激活首次帮助对话框。`
+
+tip "Interrupt fast-forward"
+	`在着陆或飞行中出现对话、对话框或其他面板时，停止快速前进。`
+
+tip "Sell outfits without outfitter"
+	`控制交易面板中“出售装备”按钮是否允许在没有装备商时出售（无法回购）。`
+
+tip "Confirm selling outfits"
+	`在交易面板中，控制是否确认出售货舱全部装备。`
+
+tip "Confirm selling minables"
+	`在交易面板中，控制是否确认出售拾取到的矿物、特殊品和其他漂浮物。`
+
+tip "Sync FF to CapsLock"
+	`是否让快进与系统 CapsLock 键的状态保持同步。默认设置在快进键为 CapsLock 时保持二者同步。`
+
+tip "Landing zoom"
+	`着陆与起飞时启用电影级缩放`
+
+tip "Scroll speed"
+	`可滚动面板的滚动速度。`
+
+tip "Tooltip activation time"
+	`工具提示激活所需的悬停时长。`
+
+tip "Date format"
+	`游戏中日期的显示格式`
+
+tip "Parenthesize trade profits"
+	`切换港口地图模式中盈亏括号显示`
+
+tip "Notify on destination"
+	`任务目标行星提示`
+	`- "off": 不发出提示。`
+	`- “消息”：显示必须降落的目标行星。`
+	`- "both": 显示消息并播放提示音。`
+
+tip "Save message log"
+	`将消息日志包含在领航星文件中，避免关闭游戏或重读存档时丢失。这会增加存档体积，可能延长加载时间。可在消息日志面板清除存储的历史。`
+
+tip "Block screen saver"
+	`游戏运行时是否允许显示器变暗、关闭或切换至屏保。`
+
+tip "Auto refill ammo"
+	`控制弹药补充行为`
+	`- "始终": 资金足够时自动补充弹药。`
+	`- "空闲时"：仅当不花费任何费用时自动补充弹药，例如货舱或仓库中有备用弹药时。`
+	`进入装备商时，会提示补充缺失的弹药。`
+	`- "从不": 你必须一直手动补充弹药。`
+
+tip "Title bar theme"
+	`选择标题栏主题，或保留“系统默认”以使用系统设置。（仅限 Windows 10 及以上版本；在 Windows 10 上需调整窗口大小或重启游戏以使更改生效。）`
+
+tip "Window rounding"
+	`控制窗口圆角外观。（仅限 Windows 11。）`
+
+tip "Tribute confirmation"
+	`是否在向星球索取贡品时显示确认对话框。`
+	`- "关闭": 你永远不会被要求确认。`
+	`- "仅友好": 只对你友好的星球要求确认。`
+	`- “始终”：一定会要求确认。`
+
+
+
+# Gamerules
+tip "Depreciative aging"
+	`控制物品是否随时间贬值。关闭后，俘获和缴获物品仍可设定独立的折旧价值。`
+
+tip "Minimum value"
+	`装备或飞船折旧后相对于原价的最低价值。购买的物品从 100% 价值开始，按其他折旧规则逐渐降至此值。`
+
+tip "Captured value"
+	`俘获的装备和飞船的价值。俘获飞船时仍安装在船上的装备视为俘获所得。俘获之前拆下的装备视为缴获所得。`
+	`若此值高于“最低价值”，俘获装备会继续折旧至最低价值。若此值低于最低价值，则物品价值固定在此值。`
+	`在已有存档中把此值提高到“最低价值”之上，也不会让已经俘获的物品开始折旧。`
+
+tip "Plundered value"
+	`缴获装备的价值。登舰时从对方船上拆下的已安装装备视为缴获所得。`
+	`若此值高于“最低价值”，缴获装备会继续折旧至最低价值。若此值低于最低价值，则物品价值固定在此值。`
+	`在已有存档中把此值提高到“最低价值”之上，也不会让已经缴获的物品开始折旧。`
+
+tip "Jettisoned value"
+	`飞船抛出或爆炸时掉落的装备的价值。留空时，装备保持抛出前的价值。`
+	`若此值高于“最低价值”，被抛出的装备会继续折旧至最低价值。若此值低于最低价值，则物品价值固定在此值。`
+	`在已有存档中把此值提高到“最低价值”之上，也不会让此前抛出的物品开始折旧。`
+
+tip "Cargo is plunder"
+	`关闭时，从飞船货舱取出的装备，或俘获时仍留在其货舱内的装备，不视为缴获所得，按“最低价值”计价。`
+	`开启时，此类装备按“缴获价值”计价。`
+
+tip "Grace period"
+	`新购装备或飞船开始折旧前的天数。这让你可以短暂试用，若不满意可原价售回。`
+
+tip "Maximum age"
+	`宽限期结束后，装备或飞船完全折旧所需的天数。`
+
+tip "Daily depreciation"
+	`物品每日保留的可折旧价值百分比。仅影响折旧计算中的指数项。若设为100%，物品仍会线性贬值。`
+
+tip "Spawn attempt period"
+	`游戏尝试生成人物飞船的平均帧数。每帧在0到该值-1间随机，若为0则尝试生成。值越高，生成率越低。`
+
+tip "No spawn weight"
+	`人物飞船刷出失败权重。刷出尝试失败的概率 = 此值 / (所有人物飞船权重之和 + 此值)。`
+
+tip "NPC max mining time"
+	`限制随机生成的采矿型NPC在当前星系中的采矿帧数，避免采空小行星。任务生成船只不受此限。`
+
+tip "Universal frugal threshold"
+	`具有「节俭」性格的飞船，仅当其生命值（护盾+船体-失效时的船体值）等于或低于此百分比，或当星区内敌对势力远强于它们时，才会使用消耗弹药或燃料的武器。`
+
+tip "Ships lock when captured"
+	`决定被俘获飞船的计算机是否锁定，并限制部分功能。可在船厂重布线路以解除锁定。`
+	`被锁定的飞船不能充当旗舰，不能开火、使用护盾发生器或船体维修功能、使用战斗机或无人机机库，也无法用货舱或铺位承接任务和交易等。`
+
+tip "Rewiring cost multiplier"
+	`飞船重布线路的费用相对于未折旧船体原价的比例。`
+
+tip "Locked hull value multiplier"
+	`计算机系统锁定时，船体的出售价值倍率。此倍率与折旧倍率相乘。`
+
+tip "Universal ramscoop"
+	`决定是否在所有飞船上激活“通用冲压集气器”。它能为每艘飞船提供极少量燃料，无论是否安装了常规集气器。其燃料收集效率随距离恒星衰减更严重，必须尽可能靠近恒星才能获得真正增益。启用后可避免在燃料耗尽且星系内没有可求助NPC时被迫重读存档。`
+
+tip "Minimum arrival distance"
+	`所有系统的最小抵达距离。适用于超光速驱动和跳跃驱动。若系统定义的距离大于此值，则使用系统定义值。若此游戏规则为“未设置”，则始终使用系统定义值。`
+
+tip "Minimum departure distance"
+	`所有系统的最小出发距离。飞船必须距离星系中心超过此距离才能跳跃。若某星系定义的距离更大，则使用该星系的值。`
+
+tip "Habitable arrival distance"
+	`若启用，则未定义抵达距离的星系将采用与该星系宜居距离相同的抵达距离。`
+	`请注意，原版游戏未定义任何抵达距离。未定义抵达距离的星系会让飞船出现在宜居行星附近；若没有宜居行星，则出现在星系中心附近。`
+
+tip "   Minimum distance"
+	`若“宜居抵达距离”游戏规则为真，宜居距离低于此值的星系将改用此值作为抵达距离。若“最小抵达距离”游戏规则已设置且高于此值，则以该规则为准。`
+
+tip "   Maximum distance"
+	`若“宜居抵达距离”游戏规则为真，宜居距离高于此值的星系将改用此值作为抵达距离。`
+
+tip "Fleet multiplier"
+	`全局系统内随机舰队生成倍率`
+
+tip "Lock gamerules"
+	`控制创建领航星后能否更改游戏规则。若为真，该领航星的主菜单上将不显示游戏规则按钮。对现有领航星设置后将无法返回此菜单。`
+
+tip "Disabled only"
+	`决定非搭载舰射出的流弹免疫是否只保护已失去行动能力的飞船。关闭时，无论目标能否行动，均可获得对非搭载舰流弹的免疫。`
+	`流弹指投射物撞上其预定目标之外的飞船。免疫流弹的飞船只会受到明确瞄准它的投射物伤害。此规则不免除附近爆炸造成的伤害。`
+	`若投射物发射后、命中前目标失去行动能力并获得流弹免疫，该投射物将失去对它的锁定，也不会与它碰撞。`
+
+tip "Disabled only (fighters)"
+	`决定搭载舰射出的流弹免疫是否只保护已失去行动能力的飞船。关闭时，无论目标能否行动，均可获得对搭载舰流弹的免疫。`
+
+tip "Can't receive"
+	`控制哪些非搭载舰不会被流弹击中。`
+	`- “无”：所有飞船都可能被流弹击中。`
+	`- “玩家”：玩家拥有的飞船免疫流弹。`
+	`- “全部”：所有飞船免疫流弹。`
+
+tip "Can't receive (fighters)"
+	`控制哪些搭载舰（战斗机和无人机）不会被流弹击中。`
+	`- “无”：所有战斗机都可能被流弹击中。`
+	`- “玩家”：玩家拥有的战斗机免疫流弹。`
+	`- “全部”：所有战斗机免疫流弹。`
+
+tip "Can't create"
+	`控制哪些非搭载舰不能产生流弹碰撞。`
+	`- “无”：所有飞船都可能造成流弹误击。`
+	`- “玩家”：只有玩家的飞船不能造成流弹误击。`
+	`- “全部”：所有飞船都不能造成流弹误击。`
+
+tip "Can't create (fighters)"
+	`控制哪些搭载舰（战斗机和无人机）不能产生流弹碰撞。`
+	`- “无”：所有战斗机都可能造成流弹误击。`
+	`- “玩家”：只有玩家的战斗机不能造成流弹误击。`
+	`- “全部”：所有战斗机都不能造成流弹误击。`
+
+tip "Universal ammo stocking"
+	`控制是否允许在任何装备商处购买已安装或货舱中的大部分副武器的弹药，即使该商人不常售此类弹药。启用时，每种副武器的描述会标明其是否可随处补给。`
+
+tip "Roll chance"
+	`控制每次跃迁进入星系时，尝试生成劫掠舰队的概率。`
+	`劫掠舰队是某些星系中可能出现的敌对舰队，常在你舰队的货运吸引力远高于威慑力时出现。只要此规则不为 0%，即可在玩家信息面板查看劫掠舰队出现的概率。`
+
+tip "Attraction multiplier"
+	`乘算所有自有飞船对劫掠舰队的吸引力。200% 时达到同一遇袭概率所需的货舱空间减半，50% 时则需要两倍货舱空间。`
+
+tip "Deterrence multiplier"
+	`乘算所有自有飞船对劫掠舰队的威慑力。200% 时达到同一保护程度所需的火力减半，50% 时则需要两倍火力。`
+
+tip "Fleet spawn attempts"
+	`进入星系时，若你的舰队吸引劫掠者且通过劫掠舰队生成判定，此值是最多可生成的舰队数。`
+
+tip "Fleet size limitation"
+	`设定玩家同时可拥有的活跃护航舰数量上限。启用时，旗舰、停泊及搭载飞船（战斗机/无人机）不计入容量。超出容量无法捕获飞船或从星球起飞。`
+	`- "无": 你可以拥有任意数量的护卫。`
+	`- "舰队上限"：可指挥的护航舰数量有限。`
+	`- "船员上限"：活跃护航船的基础船员需求不得超过限制。`
+	`- 「管理上限」：该上限与每艘船的「管理费用」挂钩，越大的船费用越高。`
+
+tip "Default max escort count"
+	`如果舰队规模限制为“舰船上限”，则此为同时可激活的默认最大护航数。该值可通过剧情事件增加。对现有领航星修改无效。`
+
+tip "Default max escort crew"
+	`如果舰队规模限制为“船员上限”，则这是你所有护航舰的基础所需船员（即排除炮台等装备添加的必需船员）的默认最大总和。自动化船只将使用等值船员数。此值可通过剧情事件增加。更改现有领航星上的此值将无效。`
+
+tip `Default admin cap`
+	`若舰队规模限制为“管理上限”，则此为默认最大管理容量。每艘飞船都有独立的管理成本，计入您的总容量。此数值可通过剧情事件提升。在现有领航星上更改此值无效。`
+
+tip "Permadeath"
+	`是否启用永久死亡模式，以及其行为方式。`
+	`- "lock on death"：死亡时，该驾驶员将被锁定。进入此状态后无法再载入其任何存档，但你仍可保留存档文件以分享和留念。`
+	`- "delete on death"：死亡时，该驾驶员的存档文件将被删除。`
+	`- "lock on takeoff"：离开行星时，该驾驶员将被锁定；在行星上着陆后解除锁定。会强制启用“限制读档”游戏规则。`
+	`- "delete on takeoff"：离开行星时，该驾驶员的存档文件将被删除，仅在着陆时重新创建。会强制启用“单存档文件”与“限制读档”游戏规则。`
+
+tip "Single save file"
+	`若启用，该驾驶员同一时间只能拥有一个存档文件。你将无法创建快照，游戏也不会为之前每一天生成自动存档。只会保存你最近一次的着陆点。`
+
+tip "Restricted save loading"
+	`若启用，该驾驶员在未处于行星上时无法重新载入存档文件。`
+
+tip "Profit sharing"
+	`控制是否将俘获飞船的价值分给旗舰船员，以及如何分配。`
+	`- “关闭”：你保留俘获飞船的全部价值。`
+	`- “阵亡船员”：向俘获飞船时阵亡的船员家属支付抚恤金。即使俘获未成功，也可能要支付最低抚恤金。`
+	`- “幸存船员”：按俘获飞船的价值向幸存船员支付奖金。`
+	`- “全体船员”：按上述规则同时向阵亡和幸存船员支付款项。`
+
+tip "Captain shares"
+	`启用俘获收益分配且成功俘获飞船时，船长可分得的份额数。`
+
+tip "Dead crew shares"
+	`当俘获收益分配设为“阵亡船员”或“全体船员”时，每名阵亡船员的家属可分得的份额数。`
+
+tip "Surviving crew shares"
+	`当俘获收益分配设为“幸存船员”或“全体船员”时，每名幸存船员可分得的份额数。`
+
+tip "Minimum per casualty"
+	`启用抚恤金且登舰时有船员阵亡，必须向每名阵亡船员家属支付的最低信用点数。即使未能俘获飞船，也必须支付。`
+
+tip "Capture value basis"
+	`控制用俘获飞船价值的多少百分比来计算每份分成。留空时，按飞船处于俘获状态时的出售价格计价。`
+
+tip "Same government probability"
+	`投射物与同一政权飞船相撞的概率。投射物相对该飞船越慢，越不容易造成友军误伤。带“safe”属性的武器不会误伤友军。`
+
+tip "Allied government probability"
+	`投射物与友好飞船相撞的概率。友舰以这种方式中弹时不会被激怒。`
+
+tip "Fighter probability multiplier"
+	`战斗机和无人机发射的投射物，或与它们相交的投射物，造成友军误伤的概率乘以此值。`
+
+tip "Carrier exception"
+	`母舰编队免受彼此误伤。母舰不会击中自己的战斗机，战斗机之间也不会互相击中或击中母舰。`
+
+tip "Damage multiplier"
+	`此倍率作用于友军误伤的伤害。爆炸伤害以及对主动瞄准飞船造成的伤害不受影响。`
+
+tip "Take off protection"
+	`从行星起飞时，游戏会为当前星系预生成相当于五秒内可能出现的舰队。这条规则按舰队对你或其他政权的敌意限制哪些舰队可以出现。设为“关闭”以外的选项时，起飞时也不会生成劫掠舰队。`
+	`- “关闭”：所有舰队均可生成。`
+	`- “宽松”：敌视当前星系的舰队不会生成。例如，从共和国行星起飞时不会预先生成海盗舰队，但从海盗行星起飞时可能会生成。`
+	`- “严格”：敌视玩家的舰队不会生成，即使你位于敌对政权控制的星系。`
+
+tip "Protection duration"
+	`启用“起飞保护”时，指定起飞后额外阻止敌对舰队生成的秒数。保护只在起飞所在星系生效，一旦跃迁到其他星系，剩余保护时间即失效。`
+
+
+# Boarding panel:
+tip `boarding: in cargo`
+	`此物品位于飞船货舱中。`
+
+tip `boarding: installed`
+	`此物品已安装在飞船上。拆除后可能导致飞船无法运作。`
+
+
+
+# Player info panel:
+tip `player info: player:`
+	`你的名字，也就是别人对你的称呼。`
+
+tip `player info: net worth:`
+	`账户中的现金加上所有资产的总值，再扣除未偿债务。`
+
+tip `player info: fleet cargo:`
+	`整支舰队的货舱使用量和总容量，停泊的飞船不计入。`
+
+tip `player info: time played:`
+	`此存档记录的总游戏时间。载入旧存档会丢失该存档之后积累的游戏时间。`
+
+tip `player info: combat rating:`
+	`你的战斗经验。高超的战斗水平可能为你打开某些门路，也可能招来麻烦……`
+
+tip `player info: rank:`
+	`你当前的战斗等级和头衔。共 22 级，等级越高越难达到。`
+
+tip `player info: experience:`
+	`你累积的战斗经验总量。使飞船失去行动能力可获得战斗经验，飞船越值钱，经验越多。你亲自击瘫飞船或由护航舰击瘫都计入。`
+
+tip `player info: for next rank:`
+	`达到下一级还需获得的战斗经验。`
+
+tip `player info: piracy threat:`
+	`每次进入星系时遇到劫掠舰队的概率。舰队货运能力很大而自卫火力不足时，容易吸引来袭者。“货运”评分超过“舰队”评分越多，遇到劫掠舰队的概率越高。`
+
+tip `player info: cargo:`
+	`衡量整支舰队货舱空间对劫掠风险影响的指标。`
+
+tip `player info: fleet:`
+	`衡量整支舰队火力对劫掠风险影响的指标。`
+
+tip `player info: salary:`
+	`你获准领取的每日薪金收入。`
+
+tip `player info: tribute:`
+	`你征服的行星所缴纳的每日贡金。`
+
+tip `player info: licenses:`
+	`你拥有的执照。执照允许你购买某些装备和飞船。`

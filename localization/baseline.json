@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "upstream_ref": "continuous",
+  "upstream_commit": "8d2a587513f1013887064d196c4fde668b51b98c",
+  "ui_coverage": {
+    "flight checks.txt": {
+      "display_tokens": 10,
+      "translated_tokens": 10
+    },
+    "help.txt": {
+      "display_tokens": 121,
+      "translated_tokens": 115
+    },
+    "interfaces.txt": {
+      "display_tokens": 246,
+      "translated_tokens": 243
+    },
+    "landing messages.txt": {
+      "display_tokens": 8,
+      "translated_tokens": 8
+    },
+    "messages.txt": {
+      "display_tokens": 28,
+      "translated_tokens": 28
+    },
+    "ratings.txt": {
+      "display_tokens": 42,
+      "translated_tokens": 42
+    },
+    "swizzles.txt": {
+      "display_tokens": 0,
+      "translated_tokens": 0
+    },
+    "tooltips.txt": {
+      "display_tokens": 806,
+      "translated_tokens": 806
+    },
+    "capacities.txt": {
+      "display_tokens": 15,
+      "translated_tokens": 15
+    }
+  },
+  "hardcoded_port": {
+    "display_at_draw": 137,
+    "exact": 545,
+    "identical-expression": 2,
+    "reviewed_variant": 8,
+    "ui_data": 5,
+    "indentation": 4,
+    "display_call_changed": 5,
+    "no_op": 2,
+    "unresolved": 1,
+    "rule_prompt_moved": 17,
+    "reviewed_replacements": 19,
+    "display_labels_for_version": 318
+  },
+  "unmatched_donor_rows": [
+    {
+      "row": 389,
+      "file": "source/OutfitterPanel.cpp",
+      "line": "+ \" free.\");",
+      "upstream_evidence": {
+        "same_literals": [
+          "+ Format::MassString(space) + \" free.\";",
+          "message += \" only has \" + Format::CargoString(freeCargo, \"cargo space\") + \" free.\";"
+        ],
+        "similar": [
+          "+ \" free\";"
+        ]
+      }
+    }
+  ],
+  "sha256": {
+    "localization/zh_ui/capacities.txt": "b8c08e7647441c23fecfe6c6168b6897e8a1da0e989dddace7551f35a52d1ae2",
+    "localization/zh_ui/display labels.txt": "79d59c426a3a505ce40b9d94186ccae970210e5483ca9ff16d18e2342e44e403",
+    "localization/zh_ui/flight checks.txt": "39fa72fc2b3f711b70458bff368618c45c09d86dba6758e8ce35b2492a668ade",
+    "localization/zh_ui/help.txt": "bb637421ef21af2dff2c93c4350ac86355eb34bc5aead9fc18d51395aca6543c",
+    "localization/zh_ui/interfaces.txt": "7e66f4f42e5a42db672d2344b100e107a72e850c48c98a50a5bce8b392d5617d",
+    "localization/zh_ui/landing messages.txt": "33768672191d0a78db9ec247cdc2a85ee4af56bd1d02c0cb702d47edda42f6a5",
+    "localization/zh_ui/messages.txt": "e48f69d020f54c59ac22164c7d47e15b408e67db0fb5ba2202bc6c5c5522864b",
+    "localization/zh_ui/ratings.txt": "6aae80dea0237898a27e89d4f51380b9dc18d7a443cff897a50e602bc1e7d04f",
+    "localization/zh_ui/swizzles.txt": "c7569e2c031d86a3157f905d78a3b242d978d9f1da913ed0e9e5551228f18b2c",
+    "localization/zh_ui/tooltips.txt": "aeebdcf7149810a4605c850b9d64ba31d496b3ca13ad4c8708648759c82fe5f3",
+    "localization/hardcoded_zh.json": "255c3d4da98afcb08db1a10b95d6d7ccb24ef753e3f51ea7a45f9586e1dbd6b0",
+    "scripts/inject_hardcoded.py": "59aa33abe607cdc09a1053b2015dba29e8f1491b7e80f8c47e092456cbe66f94"
+  }
+}

@@ -1,0 +1,51 @@
+# Copyright (c) 2026 by Amazinite
+#
+# Endless Sky is free software: you can redistribute it and/or modify it under the
+# terms of the GNU General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+#
+# Endless Sky is distributed in the hope that it will be useful, but WITHOUT ANY
+# WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+# PARTICULAR PURPOSE. See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along with
+# this program. If not, see <https://www.gnu.org/licenses/>.
+
+"display capacities"
+	"outfit space" "剩余装备空间："
+		required
+	"weapon capacity" "    武器容量："
+		required
+	"engine capacity" "    引擎容量："
+		required
+	"gun ports" "剩余炮口："
+		required
+	# A rare gun port type found on some massive ships:
+	"spinal mount" "剩余轴炮挂点："
+		optional
+	"turret mounts" "剩余炮塔挂点："
+		required
+
+	# Avgi capacities:
+	"anchor point" "剩余锚定点："
+		optional
+	"lasing power" "剩余激光功率："
+		optional
+	"magnetic nozzle" "剩余磁喷管："
+		optional
+
+	# Bunrodea capacities:
+	"reactor upgrades" "剩余反应堆升级位："
+		optional
+	"relay upgrades" "剩余中继器升级位："
+		optional
+	"nanite upgrades" "剩余纳米机械升级位："
+		optional
+	"solar cell" "剩余太阳能电池位："
+		optional
+
+	# Successor capacities:
+	"multimodal armor" "剩余多模态装甲位"
+		optional
+	"shield connection point" "剩余护盾连接位"
+		optional
