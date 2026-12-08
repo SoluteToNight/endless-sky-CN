@@ -2827,6 +2827,31 @@
       "count": 1
     },
     {
+      "file": "source/TradingPanel.cpp",
+      "line": "\tfont.Draw(\"Commodity\", Point(MIN_X + NAME_X, y), selected);",
+      "zh": "\tfont.Draw(\"商品\", Point(MIN_X + NAME_X, y), selected);"
+    },
+    {
+      "file": "source/TradingPanel.cpp",
+      "line": "\tfont.Draw(\"Price\", Point(MIN_X + PRICE_X, y), selected);",
+      "zh": "\tfont.Draw(\"价格\", Point(MIN_X + PRICE_X, y), selected);"
+    },
+    {
+      "file": "source/TradingPanel.cpp",
+      "line": "\tfont.Draw(\"In Hold\", Point(MIN_X + HOLD_X, y), selected);",
+      "zh": "\tfont.Draw(\"货舱存量\", Point(MIN_X + HOLD_X, y), selected);"
+    },
+    {
+      "file": "source/TradingPanel.cpp",
+      "line": "\tfont.Draw(\"free:\", Point(MIN_X + SELL_X + 5, lastY), selected);",
+      "zh": "\tfont.Draw(\"剩余：\", Point(MIN_X + SELL_X + 5, lastY), selected);"
+    },
+    {
+      "file": "source/TradingPanel.cpp",
+      "line": "\t\tfont.Draw(\"Profit\", Point(MIN_X + PROFIT_X, FIRST_Y), selected);",
+      "zh": "\t\tfont.Draw(\"利润\", Point(MIN_X + PROFIT_X, FIRST_Y), selected);"
+    },
+    {
       "file": "source/OutfitterPanel.cpp",
       "line": "\t\t\t\t\t\t\"If you want to install more ammunition, you must first install another of these weapons.\");",
       "zh": "\t\t\t\t\t\t\"若要安装更多弹药，必须先再安装一件此类武器。\");"

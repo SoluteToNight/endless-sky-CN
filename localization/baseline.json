@@ -46,7 +46,7 @@
     "no_op": 2,
     "unresolved": 13,
     "indentation": 1,
-    "reviewed_replacements": 23,
+    "reviewed_replacements": 28,
     "display_labels_for_version": 248
   },
   "unmatched_donor_rows": [
@@ -193,7 +193,7 @@
     "localization/zh_ui/ratings.txt": "6aae80dea0237898a27e89d4f51380b9dc18d7a443cff897a50e602bc1e7d04f",
     "localization/zh_ui/swizzles.txt": "c7569e2c031d86a3157f905d78a3b242d978d9f1da913ed0e9e5551228f18b2c",
     "localization/zh_ui/tooltips.txt": "07e6b93837f8da0308a0d7f6d943efa7d0a46e690dd9891821702ea3a9d0707b",
-    "localization/hardcoded_zh.json": "2ab57101c5b8830731ca13629b56051285051c93fec5cfe2554d7313d867ba16",
+    "localization/hardcoded_zh.json": "8ab3a0a4d987035d0e0cebcbc416a6be97354664584840f75a7d4e94431296d4",
     "scripts/inject_hardcoded.py": "9731237fe7870dda8617281a67d4e383a5488943c076638453efbb35ee5f8d27"
   }
 }
