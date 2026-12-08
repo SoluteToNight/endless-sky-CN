@@ -47,40 +47,21 @@ feature/cjk-localization   ← 滚动汉化主线（持续向前维护，定期�
 
 ---
 
-## 3. 标准制品清单（每版本 6 大制品 + 2 个清单）
+## 3. 标准制品清单（每版本 5 大制品 + 2 个清单）
 
-每个 Release 统一发布以下资产（Windows x64 目标平台）：
+每个 Release 统一发布以下资产（Windows x64 目标平台）；所有完整便携包与安装程序在 `cmake --install` / 压缩 / `cpack` 之前均已将完整中文 `data/`（Remis 导出的对齐译文 + 该版本 `localization/zh_ui/*` 覆盖到 `data/_ui/`）打包内置：
 
 | # | 文件名 | 类型 | 内部结构与说明 |
 |---|---|---|---|
 | 1 | `EndlessSky-<ver>-zh-CN-data.zip` | 独立译文覆盖包 | 根目录含 `data/`（Remis 导出的对齐译文 + 该版本 `localization/zh_ui/*` 覆盖到 `data/_ui/`）与 `release_package_manifest.json`。适用于已有 CJK 引擎的玩家直接覆盖游戏 `data/` 目录。 |
-| 2 | `EndlessSky-<ver>-zh-CN-plugin.zip` | 插件化译文包 | 顶层含 `endless-sky-zh-CN/` 目录（兼容 ES 0.10.13+ 直接放入 `plugins/` 免解压加载，也兼容解压到 `plugins/`），内含合规 `plugin.txt`、`data/`、`copyright`、`README.md`、`release_package_manifest.json`。 |
-| 3 | `EndlessSky-<ver>-zh-CN-win64-hardcoded.zip` | 硬编码注入版便携包 | CJK 引擎 + `inject_hardcoded.py` 注入后的 `Endless Sky.exe` + 完整中文 `data/`（含 `zh_ui` 与字体）+ DLL + 完整游戏资源。 |
-| 4 | `EndlessSky-<ver>-zh-CN-win64-hardcoded-setup.exe` | 硬编码注入版安装程序 | 与 #3 完全一致内容的 NSIS 安装程序（CPack 生成）。 |
-| 5 | `EndlessSky-<ver>-zh-CN-win64-clean.zip` | 无硬编码注入版便携包 | 纯净英文 C++ 源码编译的 CJK 引擎 + 完整中文 `data/`（含 `zh_ui` 与字体）+ DLL + 完整游戏资源。 |
-| 6 | `EndlessSky-<ver>-zh-CN-win64-clean-setup.exe` | 无硬编码注入版安装程序 | 与 #5 完全一致内容的 NSIS 安装程序（CPack 生成）。 |
-| 7 | `SHA256SUMS.txt` | 校验文件 | 上述全部制品的 SHA-256 校验和。 |
-| 8 | `release-manifest.json` | 机器可读元数据 | 记录上游 Ref/SHA、汉化 Ref/SHA、Remis 覆盖率与分层命中数、硬编码注入命中率、`_ui` 覆盖列表及所有制品的校验和与大小。 |
+| 2 | `EndlessSky-<ver>-zh-CN-win64-hardcoded.zip` | 硬编码注入版便携包 | CJK 引擎 + `inject_hardcoded.py` 注入后的 `Endless Sky.exe` + 完整中文 `data/`（含 `_ui` 与字体）+ DLL + 完整游戏资源。 |
+| 3 | `EndlessSky-<ver>-zh-CN-win64-hardcoded-setup.exe` | 硬编码注入版安装程序 | 与 #2 完全一致内容的 NSIS 安装程序（CPack 生成）。 |
+| 4 | `EndlessSky-<ver>-zh-CN-win64-clean.zip` | 无硬编码注入版便携包 | 纯净英文 C++ 源码编译的 CJK 引擎 + 完整中文 `data/`（含 `_ui` 与字体）+ DLL + 完整游戏资源。 |
+| 5 | `EndlessSky-<ver>-zh-CN-win64-clean-setup.exe` | 无硬编码注入版安装程序 | 与 #4 完全一致内容的 NSIS 安装程序（CPack 生成）。 |
+| 6 | `SHA256SUMS.txt` | 校验文件 | 上述全部制品的 SHA-256 校验和。 |
+| 7 | `release-manifest.json` | 机器可读元数据 | 记录上游 Ref/SHA、汉化 Ref/SHA、Remis 覆盖率与分层命中数、硬编码注入命中率、`_ui` 覆盖列表及所有制品的校验和与大小。 |
 
-### 3.1 插件包（`plugin.txt`）规范
-`endless-sky-zh-CN/plugin.txt` 由发布脚本自动生成，遵循 Endless Sky 官方插件规范：
-
-```text
-name "Endless Sky 简体中文汉化包 (zh-CN)"
-about "Endless Sky 简体中文数据译文插件包（由 AgenticRemis 按对应上游版本精确对齐导出）。"
-about "注意：本插件仅提供数据层中文译文，需配合支持 FreeType CJK 渲染的 Endless Sky 中文版引擎使用。"
-version "<release-tag>"
-authors
-	"SoluteToNight & Endless Sky CN Contributors"
-tags
-	"localization"
-	"zh-CN"
-	"translation"
-dependencies
-	"game version" "<upstream-version>"
-```
-
-> **插件模式说明**：Endless Sky 的插件加载机制对部分数据节点采用“合并/追加”而非完全覆盖。若个别条目在插件模式下出现双语并存或重复显示，建议玩家改用 **独立译文覆盖包（`-data.zip`）** 或 **完整安装包/便携包**。
+> **为什么默认不发布插件化译文包（`-plugin.zip`）**：Endless Sky 的插件机制对原版 `data/` 采用叠加合并而非覆盖，将整套译文作为插件加载会触发数千条 `Duplicate definition of mission` 告警以及描述/词库/开局项中英双语追加。`build_release.py` 仅保留 `--include-plugin` 作为实验性开关，标准发布统一采用 **覆盖原文包（`-data.zip`）** 与 **预置中文 `data/` 的完整便携包/安装程序**。
 
 ---
 
@@ -93,9 +74,9 @@ dependencies
 ### 4.1 流水线阶段
 1. **环境预检**：校验 Git 仓库、Remis 服务（`GET /api/agent/preflight`）、`cmake`/`ninja`/`cpack`/`makensis`/`x86_64-w64-mingw32-g++`。
 2. **Remis 译文导出**：从 `--upstream-ref` 解析完整 SHA，与 `--build-ref` 的汉化清单交叉核对，再将 SHA 传给 Remis。导出保存目标原文和译文的快照 ID、两个 ZIP 和分层命中统计。使用 `-SnapshotId` 可重建同一输入，`-OutputRoot` 指向独立复建目录。Remis 覆盖率仅统计 UI 覆盖前、可提取的源条目。
-3. **UI 译文叠加与纯文本包构建**：
+3. **UI 译文叠加与独立译文包构建**：
    - 将目标 `--build-ref` 中的 `localization/zh_ui/*.txt` 覆盖到导出树的 `_ui/`；
-   - 打包 `EndlessSky-<ver>-zh-CN-data.zip` 与 `EndlessSky-<ver>-zh-CN-plugin.zip`。
+   - 打包 `EndlessSky-<ver>-zh-CN-data.zip`（如显式传入 `--include-plugin` 才额外生成实验性插件包）。
 4. **隔离 Worktree 双变体编译与打包**：
    - 使用 `git worktree add --detach` 在仓库 `.release-worktrees/`（已加入 `.gitignore`）下创建带本次发布标识的独立目录，检出 `--build-ref`；
    - 将中文译文树叠加到该临时 worktree 的 `data/`（保证 `cmake --install` 与 `cpack` 打包出的安装程序均内含完整中文 `data/`）；
@@ -129,7 +110,7 @@ dependencies
 ./scripts/release.ps1 -BuildRef v0.11.4-cn -UpstreamRef v0.11.4 -ReleaseTag v0.11.4-cn -VersionLabel v0.11.4 -Publish -Draft
 ```
 
-### 5.3 仅导出纯译文包与插件包（跳过 C++ 编译，数秒完成）
+### 5.3 仅导出独立译文覆盖包（跳过 C++ 编译，数秒完成）
 ```powershell
 ./scripts/release.ps1 -BuildRef v0.11.4-cn -UpstreamRef v0.11.4 -ReleaseTag v0.11.4-cn -VersionLabel v0.11.4 -SkipBuild
 ```

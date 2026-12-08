@@ -362,7 +362,7 @@ def render_release_notes(manifest: dict[str, Any]) -> str:
         "",
         "- **大多数 Windows 玩家**：推荐下载 `*-win64-hardcoded-setup.exe`（安装版）或 `*-win64-hardcoded.zip`（免安装便携版），界面与剧情汉化最完整。",
         "- **需要无硬编码纯净引擎**：可下载 `*-win64-clean-setup.exe` 或 `*-win64-clean.zip`（仅含 CJK 渲染引擎与数据层汉化）。",
-        "- **已有 CJK 引擎仅需更新译文**：可下载 `*-zh-CN-data.zip` 直接覆盖 `data/`，或下载 `*-zh-CN-plugin.zip` 放入 `plugins/` 目录启用。",
+        "- **已有 CJK 引擎仅需更新译文**：下载 `*-zh-CN-data.zip` 直接覆盖游戏 `data/` 目录（含全部主数据译文与 `_ui/` 界面译文）。",
         "",
     ])
     return "\n".join(lines)
@@ -442,7 +442,8 @@ def main() -> None:
     parser.add_argument("--mapping", help="可选：显式指定 hardcoded_zh.json 路径")
     parser.add_argument("--zh-ui-dir", help="可选：显式指定 zh_ui 目录路径")
     parser.add_argument("--strict-hardcoded", action="store_true", help="硬编码注入存在未命中条目时中止构建")
-    parser.add_argument("--skip-build", action="store_true", help="跳过 C++ 编译，仅生成独立译文包与插件包")
+    parser.add_argument("--skip-build", action="store_true", help="跳过 C++ 编译，仅生成独立译文覆盖包")
+    parser.add_argument("--include-plugin", action="store_true", help="实验性：额外生成插件化译文包（默认关闭，因 ES 插件合并机制会产生重复任务警告与双语追加）")
     parser.add_argument("--skip-installer", action="store_true", help="跳过 NSIS 安装程序生成")
     parser.add_argument("--keep-worktree", action="store_true", help="构建完成后保留临时 worktree 便于调试")
     parser.add_argument("--publish", action="store_true", help="完成后通过 gh release 自动发布到 GitHub")
@@ -558,25 +559,26 @@ def main() -> None:
             json.dumps(export_manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
         )
 
-        # 4. Package data zip & plugin zip
+        # 4. Package data zip (and optional experimental plugin zip)
         ver = args.version_label
         data_zip = out_dir / f"EndlessSky-{ver}-zh-CN-data.zip"
         build_data_zip(export_dir, data_zip)
-        register_artifact(data_zip, "独立译文覆盖包（覆盖游戏 data/ 目录）")
+        register_artifact(data_zip, "独立译文覆盖包（覆盖游戏 data/ 目录，含主数据与 _ui 汉化）")
 
-        plugin_zip = out_dir / f"EndlessSky-{ver}-zh-CN-plugin.zip"
-        copyright_src = out_dir / "inputs" / "copyright"
-        copyright_src.write_bytes(read_git_file(build_sha, "copyright"))
-        build_plugin_zip(
-            export_dir,
-            plugin_zip,
-            release_tag=args.release_tag,
-            upstream_ref=args.upstream_ref,
-            upstream_sha=upstream_sha,
-            version_label=ver,
-            copyright_file=copyright_src,
-        )
-        register_artifact(plugin_zip, "Endless Sky 插件化译文包（放入 plugins/ 目录）")
+        if args.include_plugin:
+            plugin_zip = out_dir / f"EndlessSky-{ver}-zh-CN-plugin.zip"
+            copyright_src = out_dir / "inputs" / "copyright"
+            copyright_src.write_bytes(read_git_file(build_sha, "copyright"))
+            build_plugin_zip(
+                export_dir,
+                plugin_zip,
+                release_tag=args.release_tag,
+                upstream_ref=args.upstream_ref,
+                upstream_sha=upstream_sha,
+                version_label=ver,
+                copyright_file=copyright_src,
+            )
+            register_artifact(plugin_zip, "实验性：Endless Sky 插件化译文包（不推荐直接替代覆盖包）")
 
         # 5. Build clean & hardcoded variants inside isolated worktree
         if not args.skip_build:

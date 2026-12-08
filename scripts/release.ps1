@@ -19,6 +19,7 @@
 	[string]$ZhUiDir = "",
 	[switch]$StrictHardcoded,
 	[switch]$SkipBuild,
+	[switch]$IncludePlugin,
 	[switch]$SkipInstaller,
 	[switch]$KeepWorktree,
 	[switch]$Publish,
@@ -80,6 +81,7 @@ if ($OutputRoot) { $pyArgs += @("--output-root", $OutputRoot) }
 if ($ZhUiDir) { $pyArgs += @("--zh-ui-dir", $ZhUiDir) }
 if ($StrictHardcoded) { $pyArgs += "--strict-hardcoded" }
 if ($SkipBuild) { $pyArgs += "--skip-build" }
+if ($IncludePlugin) { $pyArgs += "--include-plugin" }
 if ($SkipInstaller) { $pyArgs += "--skip-installer" }
 if ($KeepWorktree) { $pyArgs += "--keep-worktree" }
 if ($Publish) { $pyArgs += "--publish" }
