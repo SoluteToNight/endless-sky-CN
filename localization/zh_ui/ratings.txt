@@ -1,0 +1,62 @@
+# Copyright (c) 2017 by Michael Zahniser
+#
+# Endless Sky is free software: you can redistribute it and/or modify it under the
+# terms of the GNU General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+#
+# Endless Sky is distributed in the hope that it will be useful, but WITHOUT ANY
+# WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+# PARTICULAR PURPOSE. See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along with
+# this program. If not, see <https://www.gnu.org/licenses/>.
+
+rating "combat"
+	"无害"
+	"基本无害"
+	"尚能自保"
+	"勉强胜任"
+	"近乎危险"
+	"中等威慑"
+	"不容小觑"
+	"老练战士"
+	"可敬之敌"
+	"不容小觑"
+	"凶悍斗士"
+	"强敌"
+	"恐惧战士"
+	"资深战斗领主"
+	"传奇宿敌"
+	"嗜战狂徒"
+	"极度嗜血"
+	"银河之惧"
+	"毁天灭地"
+	"灭绝使者"
+	"屠戮狂"
+	"歼星者"
+
+
+
+rating "cargo attractiveness"
+	"极低"
+	"稀缺"
+	"中等"
+	"高利润"
+	"相当珍贵"
+	"丰富"
+	"丰饶"
+	"大量掠夺品"
+	"巨富"
+	"无尽财富"
+
+rating "armament deterrence"
+	"活靶子"
+	"最低武装"
+	"薄弱防御"
+	"轻度脆弱"
+	"严密防护"
+	"中度危险"
+	"重武装"
+	"严重威胁"
+	"致命武装"
+	"无懈可击"

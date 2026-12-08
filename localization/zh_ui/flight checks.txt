@@ -1,0 +1,38 @@
+# Copyright (c) 2014 by Michael Zahniser
+#
+# Endless Sky is free software: you can redistribute it and/or modify it under the
+# terms of the GNU General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+#
+# Endless Sky is distributed in the hope that it will be useful, but WITHOUT ANY
+# WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+# PARTICULAR PURPOSE. See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along with
+# this program. If not, see <https://www.gnu.org/licenses/>.
+
+# Conversations shown when launching from a planet with insufficiently equipped ships.
+conversation "flight check: no energy!"
+	scene "scene/engine2"
+	`你已经听够了关于星舰系统故障导致的各种事故的恐怖故事，完全确信起飞前安全检查的必要性。当你聆听<ship>预热时发出的嗡嗡声、嘎嘎声和咔哒声组成的复杂交响曲时，你在心里逐项检查。电脑：正常。生命支持：正常。`
+	`	一切都很顺利，直到你准备启动系统进行测试运行……却发现发电机无法提供足够的电力来驱动它们。你得要么安装一些电池，要么换成功率更大的发电机。`
+
+conversation "flight check: no thruster!"
+	scene "scene/engine2"
+	`你已经听够了关于星舰系统故障导致的各种事故的恐怖故事，完全确信起飞前安全检查的必要性。当你聆听<ship>预热时发出的嗡嗡声、嘎嘎声和咔哒声组成的复杂交响曲时，你在心里逐项检查。电脑：正常。生命支持：正常。`
+	`	一切进展顺利，直到启动推进器进行测试的时候……你才尴尬地发现，自己根本没有安装任何推进器。该回装备店补装一个了！`
+
+conversation "flight check: no steering!"
+	scene "scene/engine"
+	`你已经听够了关于星舰系统故障导致的各种事故的恐怖故事，完全确信起飞前安全检查的必要性。当你聆听<ship>预热时发出的嗡嗡声、嘎嘎声和咔哒声组成的复杂交响曲时，你在心里逐项检查。电脑：正常。生命支持：正常。`
+	`	一切都很顺利，直到要给转向引擎点火做测试的时候……你尴尬地发现，自己根本没装任何转向装置。该回装备站把这个问题解决了！`
+
+conversation "flight check: overheating!"
+	scene "scene/engine"
+	`你已经听够了关于星舰系统故障导致的各种事故的恐怖故事，完全确信起飞前安全检查的必要性。当你聆听<ship>预热时发出的嗡嗡声、嘎嘎声和咔哒声组成的复杂交响曲时，你在心里逐项检查。电脑：正常。生命支持：正常。`
+	`	当检查清单进行到最后时，机舱已经热得令人不适。空气中弥漫着臭氧和热金属的气味，你的摄像头显示引擎附近的船体正喷出一股蒸汽或烟雾。如果你的系统在大气层内就已经这么热，一旦进入硬真空很可能就会过热。你必须要么安装冷却系统，要么用一些低热量的组件替换掉部分部件。`
+
+conversation "flight check: no bunks!"
+	scene "outfit/bunk room"
+	`你已经听够了关于星舰系统故障导致的各种事故的恐怖故事，完全确信起飞前安全检查的必要性。当你聆听<ship>预热时发出的嗡嗡声、嘎嘎声和咔哒声组成的复杂交响曲时，你在心里逐项检查。电脑：正常。生命支持：正常。`
+	`	一切都很顺利，但诊断屏幕上突然弹出一个手动确认提示。你呼叫<ship>的船员……然后尴尬地意识到，你根本没安装任何铺位。得回装备店把这个补上！`
