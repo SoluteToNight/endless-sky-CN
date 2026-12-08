@@ -1,0 +1,2999 @@
+{
+  "version": 2,
+  "description": "硬编码 C++ 整行汉化映射。line 与 zh 均为完整源码行，注入时整行替换；只列出需要翻译的显示行，查找键所在行一律不出现，因此不存在误译 key 的可能。count 表示该行在文件中出现的次数（默认 1）。",
+  "upstream_ref": "v0.11.3",
+  "entries": [
+    {
+      "file": "source/ShipInfoDisplay.cpp",
+      "line": "\ttable.Draw(\"energy\", labelColor);",
+      "zh": "\ttable.Draw(\"能量\", labelColor);"
+    },
+    {
+      "file": "source/ShipInfoDisplay.cpp",
+      "line": "\ttable.Draw(\"heat\", labelColor);",
+      "zh": "\ttable.Draw(\"热量\", labelColor);"
+    },
+    {
+      "file": "source/OutfitInfoDisplay.cpp",
+      "line": "\t\tattributeValues.emplace_back(\"instantaneous\");",
+      "zh": "\t\tattributeValues.emplace_back(\"瞬时\");"
+    },
+    {
+      "file": "source/OutfitInfoDisplay.cpp",
+      "line": "\t\tattributeValues.emplace_back(\"continuous\");",
+      "zh": "\t\tattributeValues.emplace_back(\"持续\");"
+    },
+    {
+      "file": "source/OutfitInfoDisplay.cpp",
+      "line": "\t\tattributeValues.emplace_back(weapon->Leading() ? \"leading\" : \"direct\");",
+      "zh": "\t\tattributeValues.emplace_back(weapon->Leading() ? \"前置\" : \"直接\");"
+    },
+    {
+      "file": "source/OutfitInfoDisplay.cpp",
+      "line": "\t\tstatic const string PER_SECOND = \" / second:\";",
+      "zh": "\t\tstatic const string PER_SECOND = \" / 秒:\";"
+    },
+    {
+      "file": "source/OutfitInfoDisplay.cpp",
+      "line": "\t\tstatic const string PER_SHOT = \" / shot:\";",
+      "zh": "\t\tstatic const string PER_SHOT = \" / 发:\";"
+    },
+    {
+      "file": "source/OutfitInfoDisplay.cpp",
+      "line": "\trequirementValues.push_back(buyValue ? Format::AbbreviatedNumber(buyValue) : \"free\");",
+      "zh": "\trequirementValues.push_back(buyValue ? Format::AbbreviatedNumber(buyValue) : \"免费\");"
+    },
+    {
+      "file": "source/ShipInfoPanel.cpp",
+      "line": "\ttable.DrawTruncatedPair(\"ship:\", dim, ship.GivenName(), bright, Truncate::MIDDLE, true);",
+      "zh": "\ttable.DrawTruncatedPair(\"飞船:\", dim, ship.GivenName(), bright, Truncate::MIDDLE, true);"
+    },
+    {
+      "file": "source/ShipInfoPanel.cpp",
+      "line": "\t\ttable.Draw(\"Cargo\", bright);",
+      "zh": "\t\ttable.Draw(\"货舱\", bright);"
+    },
+    {
+      "file": "source/ShipInfoPanel.cpp",
+      "line": "\t\tstring name = \"[empty]\";",
+      "zh": "\t\tstring name = \"[空]\";"
+    },
+    {
+      "file": "source/ShipInfoPanel.cpp",
+      "line": "\t\tstring name = outfit ? outfit->DisplayName() : \"[empty]\";",
+      "zh": "\t\tstring name = outfit ? outfit->DisplayName() : \"[空]\";"
+    },
+    {
+      "file": "source/ShipInfoPanel.cpp",
+      "line": "\t\ttable.Draw(\"passengers:\", dim);",
+      "zh": "\t\ttable.Draw(\"乘客:\", dim);"
+    },
+    {
+      "file": "source/ShipInfoPanel.cpp",
+      "line": "\t\tMessages::Add({\"You jettisoned \" + to_string(outfitAmount) + \" \"",
+      "zh": "\t\tMessages::Add({\"你抛弃了价值 \" + to_string(outfitAmount) + \" \""
+    },
+    {
+      "file": "source/ShipInfoPanel.cpp",
+      "line": "\t\tMessages::Add({\"You jettisoned \" + Format::CreditString(loss) + \" worth of cargo.\",",
+      "zh": "\t\tMessages::Add({\"你抛弃了价值 \" + Format::CreditString(loss) + \" 的货物。\","
+    },
+    {
+      "file": "source/ShipInfoPanel.cpp",
+      "line": "\t\t\tMessages::Add({\"You jettisoned \" + Format::CreditString(loss) + \" worth of cargo.\",",
+      "zh": "\t\t\tMessages::Add({\"你抛弃了价值 \" + Format::CreditString(loss) + \" 的货物。\",",
+      "count": 2
+    },
+    {
+      "file": "source/ShipInfoPanel.cpp",
+      "line": "\t\tMessages::Add({\"You jettisoned \" + to_string(count) + \" \"",
+      "zh": "\t\tMessages::Add({\"你抛弃了价值 \" + to_string(count) + \" \""
+    },
+    {
+      "file": "source/PlayerInfoPanel.cpp",
+      "line": "\ttable.DrawTruncatedPair(\"player:\", dim, player.FirstName() + \" \" + player.LastName(),",
+      "zh": "\ttable.DrawTruncatedPair(\"玩家:\", dim, player.FirstName() + \" \" + player.LastName(),"
+    },
+    {
+      "file": "source/PlayerInfoPanel.cpp",
+      "line": "\ttable.DrawTruncatedPair(\"net worth:\", dim, Format::CreditString(player.Accounts().NetWorth()),",
+      "zh": "\ttable.DrawTruncatedPair(\"净资产:\", dim, Format::CreditString(player.Accounts().NetWorth()),"
+    },
+    {
+      "file": "source/PlayerInfoPanel.cpp",
+      "line": "\ttable.DrawTruncatedPair(\"time played:\", dim, Format::PlayTime(player.GetPlayTime()),",
+      "zh": "\ttable.DrawTruncatedPair(\"游戏时间:\", dim, Format::PlayTime(player.GetPlayTime()),"
+    },
+    {
+      "file": "source/PlayerInfoPanel.cpp",
+      "line": "\t\ttable.Draw(\"combat rating:\", bright);",
+      "zh": "\t\ttable.Draw(\"战斗评级:\", bright);"
+    },
+    {
+      "file": "source/PlayerInfoPanel.cpp",
+      "line": "\t\ttable.DrawTruncatedPair(\"rank:\", dim,",
+      "zh": "\t\ttable.DrawTruncatedPair(\"等级:\", dim,"
+    },
+    {
+      "file": "source/PlayerInfoPanel.cpp",
+      "line": "\t\ttable.DrawTruncatedPair(\"experience:\", dim,",
+      "zh": "\t\ttable.DrawTruncatedPair(\"经验:\", dim,"
+    },
+    {
+      "file": "source/PlayerInfoPanel.cpp",
+      "line": "\t\ttable.DrawTruncatedPair(\"    for next rank:\", dim,",
+      "zh": "\t\ttable.DrawTruncatedPair(\"    升级所需:\", dim,"
+    },
+    {
+      "file": "source/PlayerInfoPanel.cpp",
+      "line": "\t\t\t\tmaxRank ? \"MAX\" : Format::Number(ceil(exp(combatLevel + 1))),",
+      "zh": "\t\t\t\tmaxRank ? \"已满\" : Format::Number(ceil(exp(combatLevel + 1))),"
+    },
+    {
+      "file": "source/PlayerInfoPanel.cpp",
+      "line": "\t\t\ttable.Draw(\"piracy threat:\", bright);",
+      "zh": "\t\t\ttable.Draw(\"海盗威胁:\", bright);"
+    },
+    {
+      "file": "source/PlayerInfoPanel.cpp",
+      "line": "\tDrawList(salary, salaryArea, start, columnWidth, \"salary:\", player.Accounts().SalariesIncomeTotal(),",
+      "zh": "\tDrawList(salary, salaryArea, start, columnWidth, \"薪资:\", player.Accounts().SalariesIncomeTotal(),"
+    },
+    {
+      "file": "source/PlayerInfoPanel.cpp",
+      "line": "\tDrawList(tribute, tributeArea, start, columnWidth, \"tribute:\", player.GetTributeTotal(),",
+      "zh": "\tDrawList(tribute, tributeArea, start, columnWidth, \"贡品:\", player.GetTributeTotal(),"
+    },
+    {
+      "file": "source/PlayerInfoPanel.cpp",
+      "line": "\tDrawList(licenses, licenseArea, start, columnWidth, \"licenses:\", licenses.size(),",
+      "zh": "\tDrawList(licenses, licenseArea, start, columnWidth, \"许可证:\", licenses.size(),"
+    },
+    {
+      "file": "source/PlayerInfoPanel.cpp",
+      "line": "\t\tstring crew = (ship.IsParked() ? \"Parked\" : to_string(crewCount));",
+      "zh": "\t\tstring crew = (ship.IsParked() ? \"停泊\" : to_string(crewCount));"
+    },
+    {
+      "file": "source/PlayerInfoPanel.cpp",
+      "line": "\tSortableColumn(\"model\", 220, 347, {127, Truncate::BACK}, CompareModelName),",
+      "zh": "\tSortableColumn(\"型号\", 220, 347, {127, Truncate::BACK}, CompareModelName),"
+    },
+    {
+      "file": "source/OutfitterPanel.cpp",
+      "line": "\tfont.Draw(\"Quantity:\", Screen::BottomRight() - Point(SIDEBAR_WIDTH - 10, 33), dim);",
+      "zh": "\tfont.Draw(\"数量:\", Screen::BottomRight() - Point(SIDEBAR_WIDTH - 10, 33), dim);"
+    },
+    {
+      "file": "source/OutfitterPanel.cpp",
+      "line": "\tfont.Draw(\"You have:\", creditsPoint, dim);",
+      "zh": "\tfont.Draw(\"持有:\", creditsPoint, dim);"
+    },
+    {
+      "file": "source/OutfitterPanel.cpp",
+      "line": "\tfont.Draw(\"Cargo Free:\", cargoPoint, dim);",
+      "zh": "\tfont.Draw(\"货舱剩余:\", cargoPoint, dim);"
+    },
+    {
+      "file": "source/OutfitterPanel.cpp",
+      "line": "\tDrawButton(\"_Buy\", Rectangle(Point(buttonCenterX + buttonOffsetX * -1, rowBaseY + rowOffsetY * 0), buttonSize),",
+      "zh": "\tDrawButton(\"购买\", Rectangle(Point(buttonCenterX + buttonOffsetX * -1, rowBaseY + rowOffsetY * 0), buttonSize),"
+    },
+    {
+      "file": "source/OutfitterPanel.cpp",
+      "line": "\tDrawButton(\"_Install\", Rectangle(Point(buttonCenterX + buttonOffsetX * 0, rowBaseY + rowOffsetY * 0), buttonSize),",
+      "zh": "\tDrawButton(\"安装\", Rectangle(Point(buttonCenterX + buttonOffsetX * 0, rowBaseY + rowOffsetY * 0), buttonSize),"
+    },
+    {
+      "file": "source/OutfitterPanel.cpp",
+      "line": "\tDrawButton(\"_Cargo\", Rectangle(Point(buttonCenterX + buttonOffsetX * 1, rowBaseY + rowOffsetY * 0), buttonSize),",
+      "zh": "\tDrawButton(\"货舱\", Rectangle(Point(buttonCenterX + buttonOffsetX * 1, rowBaseY + rowOffsetY * 0), buttonSize),"
+    },
+    {
+      "file": "source/OutfitterPanel.cpp",
+      "line": "\tDrawButton(\"_Sell\", Rectangle(Point(buttonCenterX + buttonOffsetX * -1, rowBaseY + rowOffsetY * 1), buttonSize),",
+      "zh": "\tDrawButton(\"出售\", Rectangle(Point(buttonCenterX + buttonOffsetX * -1, rowBaseY + rowOffsetY * 1), buttonSize),"
+    },
+    {
+      "file": "source/OutfitterPanel.cpp",
+      "line": "\t\tCanMoveOutfit(OutfitLocation::Cargo, OutfitLocation::Storage) ? \"_Unload\" : \"_Uninstall\",",
+      "zh": "\t\tCanMoveOutfit(OutfitLocation::Cargo, OutfitLocation::Storage) ? \"卸载\" : \"卸载\","
+    },
+    {
+      "file": "source/OutfitterPanel.cpp",
+      "line": "\tDrawButton(\"Sto_re\", Rectangle(Point(buttonCenterX + buttonOffsetX * 1, rowBaseY + rowOffsetY * 1), buttonSize),",
+      "zh": "\tDrawButton(\"存储\", Rectangle(Point(buttonCenterX + buttonOffsetX * 1, rowBaseY + rowOffsetY * 1), buttonSize),"
+    },
+    {
+      "file": "source/OutfitterPanel.cpp",
+      "line": "\tDrawButton(\"_Leave\", Rectangle(Point(buttonCenterX + buttonOffsetX * 1, rowBaseY + rowOffsetY * 2), buttonSize),",
+      "zh": "\tDrawButton(\"离开\", Rectangle(Point(buttonCenterX + buttonOffsetX * 1, rowBaseY + rowOffsetY * 2), buttonSize),"
+    },
+    {
+      "file": "source/OutfitterPanel.cpp",
+      "line": "\tstring selectedItem = \"Nothing Selected\";",
+      "zh": "\tstring selectedItem = \"未选择\";"
+    },
+    {
+      "file": "source/OutfitterPanel.cpp",
+      "line": "\t\t\tstring label = \"installed: \" + to_string(minCount);",
+      "zh": "\t\t\tstring label = \"已安装: \" + to_string(minCount);"
+    },
+    {
+      "file": "source/OutfitterPanel.cpp",
+      "line": "\t\tmessage = \"in cargo: \" + to_string(cargo) + \", in storage: \" + to_string(storage);",
+      "zh": "\t\tmessage = \"货舱中: \" + to_string(cargo) + \"，存储中: \" + to_string(storage);"
+    },
+    {
+      "file": "source/OutfitterPanel.cpp",
+      "line": "\t\tmessage = \"in cargo: \" + to_string(cargo) + \", in stock: \" + to_string(stock);",
+      "zh": "\t\tmessage = \"货舱中: \" + to_string(cargo) + \"，库存中: \" + to_string(stock);"
+    },
+    {
+      "file": "source/OutfitterPanel.cpp",
+      "line": "\t\tmessage = \"in cargo: \" + to_string(cargo);",
+      "zh": "\t\tmessage = \"货舱中: \" + to_string(cargo);"
+    },
+    {
+      "file": "source/OutfitterPanel.cpp",
+      "line": "\t\tmessage = \"in storage: \" + to_string(storage) + \", in stock: \" + to_string(stock);",
+      "zh": "\t\tmessage = \"存储中: \" + to_string(storage) + \"，库存中: \" + to_string(stock);"
+    },
+    {
+      "file": "source/OutfitterPanel.cpp",
+      "line": "\t\tmessage = \"in storage: \" + to_string(storage);",
+      "zh": "\t\tmessage = \"存储中: \" + to_string(storage);"
+    },
+    {
+      "file": "source/OutfitterPanel.cpp",
+      "line": "\t\tmessage = \"in stock: \" + to_string(stock);",
+      "zh": "\t\tmessage = \"库存: \" + to_string(stock);"
+    },
+    {
+      "file": "source/OutfitterPanel.cpp",
+      "line": "\t\tmessage = \"cargo+stored: \" + to_string(cargo + storage) + \", in stock: \" + to_string(stock);",
+      "zh": "\t\tmessage = \"货舱+存储: \" + to_string(cargo + storage) + \"，库存中: \" + to_string(stock);"
+    },
+    {
+      "file": "source/OutfitterPanel.cpp",
+      "line": "\t\tmessage = \"(not sold here)\";",
+      "zh": "\t\tmessage = \"（此处不售）\";"
+    },
+    {
+      "file": "source/OutfitterPanel.cpp",
+      "line": "\tfont.Draw(\"Show outfits for sale\", pos + labelOffset, color[showForSale]);",
+      "zh": "\tfont.Draw(\"显示出售中的装备\", pos + labelOffset, color[showForSale]);"
+    },
+    {
+      "file": "source/OutfitterPanel.cpp",
+      "line": "\tfont.Draw(\"Show outfits installed\", pos + labelOffset, color[showInstalled && playerShip]);",
+      "zh": "\tfont.Draw(\"显示已安装装备\", pos + labelOffset, color[showInstalled && playerShip]);"
+    },
+    {
+      "file": "source/OutfitterPanel.cpp",
+      "line": "\tfont.Draw(\"Show outfits in cargo\", pos + labelOffset, color[showCargo]);",
+      "zh": "\tfont.Draw(\"显示货舱中的装备\", pos + labelOffset, color[showCargo]);"
+    },
+    {
+      "file": "source/OutfitterPanel.cpp",
+      "line": "\tfont.Draw(\"Show outfits in storage\", pos + labelOffset, color[showStorage]);",
+      "zh": "\tfont.Draw(\"显示存储中的装备\", pos + labelOffset, color[showStorage]);"
+    },
+    {
+      "file": "source/ShipyardPanel.cpp",
+      "line": "\tfont.Draw(\"You have:\", creditsPoint, dim);",
+      "zh": "\tfont.Draw(\"持有:\", creditsPoint, dim);"
+    },
+    {
+      "file": "source/ShipyardPanel.cpp",
+      "line": "\t\tfont.Draw(\"Fleet Capacity:\", fleetCapPoint, dim);",
+      "zh": "\t\tfont.Draw(\"舰队容量:\", fleetCapPoint, dim);"
+    },
+    {
+      "file": "source/ShipyardPanel.cpp",
+      "line": "\tDrawButton(\"_Buy\",",
+      "zh": "\tDrawButton(\"购买\","
+    },
+    {
+      "file": "source/ShipyardPanel.cpp",
+      "line": "\tDrawButton(\"_Sell\",",
+      "zh": "\tDrawButton(\"出售\","
+    },
+    {
+      "file": "source/ShipyardPanel.cpp",
+      "line": "\tDrawButton(\"Sell H_ull\",",
+      "zh": "\tDrawButton(\"出售船体\","
+    },
+    {
+      "file": "source/ShipyardPanel.cpp",
+      "line": "\tDrawButton(\"_Leave\",",
+      "zh": "\tDrawButton(\"离开\","
+    },
+    {
+      "file": "source/ShipyardPanel.cpp",
+      "line": "\tfont.Draw(\"Quantity:\", Screen::BottomRight() - Point(SIDEBAR_WIDTH - 10, 33), dim);",
+      "zh": "\tfont.Draw(\"数量:\", Screen::BottomRight() - Point(SIDEBAR_WIDTH - 10, 33), dim);"
+    },
+    {
+      "file": "source/ShipyardPanel.cpp",
+      "line": "\tstring selectedItem = \"No Ship Selected\";",
+      "zh": "\tstring selectedItem = \"未选择飞船\";"
+    },
+    {
+      "file": "source/ShipyardPanel.cpp",
+      "line": "\t\tmessage += \"Sell the \";",
+      "zh": "\t\tmessage += \"出售 \";"
+    },
+    {
+      "file": "source/ShipyardPanel.cpp",
+      "line": "\t\tmessage = \"Sell the hull of the \";",
+      "zh": "\t\tmessage = \"出售船体: \";"
+    },
+    {
+      "file": "source/ShipyardPanel.cpp",
+      "line": "\t\tmessage = \"Sell the hulls of the \";",
+      "zh": "\t\tmessage = \"出售船体: \";"
+    },
+    {
+      "file": "source/ShipyardPanel.cpp",
+      "line": "\tmessage += ((initialCount > 2) ? \"\\nfor \" : \" for \") + Format::CreditString(total) + \"?\";",
+      "zh": "\tmessage += ((initialCount > 2) ? \"\\nfor \" : \"，价格 \") + Format::CreditString(total) + \"?\";"
+    },
+    {
+      "file": "source/ShipyardPanel.cpp",
+      "line": "\t\tmessage = \"Note: you will need to pay \" + Format::CreditString(licenseCost)",
+      "zh": "\t\tmessage = \"注意：你需要支付 \" + Format::CreditString(licenseCost)"
+    },
+    {
+      "file": "source/ShipyardPanel.cpp",
+      "line": "\t\tmessage = \"Enter a name for your brand new \";",
+      "zh": "\t\tmessage = \"为你的新飞船命名 \";"
+    },
+    {
+      "file": "source/ShipyardPanel.cpp",
+      "line": "\t\tmessage += selectedShip->DisplayModelName() + \"! (Or leave it blank to use a randomly chosen name.)\";",
+      "zh": "\t\tmessage += selectedShip->DisplayModelName() + \"！（留空将使用随机名称。）\";"
+    },
+    {
+      "file": "source/ShipyardPanel.cpp",
+      "line": "\t\tmessage += selectedShip->PluralModelName() + \"! (Or leave it blank to use randomly chosen names.)\";",
+      "zh": "\t\tmessage += selectedShip->PluralModelName() + \"！（留空将使用随机名称。）\";"
+    },
+    {
+      "file": "source/ShipyardPanel.cpp",
+      "line": "\t\t\tDialogPanel::FunctionButton(this, \"Buy\", 'b', &ShipyardPanel::BuyShip),",
+      "zh": "\t\t\tDialogPanel::FunctionButton(this, \"购买\", 'b', &ShipyardPanel::BuyShip),"
+    },
+    {
+      "file": "source/ShopPanel.cpp",
+      "line": "\tstatic const string YOURS = \"Your Ships:\";",
+      "zh": "\tstatic const string YOURS = \"你的飞船:\";"
+    },
+    {
+      "file": "source/ShopPanel.cpp",
+      "line": "\tstatic const string FIND = \"_Find\";",
+      "zh": "\tstatic const string FIND = \"查找\";"
+    },
+    {
+      "file": "source/ShopPanel.cpp",
+      "line": "\t\tGetUI().Push(DialogPanel::RequestString(this, &ShopPanel::DoFind, \"Search for:\"));",
+      "zh": "\t\tGetUI().Push(DialogPanel::RequestString(this, &ShopPanel::DoFind, \"搜索:\"));"
+    },
+    {
+      "file": "source/TradingPanel.cpp",
+      "line": "\t\t\"(very low)\",",
+      "zh": "\t\t\"（极低）\","
+    },
+    {
+      "file": "source/TradingPanel.cpp",
+      "line": "\t\t\"(low)\",",
+      "zh": "\t\t\"（低）\","
+    },
+    {
+      "file": "source/TradingPanel.cpp",
+      "line": "\t\t\"(medium)\",",
+      "zh": "\t\t\"（中）\","
+    },
+    {
+      "file": "source/TradingPanel.cpp",
+      "line": "\t\t\"(high)\",",
+      "zh": "\t\t\"（高）\","
+    },
+    {
+      "file": "source/TradingPanel.cpp",
+      "line": "\t\t\"(very high)\"",
+      "zh": "\t\t\"（极高）\""
+    },
+    {
+      "file": "source/TradingPanel.cpp",
+      "line": "\t\t\tfont.Draw(\"[buy]\", Point(minX + buyX, y), color);",
+      "zh": "\t\t\tfont.Draw(\"[买]\", Point(minX + buyX, y), color);"
+    },
+    {
+      "file": "source/TradingPanel.cpp",
+      "line": "\t\t\tfont.Draw(\"[sell]\", Point(minX + sellX, y), color);",
+      "zh": "\t\t\tfont.Draw(\"[卖]\", Point(minX + sellX, y), color);"
+    },
+    {
+      "file": "source/TradingPanel.cpp",
+      "line": "\t\t\tfont.Draw(\"(not for sale)\", Point(minX + levelX, y), color);",
+      "zh": "\t\t\tfont.Draw(\"（不可售）\", Point(minX + levelX, y), color);"
+    },
+    {
+      "file": "source/TradingPanel.cpp",
+      "line": "\t\tstring message = \"You sold \" + Format::CargoString(tonsSold, \"cargo \");",
+      "zh": "\t\tstring message = \"你出售了 \" + Format::CargoString(tonsSold, \"cargo \");"
+    },
+    {
+      "file": "source/TradingPanel.cpp",
+      "line": "\t\t\tmessage += \"at a loss of \" + Format::CreditString(-profit) + \".\";",
+      "zh": "\t\t\tmessage += \"，亏损 \" + Format::CreditString(-profit) + \".\";"
+    },
+    {
+      "file": "source/TradingPanel.cpp",
+      "line": "\t\t\tmessage += \"for a total profit of \" + Format::CreditString(profit) + \".\";",
+      "zh": "\t\t\tmessage += \"，总利润 \" + Format::CreditString(profit) + \".\";"
+    },
+    {
+      "file": "source/TradingPanel.cpp",
+      "line": "\t\treturn \"Sell \" + outfitValue[0].name + \" for \" + Format::CreditString(profit) + \"?\";",
+      "zh": "\t\treturn \"出售 \" + outfitValue[0].name + \"，价格 \" + Format::CreditString(profit) + \"?\";"
+    },
+    {
+      "file": "source/TradingPanel.cpp",
+      "line": "\tout << \"Sell \";",
+      "zh": "\tout << \"出售 \";"
+    },
+    {
+      "file": "source/TradingPanel.cpp",
+      "line": "\tout << \" for \" << Format::CreditString(profit) << '?' << endl;",
+      "zh": "\tout << \"，价格 \" << Format::CreditString(profit) << '?' << endl;"
+    },
+    {
+      "file": "source/TradingPanel.cpp",
+      "line": "\tout << Format::CargoString(tonsSold, sellMinables ? \"special commodities\" : \"outfits\");",
+      "zh": "\tout << Format::CargoString(tonsSold, sellMinables ? \"特殊商品\" : \"装备\");"
+    },
+    {
+      "file": "source/HailPanel.cpp",
+      "line": "\t\tSetMessage(\"(There is no response to your hail.)\");",
+      "zh": "\t\tSetMessage(\"（对方没有回应你的呼叫。）\");"
+    },
+    {
+      "file": "source/HailPanel.cpp",
+      "line": "\t\tSetMessage(\"(An alien voice says something in a language you do not recognize.)\");",
+      "zh": "\t\tSetMessage(\"（一个外星声音说了些你听不懂的话。）\");",
+      "count": 2
+    },
+    {
+      "file": "source/HailPanel.cpp",
+      "line": "\t\t\tSetMessage(\"You are cleared to land, \" + player.Flagship()->GivenName() + \".\");",
+      "zh": "\t\t\tSetMessage(\"你已获准降落，\" + player.Flagship()->GivenName() + \".\");"
+    },
+    {
+      "file": "source/HailPanel.cpp",
+      "line": "\t\t\t\tSetMessage(\"You are not welcome here.\");",
+      "zh": "\t\t\t\tSetMessage(\"这里不欢迎你。\");"
+    },
+    {
+      "file": "source/HailPanel.cpp",
+      "line": "\t\t\t\tSetMessage(\"I'm afraid we can't permit you to land here.\");",
+      "zh": "\t\t\t\tSetMessage(\"恐怕我们不能允许你在这里降落。\");"
+    },
+    {
+      "file": "source/HailPanel.cpp",
+      "line": "\t\t\t\tSetMessage(\"If you want to land here, it'll cost you \"",
+      "zh": "\t\t\t\tSetMessage(\"如果你想在这里降落，需要支付 \""
+    },
+    {
+      "file": "source/HailPanel.cpp",
+      "line": "\t\t\tSetMessage(\"Sorry, we can't help you, because our ship is disabled.\");",
+      "zh": "\t\t\tSetMessage(\"抱歉，我们的飞船受损了，无法帮助你。\");"
+    },
+    {
+      "file": "source/HailPanel.cpp",
+      "line": "\t\t\tSetMessage(\"Hang on, we'll be there in a minute.\");",
+      "zh": "\t\t\tSetMessage(\"稍等，我们马上就到。\");"
+    },
+    {
+      "file": "source/HailPanel.cpp",
+      "line": "\t\t\t\tSetMessage(\"Hang on, we'll be there in a minute.\");",
+      "zh": "\t\t\t\tSetMessage(\"稍等，我们马上就到。\");"
+    },
+    {
+      "file": "source/HailPanel.cpp",
+      "line": "\t\t\t\thelpOffer += \"patch you up and give you some fuel?\";",
+      "zh": "\t\t\t\thelpOffer += \"修复飞船并提供燃料吗？\";"
+    },
+    {
+      "file": "source/HailPanel.cpp",
+      "line": "\t\t\t\thelpOffer += \"give you some fuel?\";",
+      "zh": "\t\t\t\thelpOffer += \"提供燃料吗？\";"
+    },
+    {
+      "file": "source/HailPanel.cpp",
+      "line": "\t\t\t\thelpOffer += \"patch you up?\";",
+      "zh": "\t\t\t\thelpOffer += \"修复飞船吗？\";"
+    },
+    {
+      "file": "source/HailPanel.cpp",
+      "line": "\t\t\t\thelpOffer += \"recharge you?\";",
+      "zh": "\t\t\t\thelpOffer += \"充能吗？\";"
+    },
+    {
+      "file": "source/HailPanel.cpp",
+      "line": "\t\t\tSetMessage(\"Sorry, my ship is too small to have the right equipment to assist you.\");",
+      "zh": "\t\t\tSetMessage(\"抱歉，我的飞船太小，没有合适的设备来帮助你。\");"
+    },
+    {
+      "file": "source/HailPanel.cpp",
+      "line": "\t\t\t\tSetMessage(\"Sorry, I'm too busy to help you right now.\");",
+      "zh": "\t\t\t\tSetMessage(\"抱歉，我现在太忙了，无法帮助你。\");"
+    },
+    {
+      "file": "source/HailPanel.cpp",
+      "line": "\t\t\t\t\tSetMessage(\"Sorry, but if we give you fuel we won't have enough to make it to the next system.\");",
+      "zh": "\t\t\t\t\tSetMessage(\"抱歉，如果我们给你燃料，就不够到达下一个星系了。\");"
+    },
+    {
+      "file": "source/HailPanel.cpp",
+      "line": "\t\t\t\t\tSetMessage(\"Sorry, we don't have any fuel.\");",
+      "zh": "\t\t\t\t\tSetMessage(\"抱歉，我们没有燃料了。\");"
+    },
+    {
+      "file": "source/HailPanel.cpp",
+      "line": "\t\t\t\t\tSetMessage(\"Sorry, but if we give you energy we won't have enough for our ship.\");",
+      "zh": "\t\t\t\t\tSetMessage(\"抱歉，如果我们给你能量，我们的飞船就不够用了。\");"
+    },
+    {
+      "file": "source/HailPanel.cpp",
+      "line": "\t\t\t\t\tSetMessage(\"Sorry, we don't have any energy.\");",
+      "zh": "\t\t\t\t\tSetMessage(\"抱歉，我们没有能量了。\");"
+    },
+    {
+      "file": "source/HailPanel.cpp",
+      "line": "\t\t\t\tSetMessage(\"Sorry, we are unable to assist you.\");",
+      "zh": "\t\t\t\tSetMessage(\"抱歉，我们无法帮助你。\");"
+    },
+    {
+      "file": "source/HailPanel.cpp",
+      "line": "\t\t\t\tSetMessage(\"Yeah, right. Don't push your luck.\");",
+      "zh": "\t\t\t\tSetMessage(\"是啊，别得寸进尺。\");"
+    },
+    {
+      "file": "source/HailPanel.cpp",
+      "line": "\t\t\t\tSetMessage(\"You don't seem to be in need of repairs or fuel assistance.\");",
+      "zh": "\t\t\t\tSetMessage(\"你似乎不需要维修或燃料援助。\");"
+    },
+    {
+      "file": "source/HailPanel.cpp",
+      "line": "\t\t\tSetMessage(\"Sorry, but you don't have enough money to be worth my while.\");",
+      "zh": "\t\t\tSetMessage(\"抱歉，你的钱不够，不值得我冒险。\");"
+    },
+    {
+      "file": "source/HailPanel.cpp",
+      "line": "\t\t\t\t\tSetMessage(\"If you want us to leave you alone, it'll cost you \"",
+      "zh": "\t\t\t\t\tSetMessage(\"如果你要我们放过你，需要支付 \""
+    },
+    {
+      "file": "source/HailPanel.cpp",
+      "line": "\t\t\t\t\tMessages::Add({\"You bribed a \" + bribed->DisplayName() + \" ship \"",
+      "zh": "\t\t\t\t\tMessages::Add({\"你贿赂了一艘 \" + bribed->DisplayName() + \" 飞船 \""
+    },
+    {
+      "file": "source/HailPanel.cpp",
+      "line": "\t\t\t\t\t\t+ Format::CreditString(bribe) + \" to refrain from attacking you today.\",",
+      "zh": "\t\t\t\t\t\t+ Format::CreditString(bribe) + \" 使其今天不攻击你。\","
+    },
+    {
+      "file": "source/HailPanel.cpp",
+      "line": "\t\t\t\tMessages::Add({\"You bribed the authorities on \" + planet->DisplayName() + \" \"",
+      "zh": "\t\t\t\tMessages::Add({\"你贿赂了 \" + planet->DisplayName() + \" \""
+    },
+    {
+      "file": "source/HailPanel.cpp",
+      "line": "\t\t\t\t\t+ Format::CreditString(bribe) + \" to permit you to land.\",",
+      "zh": "\t\t\t\t\t+ Format::CreditString(bribe) + \" 的当局以获准降落。\","
+    },
+    {
+      "file": "source/HailPanel.cpp",
+      "line": "\t\t\tSetMessage(\"Thank you for granting us our freedom!\");",
+      "zh": "\t\t\tSetMessage(\"感谢你给予我们自由！\");"
+    },
+    {
+      "file": "source/HailPanel.cpp",
+      "line": "\t\tMessages::Add({\"(Response to your hail) \" + header + \" \" + text,",
+      "zh": "\t\tMessages::Add({\"（呼叫回复）\" + header + \" \" + text,"
+    },
+    {
+      "file": "source/BoardingPanel.cpp",
+      "line": "\t\tAddMessage(\"This is not a ship that you can capture.\");",
+      "zh": "\t\tAddMessage(\"这不是你能俘获的飞船。\");"
+    },
+    {
+      "file": "source/BoardingPanel.cpp",
+      "line": "\t\tAddMessage(\"You cannot capture this ship as doing so\");",
+      "zh": "\t\tAddMessage(\"你无法俘获此飞船，因为这样做\");"
+    },
+    {
+      "file": "source/BoardingPanel.cpp",
+      "line": "\t\tAddMessage(\"would put you over your fleet capacity.\");",
+      "zh": "\t\tAddMessage(\"会使你超出舰队容量。\");"
+    },
+    {
+      "file": "source/BoardingPanel.cpp",
+      "line": "\t\t\t\tmessage = \"You cannot plunder your own ship.\";",
+      "zh": "\t\t\t\tmessage = \"你不能掠夺自己的飞船。\";"
+    },
+    {
+      "file": "source/BoardingPanel.cpp",
+      "line": "\t\t\t\tmessage = \"No item selected.\";",
+      "zh": "\t\t\t\tmessage = \"未选择物品。\";"
+    },
+    {
+      "file": "source/BoardingPanel.cpp",
+      "line": "\t\t\t\tmessage = \"You do not have enough cargo space to take this item, and you cannot install it as ammo.\";",
+      "zh": "\t\t\t\tmessage = \"你没有足够的货舱空间来拿取此物品，也无法将其安装为弹药。\";"
+    },
+    {
+      "file": "source/BoardingPanel.cpp",
+      "line": "\t\t\t\tmessage = \"You cannot plunder now.\";",
+      "zh": "\t\t\t\tmessage = \"你现在无法掠夺。\";"
+    },
+    {
+      "file": "source/BoardingPanel.cpp",
+      "line": "\t\tAddMessage(\"The airlock blasts open. Combat has begun!\");",
+      "zh": "\t\tAddMessage(\"气闸被炸开。战斗开始了！\");"
+    },
+    {
+      "file": "source/BoardingPanel.cpp",
+      "line": "\t\t\tAddMessage(\"You retreat to your ships. Combat ends.\");",
+      "zh": "\t\t\tAddMessage(\"你撤回飞船。战斗结束。\");"
+    },
+    {
+      "file": "source/BoardingPanel.cpp",
+      "line": "\t\t\t\tmessage = \"You both attack. \";",
+      "zh": "\t\t\t\tmessage = \"你们同时进攻。\";"
+    },
+    {
+      "file": "source/BoardingPanel.cpp",
+      "line": "\t\t\t\tmessage = \"You attack. \";",
+      "zh": "\t\t\t\tmessage = \"你发起攻击。\";"
+    },
+    {
+      "file": "source/BoardingPanel.cpp",
+      "line": "\t\t\t\tmessage = \"They attack. \";",
+      "zh": "\t\t\t\tmessage = \"对方发起攻击。\";"
+    },
+    {
+      "file": "source/BoardingPanel.cpp",
+      "line": "\t\t\t\tAddMessage(\"You have been killed. Your ship is lost.\");",
+      "zh": "\t\t\t\tAddMessage(\"你被干掉了。你的飞船丢失了。\");"
+    },
+    {
+      "file": "source/BoardingPanel.cpp",
+      "line": "\t\t\t\tAddMessage(\"You have succeeded in capturing this ship.\");",
+      "zh": "\t\t\t\tAddMessage(\"你成功俘获了这艘飞船。\");"
+    },
+    {
+      "file": "source/BoardingPanel.cpp",
+      "line": "\t\t\t\t\t\tAddMessage(Format::Number(fuelTransferred, 0) + \" fuel has been transferred.\");",
+      "zh": "\t\t\t\t\t\tAddMessage(Format::Number(fuelTransferred, 0) + \" 燃料已被转移。\");"
+    },
+    {
+      "file": "source/BankPanel.cpp",
+      "line": "\tconst string HEADING[6] = {\"Type\", \"Principal\", \"Interest\", \"Term\", \"Payment\", \"\"};",
+      "zh": "\tconst string HEADING[6] = {\"类型\", \"本金\", \"利息\", \"期限\", \"付款\", \"\"};"
+    },
+    {
+      "file": "source/BankPanel.cpp",
+      "line": "\t\ttable.Draw(\"[pay extra]\");",
+      "zh": "\t\ttable.Draw(\"[额外还款]\");"
+    },
+    {
+      "file": "source/BankPanel.cpp",
+      "line": "\t\t\ttable.Draw(\"Other\");",
+      "zh": "\t\t\ttable.Draw(\"其他\");"
+    },
+    {
+      "file": "source/BankPanel.cpp",
+      "line": "\t\ttable.Draw(\"Crew Salaries\");",
+      "zh": "\t\ttable.Draw(\"船员薪资\");"
+    },
+    {
+      "file": "source/BankPanel.cpp",
+      "line": "\t\t\ttable.Draw(\"(overdue)\");",
+      "zh": "\t\t\ttable.Draw(\"（逾期）\");",
+      "count": 2
+    },
+    {
+      "file": "source/BankPanel.cpp",
+      "line": "\t\ttable.Draw(\"Maintenance\");",
+      "zh": "\t\ttable.Draw(\"维护费\");"
+    },
+    {
+      "file": "source/BankPanel.cpp",
+      "line": "\ttable.Draw(\"total:\", selected);",
+      "zh": "\ttable.Draw(\"总计:\", selected);"
+    },
+    {
+      "file": "source/BankPanel.cpp",
+      "line": "\tstring credit = \"Your credit score is \" + to_string(player.Accounts().CreditScore()) + \".\";",
+      "zh": "\tstring credit = \"你的信用评分为 \" + to_string(player.Accounts().CreditScore()) + \".\";"
+    },
+    {
+      "file": "source/BankPanel.cpp",
+      "line": "\t\tamount = \"You do not qualify for further loans at this time.\";",
+      "zh": "\t\tamount = \"你目前不符合进一步贷款条件。\";"
+    },
+    {
+      "file": "source/BankPanel.cpp",
+      "line": "\t\tamount = \"You qualify for a new loan of up to \" + Format::CreditString(qualify) + \".\";",
+      "zh": "\t\tamount = \"你有资格获得最高 \" + Format::CreditString(qualify) + \".\";"
+    },
+    {
+      "file": "source/BankPanel.cpp",
+      "line": "\t\ttable.Draw(\"[apply]\", selected);",
+      "zh": "\t\ttable.Draw(\"[申请]\", selected);"
+    },
+    {
+      "file": "source/BankPanel.cpp",
+      "line": "\t\t\t\"Borrow how many credits?\"));",
+      "zh": "\t\t\t\"借多少信用点？\"));"
+    },
+    {
+      "file": "source/BankPanel.cpp",
+      "line": "\t\tstatic const string LABEL[] = {\"\", \"Your Salary Income\", \"Your Tribute Income\", \"Your Salary and Tribute Income\",",
+      "zh": "\t\tstatic const string LABEL[] = {\"\", \"你的薪资收入\", \"你的贡品收入\", \"你的薪资和贡品收入\","
+    },
+    {
+      "file": "source/BankPanel.cpp",
+      "line": "\t\t\t\"Your Return on Assets Income\", \"Your Salary and Return on Assets Income\",",
+      "zh": "\t\t\t\"你的资产回报收入\", \"你的薪资和资产回报收入\","
+    },
+    {
+      "file": "source/BankPanel.cpp",
+      "line": "\t\t\t\"Your Tribute and Return on Assets Income\", \"Your Salary, Tribute, and Returns Income\" };",
+      "zh": "\t\t\t\"你的贡品和资产回报收入\", \"你的薪资、贡品和回报收入\" };"
+    },
+    {
+      "file": "source/MissionPanel.cpp",
+      "line": "\t\t\t\"Missions available here:\",",
+      "zh": "\t\t\t\"此处可用任务:\","
+    },
+    {
+      "file": "source/MissionPanel.cpp",
+      "line": "\t\t\"Your current missions:\",",
+      "zh": "\t\t\"你当前的任务:\","
+    },
+    {
+      "file": "source/MissionPanel.cpp",
+      "line": "\t\t\ttext = \"Filter out missions with a deadline\";",
+      "zh": "\t\t\ttext = \"过滤有截止日期的任务\";"
+    },
+    {
+      "file": "source/MissionPanel.cpp",
+      "line": "\t\t\ttext = \"Filter out missions that you can't accept\";",
+      "zh": "\t\t\ttext = \"过滤无法接受的任务\";"
+    },
+    {
+      "file": "source/MissionPanel.cpp",
+      "line": "\t\t\t\t\ttext = \"Sort alphabetically\";",
+      "zh": "\t\t\t\t\ttext = \"按字母排序\";"
+    },
+    {
+      "file": "source/MissionPanel.cpp",
+      "line": "\t\t\t\t\ttext = \"Sort by payment\";",
+      "zh": "\t\t\t\t\ttext = \"按报酬排序\";"
+    },
+    {
+      "file": "source/MissionPanel.cpp",
+      "line": "\t\t\t\t\ttext = \"Sort by distance\";",
+      "zh": "\t\t\t\t\ttext = \"按距离排序\";"
+    },
+    {
+      "file": "source/MissionPanel.cpp",
+      "line": "\t\t\ttext = \"Sort direction\";",
+      "zh": "\t\t\ttext = \"排序方向\";"
+    },
+    {
+      "file": "source/MissionPanel.cpp",
+      "line": "\t\t\"available\",",
+      "zh": "\t\t\"可用\","
+    },
+    {
+      "file": "source/MissionPanel.cpp",
+      "line": "\t\t\"unavailable\",",
+      "zh": "\t\t\"不可用\","
+    },
+    {
+      "file": "source/PreferencesPanel.cpp",
+      "line": "\t\tGetUI().Push(DialogPanel::Info(\"Menu keybind is not bound or has conflicts.\"));",
+      "zh": "\t\tGetUI().Push(DialogPanel::Info(\"菜单按键未绑定或有冲突。\"));"
+    },
+    {
+      "file": "source/PreferencesPanel.cpp",
+      "line": "\t\t\t\t\t\"Your screen resolution is too low to support a zoom level above 100%.\"));",
+      "zh": "\t\t\t\t\t\"你的屏幕分辨率太低，不支持超过 100% 的缩放级别。\"));"
+    },
+    {
+      "file": "source/PreferencesPanel.cpp",
+      "line": "\t\t\t\t\"Unable to change VSync state. (Your system's graphics settings may be controlling it instead.)\"));",
+      "zh": "\t\t\t\t\"无法更改垂直同步状态。（你的系统图形设置可能正在控制它。）\"));"
+    },
+    {
+      "file": "source/PreferencesPanel.cpp",
+      "line": "\t\t\"Interface\"",
+      "zh": "\t\t\"界面\""
+    },
+    {
+      "file": "source/LoadPanel.cpp",
+      "line": "\t\tinfo.SetString(\"pilot\", \"No Pilot Loaded\");",
+      "zh": "\t\tinfo.SetString(\"pilot\", \"未加载飞行员\");"
+    },
+    {
+      "file": "source/LoadPanel.cpp",
+      "line": "\t\t\t\"Enter a name for this snapshot, or use the most recent save's date:\",",
+      "zh": "\t\t\t\"为此快照命名，或使用最近存档的日期:\","
+    },
+    {
+      "file": "source/LoadPanel.cpp",
+      "line": "\t\tGetUI().Push(DialogPanel::Info(\"Deleting snapshot file failed.\"));",
+      "zh": "\t\tGetUI().Push(DialogPanel::Info(\"删除快照文件失败。\"));"
+    },
+    {
+      "file": "source/MenuPanel.cpp",
+      "line": "\t\tinfo.SetString(\"pilot\", \"No Pilot Loaded\");",
+      "zh": "\t\tinfo.SetString(\"pilot\", \"未加载飞行员\");"
+    },
+    {
+      "file": "source/MenuPanel.cpp",
+      "line": "\t\tinfo.SetString(\"ship\", \"You have died.\");",
+      "zh": "\t\tinfo.SetString(\"ship\", \"你已阵亡。\");"
+    },
+    {
+      "file": "source/MapPanel.cpp",
+      "line": "\t\t\"Trade prices:\",",
+      "zh": "\t\t\"贸易价格:\","
+    },
+    {
+      "file": "source/MapPanel.cpp",
+      "line": "\t\t\"Ships for sale:\",",
+      "zh": "\t\t\"在售飞船:\","
+    },
+    {
+      "file": "source/MapPanel.cpp",
+      "line": "\t\t\"Outfits for sale:\",",
+      "zh": "\t\t\"在售装备:\","
+    },
+    {
+      "file": "source/MapPanel.cpp",
+      "line": "\t\t\"You have visited:\",",
+      "zh": "\t\t\"已访问:\","
+    },
+    {
+      "file": "source/MapPanel.cpp",
+      "line": "\t\t\"Government:\",",
+      "zh": "\t\t\"政府:\","
+    },
+    {
+      "file": "source/MapPanel.cpp",
+      "line": "\t\t\"System:\",",
+      "zh": "\t\t\"星系:\","
+    },
+    {
+      "file": "source/MapPanel.cpp",
+      "line": "\t\t\"Danger level:\",",
+      "zh": "\t\t\"危险等级:\","
+    },
+    {
+      "file": "source/MapPanel.cpp",
+      "line": "\t\t\t{\"10+\", \"5\", \"1\", \"None\"},",
+      "zh": "\t\t\t{\"10+\", \"5\", \"1\", \"无\"},"
+    },
+    {
+      "file": "source/MapPanel.cpp",
+      "line": "\t\t\t{\"60+\", \"30\", \"1\", \"None\"}};",
+      "zh": "\t\t\t{\"60+\", \"30\", \"1\", \"无\"}};"
+    },
+    {
+      "file": "source/MapPanel.cpp",
+      "line": "\t\t\t\"None\"",
+      "zh": "\t\t\t\"无\""
+    },
+    {
+      "file": "source/MapPanel.cpp",
+      "line": "\t\tfont.Draw(\"None\", pos + textOff, dim);",
+      "zh": "\t\tfont.Draw(\"无\", pos + textOff, dim);"
+    },
+    {
+      "file": "source/MapPanel.cpp",
+      "line": "\t\t\t\"All planets\",",
+      "zh": "\t\t\t\"所有星球\","
+    },
+    {
+      "file": "source/MapPanel.cpp",
+      "line": "\t\t\t\"Some\",",
+      "zh": "\t\t\t\"部分\","
+    },
+    {
+      "file": "source/MapPanel.cpp",
+      "line": "\t\tfont.Draw(\"Friendly\", pos + textOff + Point(24., 0.), dim);",
+      "zh": "\t\tfont.Draw(\"友好\", pos + textOff + Point(24., 0.), dim);"
+    },
+    {
+      "file": "source/MapPanel.cpp",
+      "line": "\t\tfont.Draw(\"Hostile\", pos + textOff + Point(24., 0.), dim);",
+      "zh": "\t\tfont.Draw(\"敌对\", pos + textOff + Point(24., 0.), dim);"
+    },
+    {
+      "file": "source/MapPanel.cpp",
+      "line": "\t\tfont.Draw(\"Restricted\", pos + textOff, dim);",
+      "zh": "\t\tfont.Draw(\"受限\", pos + textOff, dim);"
+    },
+    {
+      "file": "source/MapPanel.cpp",
+      "line": "\t\tfont.Draw(\"Dominated\", pos + textOff, dim);",
+      "zh": "\t\tfont.Draw(\"占领\", pos + textOff, dim);"
+    },
+    {
+      "file": "source/MapPanel.cpp",
+      "line": "\t\tstatic const string labels[4] = {\"Minimal\", \"Low\", \"Moderate\", \"High\"};",
+      "zh": "\t\tstatic const string labels[4] = {\"极低\", \"低\", \"中等\", \"高\"};"
+    },
+    {
+      "file": "source/MapPanel.cpp",
+      "line": "\t\tfont.Draw(\"Uninhabited\", pos + textOff, dim);",
+      "zh": "\t\tfont.Draw(\"无人居住\", pos + textOff, dim);"
+    },
+    {
+      "file": "source/MapPanel.cpp",
+      "line": "\t\tfont.Draw(\"Unexplored\", pos + textOff, dim);",
+      "zh": "\t\tfont.Draw(\"未探索\", pos + textOff, dim);"
+    },
+    {
+      "file": "source/MapDetailPanel.cpp",
+      "line": "\t\tselectedSystem->DisplayName() : \"Unexplored System\";",
+      "zh": "\t\tselectedSystem->DisplayName() : \"未探索星系\";"
+    },
+    {
+      "file": "source/MapDetailPanel.cpp",
+      "line": "\tstring gov = canView ? selectedSystem->GetGovernment()->DisplayName() : \"Unknown Government\";",
+      "zh": "\tstring gov = canView ? selectedSystem->GetGovernment()->DisplayName() : \"未知政府\";"
+    },
+    {
+      "file": "source/MapDetailPanel.cpp",
+      "line": "\t\t\t\tGetUI().Push(DialogPanel::Info(\"You cannot issue fleet movement orders while docked.\"));",
+      "zh": "\t\t\t\tGetUI().Push(DialogPanel::Info(\"停靠时无法下达舰队移动命令。\"));"
+    },
+    {
+      "file": "source/MapDetailPanel.cpp",
+      "line": "\t\t\t\tGetUI().Push(DialogPanel::Info(\"You must visit this system before you can send your fleet there.\"));",
+      "zh": "\t\t\t\tGetUI().Push(DialogPanel::Info(\"你必须先访问此星系才能派遣舰队前往。\"));"
+    },
+    {
+      "file": "source/Engine.cpp",
+      "line": "\t\tinfo.SetString(\"navigation mode\", \"Landed on:\");",
+      "zh": "\t\tinfo.SetString(\"navigation mode\", \"着陆于:\");"
+    },
+    {
+      "file": "source/Engine.cpp",
+      "line": "\t\tstring navigationMode = flagship->Commands().Has(Command::LAND) ? \"Landing on:\" :",
+      "zh": "\t\tstring navigationMode = flagship->Commands().Has(Command::LAND) ? \"正在降落于:\" :"
+    },
+    {
+      "file": "source/Engine.cpp",
+      "line": "\t\t\tobject->GetPlanet() && object->GetPlanet()->CanLand(*flagship) ? \"Can land on:\" :",
+      "zh": "\t\t\tobject->GetPlanet() && object->GetPlanet()->CanLand(*flagship) ? \"可降落于:\" :"
+    },
+    {
+      "file": "source/Engine.cpp",
+      "line": "\t\t\t\"Cannot land on:\";",
+      "zh": "\t\t\t\"无法降落于:\";"
+    },
+    {
+      "file": "source/Engine.cpp",
+      "line": "\t\tinfo.SetString(\"navigation mode\", \"Hyperspace:\");",
+      "zh": "\t\tinfo.SetString(\"navigation mode\", \"超空间:\");"
+    },
+    {
+      "file": "source/Engine.cpp",
+      "line": "\t\t\tinfo.SetString(\"destination\", \"unexplored system\");",
+      "zh": "\t\t\tinfo.SetString(\"destination\", \"未探索星系\");"
+    },
+    {
+      "file": "source/Engine.cpp",
+      "line": "\t\tinfo.SetString(\"navigation mode\", \"Navigation:\");",
+      "zh": "\t\tinfo.SetString(\"navigation mode\", \"导航:\");"
+    },
+    {
+      "file": "source/Engine.cpp",
+      "line": "\t\tinfo.SetString(\"destination\", \"no destination\");",
+      "zh": "\t\tinfo.SetString(\"destination\", \"无目的地\");"
+    },
+    {
+      "file": "source/Engine.cpp",
+      "line": "\t\tinfo.SetString(\"target name\", \"no target\");",
+      "zh": "\t\tinfo.SetString(\"target name\", \"无目标\");"
+    },
+    {
+      "file": "source/Engine.cpp",
+      "line": "\t\t\tinfo.SetString(\"target government\", \"No Government\");",
+      "zh": "\t\t\tinfo.SetString(\"target government\", \"无政府\");"
+    },
+    {
+      "file": "source/Engine.cpp",
+      "line": "\t\tinfo.SetString(\"mission target\", target->GetPersonality().IsTarget() ? \"(mission target)\" : \"\");",
+      "zh": "\t\tinfo.SetString(\"mission target\", target->GetPersonality().IsTarget() ? \"（任务目标）\" : \"\");"
+    },
+    {
+      "file": "source/Engine.cpp",
+      "line": "\tMessages::Add({\"Entering the \" + system->DisplayName() + \" system on \"",
+      "zh": "\tMessages::Add({\"进入\" + system->DisplayName() + \"星系，日期\""
+    },
+    {
+      "file": "source/Engine.cpp",
+      "line": "\t\t\".\" : \". No inhabited planets detected.\"),",
+      "zh": "\t\t\".\" : \"。未检测到有人居住的星球。\"),"
+    },
+    {
+      "file": "source/Engine.cpp",
+      "line": "\t\t\t\t\t\tMessages::Add({\"Your fleet has attracted the interest of a \"",
+      "zh": "\t\t\t\t\t\tMessages::Add({\"你的舰队引起了\""
+    },
+    {
+      "file": "source/Engine.cpp",
+      "line": "\t\t\t\t\t\t\t+ raidFleet.GetFleet()->GetGovernment()->DisplayName() + \" raiding party.\",",
+      "zh": "\t\t\t\t\t\t\t+ raidFleet.GetFleet()->GetGovernment()->DisplayName() + \"掠夺队的注意。\","
+    },
+    {
+      "file": "source/Engine.cpp",
+      "line": "\t\t\t\t\t\t\tMessages::Add({\"The authorities on \" + planet->DisplayName()",
+      "zh": "\t\t\t\t\t\t\tMessages::Add({\"\" + planet->DisplayName()"
+    },
+    {
+      "file": "source/Engine.cpp",
+      "line": "\t\t\t\t\t\t\t\t+ \" refuse to let you land.\", GameData::MessageCategories().Get(\"high\")});",
+      "zh": "\t\t\t\t\t\t\t\t+ \"的当局拒绝让你降落。\", GameData::MessageCategories().Get(\"high\")});"
+    },
+    {
+      "file": "source/Engine.cpp",
+      "line": "\tmessage += \" (\" + Format::CargoString(free, \"free space\") + \" remaining\";",
+      "zh": "\tmessage += \" (\" + Format::CargoString(free, \"剩余空间\") + \"剩余\";"
+    },
+    {
+      "file": "source/Engine.cpp",
+      "line": "\t\tmessage += \", \" + Format::MassString(total) + \" in fleet.)\";",
+      "zh": "\t\tmessage += \", \" + Format::MassString(total) + \"在舰队中。）\";"
+    },
+    {
+      "file": "source/MapPanel.cpp",
+      "line": "\t\tstatic const string NO_SHIP = \"You do not have a flagship to jump with!\";",
+      "zh": "\t\tstatic const string NO_SHIP = \"你没有旗舰可供跳跃！\";"
+    },
+    {
+      "file": "source/MapPanel.cpp",
+      "line": "\t\tstatic const string NO_DRIVE = \"You do not have a drive installed to be able to jump!\";",
+      "zh": "\t\tstatic const string NO_DRIVE = \"你没有安装跳跃引擎！\";"
+    },
+    {
+      "file": "source/MapPanel.cpp",
+      "line": "\t\tstatic const string UNAVAILABLE = \"You have no available route to this system.\";",
+      "zh": "\t\tstatic const string UNAVAILABLE = \"你没有到达此星系的可用路线。\";"
+    },
+    {
+      "file": "source/MapPanel.cpp",
+      "line": "\t\tstatic const string UNKNOWN = \"You have not yet mapped a route to this system.\";",
+      "zh": "\t\tstatic const string UNKNOWN = \"你尚未绘制到达此星系的路线。\";"
+    },
+    {
+      "file": "source/MapPlanetCard.cpp",
+      "line": "\t\t\tfont.Draw(\"Shipyard\", uiPoint + Point(margin, textStart + categorySize * (2. + hasGovernments)),",
+      "zh": "\t\t\tfont.Draw(\"船坞\", uiPoint + Point(margin, textStart + categorySize * (2. + hasGovernments)),"
+    },
+    {
+      "file": "source/MapPlanetCard.cpp",
+      "line": "\t\t\tfont.Draw(\"Outfitter\", uiPoint + Point(margin, textStart + categorySize * (3. + hasGovernments)),",
+      "zh": "\t\t\tfont.Draw(\"装备商\", uiPoint + Point(margin, textStart + categorySize * (3. + hasGovernments)),"
+    },
+    {
+      "file": "source/MapPlanetCard.cpp",
+      "line": "\t\t\tfont.Draw(hasVisited ? \"(has been visited)\" : \"(not yet visited)\",",
+      "zh": "\t\t\tfont.Draw(hasVisited ? \"（已访问）\" : \"（未访问）\","
+    },
+    {
+      "file": "source/MiniMap.cpp",
+      "line": "\t\tstatic const string UNKNOWN_SYSTEM = \"Unexplored System\";",
+      "zh": "\t\tstatic const string UNKNOWN_SYSTEM = \"未探索星系\";"
+    },
+    {
+      "file": "source/ConversationPanel.cpp",
+      "line": "\t\tstatic const string done = \"[done]\";",
+      "zh": "\t\tstatic const string done = \"[完成]\";"
+    },
+    {
+      "file": "source/ConversationPanel.cpp",
+      "line": "\t\tfont.Draw(\"First name:\", point + Point(40, 0), dim);",
+      "zh": "\t\tfont.Draw(\"名:\", point + Point(40, 0), dim);"
+    },
+    {
+      "file": "source/ConversationPanel.cpp",
+      "line": "\t\tfont.Draw(\"Last name:\", point + Point(270, 0), dim);",
+      "zh": "\t\tfont.Draw(\"姓:\", point + Point(270, 0), dim);"
+    },
+    {
+      "file": "source/ConversationPanel.cpp",
+      "line": "\t\tstatic const string ok = \"[ok]\";",
+      "zh": "\t\tstatic const string ok = \"[确定]\";"
+    },
+    {
+      "file": "source/PreferencesPanel.cpp",
+      "line": "\t\t\ttable.Draw(\"Key\", bright);",
+      "zh": "\t\t\ttable.Draw(\"按键\", bright);"
+    },
+    {
+      "file": "source/PlayerInfoPanel.cpp",
+      "line": "\t\t\ttable.DrawTruncatedPair(\"cargo: \" + attractionRating, dim,",
+      "zh": "\t\t\ttable.DrawTruncatedPair(\"货物: \" + attractionRating, dim,"
+    },
+    {
+      "file": "source/PlayerInfoPanel.cpp",
+      "line": "\t\t\ttable.DrawTruncatedPair(\"fleet: \" + deterrenceRating, dim,",
+      "zh": "\t\t\ttable.DrawTruncatedPair(\"舰队: \" + deterrenceRating, dim,"
+    },
+    {
+      "file": "source/OutfitterPanel.cpp",
+      "line": "\t\t\t\t\terrors.emplace_back(\"This item is not an outfit that can be installed in a ship.\");",
+      "zh": "\t\t\t\t\terrors.emplace_back(\"此物品不是可安装在飞船上的装备。\");"
+    },
+    {
+      "file": "source/OutfitterPanel.cpp",
+      "line": "\t\t\t\t\terrors.push_back(\"You cannot install this outfit in your ship.\");",
+      "zh": "\t\t\t\t\terrors.push_back(\"你无法在飞船上安装此装备。\");"
+    },
+    {
+      "file": "source/Ship.cpp",
+      "line": "\t\t\tMessages::Add({tag + \"Please refrain from scanning us or we will be forced to take action.\",",
+      "zh": "\t\t\tMessages::Add({tag + \"请停止扫描我们，否则我们将被迫采取行动。\","
+    },
+    {
+      "file": "source/MainPanel.cpp",
+      "line": "\t\t\tout << \"\\t\" << (category.empty() ? \"Unknown\" : category) << \"\\n\";",
+      "zh": "\t\t\tout << \"\\t\" << (category.empty() ? \"未知\" : category) << \"\\n\";"
+    },
+    {
+      "file": "source/NPC.cpp",
+      "line": "\t\tMessages::Add({\"Mission failed\" + (caller ? \": \\\"\" + caller->DisplayName() + \"\\\"\" : \"\") + \".\",",
+      "zh": "\t\tMessages::Add({\"任务失败\" + (caller ? \": \\\"\" + caller->DisplayName() + \"\\\"\" : \"\") + \".\","
+    },
+    {
+      "file": "source/OutfitterPanel.cpp",
+      "line": "\t\t\t\t\t\t: \"You already have the maximum amount of ammunition for this weapon. \"",
+      "zh": "\t\t\t\t\t\t: \"你已拥有此武器的最大弹药量。\""
+    },
+    {
+      "file": "source/OutfitterPanel.cpp",
+      "line": "\t\t\t\t\t\t\"If you want to install more ammunition, you must first install more ammunition storage \"",
+      "zh": "\t\t\t\t\t\t\"若想装弹头，需先安装更多弹药储存容量或另一件同类武器。\""
+    },
+    {
+      "file": "source/OutfitterPanel.cpp",
+      "line": "\t\t\t\t\t\t\"or another of these weapons.\");",
+      "zh": "\t\t\t\t\t\t\"\");"
+    },
+    {
+      "file": "source/OutfitterPanel.cpp",
+      "line": "\t\t\t\t\terrors.emplace_back(\"This weapon is designed to be installed on a turret mount, \"",
+      "zh": "\t\t\t\t\terrors.emplace_back(\"此武器需要安装在炮塔座上，\""
+    },
+    {
+      "file": "source/OutfitterPanel.cpp",
+      "line": "\t\t\t\t\t\t\"but your ship does not have any unused turret mounts available.\");",
+      "zh": "\t\t\t\t\t\t\"但你的飞船没有可用的炮塔座。\");"
+    },
+    {
+      "file": "source/OutfitterPanel.cpp",
+      "line": "\t\t\t\t\terrors.emplace_back(\"This weapon is designed to be installed in a gun port, \"",
+      "zh": "\t\t\t\t\terrors.emplace_back(\"此武器需要安装在火炮口内，\""
+    },
+    {
+      "file": "source/OutfitterPanel.cpp",
+      "line": "\t\t\t\t\t\t\"but your ship does not have any unused gun ports available.\");",
+      "zh": "\t\t\t\t\t\t\"但你的飞船没有可用的火炮口。\");"
+    },
+    {
+      "file": "source/HailPanel.cpp",
+      "line": "\t\t\tstring message = \"Demanding tribute may cause this planet to launch defense fleets to fight you. \"",
+      "zh": "\t\t\tstring message = \"要求贡品可能导致该星球发射防御舰队攻击你。\""
+    },
+    {
+      "file": "source/OutfitterPanel.cpp",
+      "line": "\t\t\t\t\t\t\"This outfit is ammunition for a weapon. \"",
+      "zh": "\t\t\t\t\t\t\"此装备是武器弹药。\""
+    },
+    {
+      "file": "source/OutfitterPanel.cpp",
+      "line": "\t\t\t\t\t\t\"You cannot install it without first installing the appropriate weapon.\"",
+      "zh": "\t\t\t\t\t\t\"你必须先安装相应武器才能安装它。\""
+    },
+    {
+      "file": "source/AI.cpp",
+      "line": "\t\t\tstring message = \"Deployed \" + to_string(now) + \" carried \" + (now == 1 ? \"ship\" : \"ships\") + \".\";",
+      "zh": "\t\t\tstring message = \"已部署 \" + to_string(now) + \" 艘载机 \" + (now == 1 ? \"ship\" : \"ships\") + \".\";"
+    },
+    {
+      "file": "source/AI.cpp",
+      "line": "\t\t\tMessages::Add({\"Recalled \" + to_string(toRecall.size()) + \" carried \" + ship + \".\",",
+      "zh": "\t\t\tMessages::Add({\"已召回 \" + to_string(toRecall.size()) + \" 艘载机 \" + ship + \".\","
+    },
+    {
+      "file": "source/AI.cpp",
+      "line": "\t\t\t\tMessages::Add({\"Engaging autopilot to jump to the \" + name + \" system.\",",
+      "zh": "\t\t\t\tMessages::Add({\"启用自动导航，跳跃至 \" + name + \" 星系。\","
+    },
+    {
+      "file": "source/AI.cpp",
+      "line": "\t\t\t\t\tMessages::Add({\"Engaging fleet autopilot to jump to the \" + name + \" system.\"",
+      "zh": "\t\t\t\t\tMessages::Add({\"启用舰队自动导航，跳跃至 \" + name + \" 星系。\""
+    },
+    {
+      "file": "source/AI.cpp",
+      "line": "\tdescription += player.GetSystem() == moveToSystem ? \".\" : (\" in the \" + moveToSystem->DisplayName() + \" system.\");",
+      "zh": "\tdescription += player.GetSystem() == moveToSystem ? \"。\" : (\"（位于 \" + moveToSystem->DisplayName() + \" 星系）。\");"
+    },
+    {
+      "file": "source/AI.cpp",
+      "line": "\t\t\t\t\t+ player.TravelPlan().back()->DisplayName() + \" system.\",",
+      "zh": "\t\t\t\t\t+ player.TravelPlan().back()->DisplayName() + \" 星系。\","
+    },
+    {
+      "file": "source/AI.cpp",
+      "line": "\t\t\tMessages::Add({\"Autopilot: landing on \" + planet->DisplayName() + \".\",",
+      "zh": "\t\t\tMessages::Add({\"自动导航：降落于 \" + planet->DisplayName() + \".\","
+    },
+    {
+      "file": "source/AI.cpp",
+      "line": "\t\t\tMessages::Add({\"Landing on a local wormhole to navigate to the \"",
+      "zh": "\t\t\tMessages::Add({\"降落于本地虫洞以导航至 \""
+    },
+    {
+      "file": "source/AI.cpp",
+      "line": "\t\t\tMessages::Add({who + \"destroyed and unable to execute your orders.\",",
+      "zh": "\t\t\tMessages::Add({who + \"已被摧毁，无法执行你的命令。\","
+    },
+    {
+      "file": "source/AI.cpp",
+      "line": "\t\t\tMessages::Add({who + \"no longer \" + description, GameData::MessageCategories().Get(\"normal\")});",
+      "zh": "\t\t\tMessages::Add({who + \"不再\" + description, GameData::MessageCategories().Get(\"normal\")});"
+    },
+    {
+      "file": "source/Ship.cpp",
+      "line": "\t\t\t\t\tMessages::Add({Format::Number(fuelTransferred, 0) + \" fuel transferred from your \"",
+      "zh": "\t\t\t\t\tMessages::Add({Format::Number(fuelTransferred, 0) + \" 燃料从你的 \""
+    },
+    {
+      "file": "source/Ship.cpp",
+      "line": "\t\t\t\t\tMessages::Add({Format::Number(fuelTransferred, 0) + \" fuel transferred from the \"",
+      "zh": "\t\t\t\t\tMessages::Add({Format::Number(fuelTransferred, 0) + \" 燃料从 \""
+    },
+    {
+      "file": "source/Ship.cpp",
+      "line": "\t\t\t\t\t\t+ GivenName() + \" to the \" + victim->GivenName() + \".\",",
+      "zh": "\t\t\t\t\t\t+ GivenName() + \" 转移到 \" + victim->GivenName() + \".\",",
+      "count": 2
+    },
+    {
+      "file": "source/Ship.cpp",
+      "line": "\t\t\t\t+ victim->GivenName() + \" to the \" + GivenName() + \".\",",
+      "zh": "\t\t\t\t+ victim->GivenName() + \" 转移到 \" + GivenName() + \".\",",
+      "count": 2
+    },
+    {
+      "file": "source/Ship.cpp",
+      "line": "\t\t\t\t\t\t+ GivenName() + \" to your \" + victim->GivenName() + \".\",",
+      "zh": "\t\t\t\t\t\t+ GivenName() + \" 转移到你的 \" + victim->GivenName() + \".\",",
+      "count": 2
+    },
+    {
+      "file": "source/Ship.cpp",
+      "line": "\t\t\t\t+ victim->GivenName() + \" to your \" + GivenName() + \".\",",
+      "zh": "\t\t\t\t+ victim->GivenName() + \" 转移到你的 \" + GivenName() + \".\",",
+      "count": 2
+    },
+    {
+      "file": "source/Ship.cpp",
+      "line": "\t\t\t\t\tMessages::Add({Format::Number(energyTransferred, 0) + \" energy transferred from your \"",
+      "zh": "\t\t\t\t\tMessages::Add({Format::Number(energyTransferred, 0) + \" 能量从你的 \""
+    },
+    {
+      "file": "source/Ship.cpp",
+      "line": "\t\t\t\t\tMessages::Add({Format::Number(energyTransferred, 0) + \" energy transferred from the \"",
+      "zh": "\t\t\t\t\tMessages::Add({Format::Number(energyTransferred, 0) + \" 能量从 \""
+    },
+    {
+      "file": "source/Ship.cpp",
+      "line": "\t\t\tMessages::Add({Format::Number(fuelTransferred, 0) + \" fuel siphoned from the \"",
+      "zh": "\t\t\tMessages::Add({Format::Number(fuelTransferred, 0) + \" 燃料从 \""
+    },
+    {
+      "file": "source/Ship.cpp",
+      "line": "\t\t\tMessages::Add({Format::Number(fuelTransferred, 0) + \" fuel siphoned from your \"",
+      "zh": "\t\t\tMessages::Add({Format::Number(fuelTransferred, 0) + \" 燃料从你的 \""
+    },
+    {
+      "file": "source/Ship.cpp",
+      "line": "\t\t\tMessages::Add({Format::Number(energyTransferred, 0) + \" energy siphoned from the \"",
+      "zh": "\t\t\tMessages::Add({Format::Number(energyTransferred, 0) + \" 能量从 \""
+    },
+    {
+      "file": "source/Ship.cpp",
+      "line": "\t\t\tMessages::Add({Format::Number(energyTransferred, 0) + \" energy siphoned from your \"",
+      "zh": "\t\t\tMessages::Add({Format::Number(energyTransferred, 0) + \" 能量从你的 \""
+    },
+    {
+      "file": "source/Ship.cpp",
+      "line": "\t\t\tMessages::Add({\"Attempting to scan the \" + target->Noun() + \" \\\"\" + target->GivenName() + \"\\\".\",",
+      "zh": "\t\t\tMessages::Add({\"正在尝试扫描 \" + target->Noun() + \" \\\"\" + target->GivenName() + \"\\\".\","
+    },
+    {
+      "file": "source/Ship.cpp",
+      "line": "\t\t\tMessages::Add({\"Attempting to scan the selected \" + target->Noun() + \".\",",
+      "zh": "\t\t\tMessages::Add({\"正在尝试扫描选定的 \" + target->Noun() + \".\","
+    },
+    {
+      "file": "source/Ship.cpp",
+      "line": "\t\t\t\tMessages::Add({\"The \" + givenName + \" is moving erratically because there are not enough crew to pilot it.\",",
+      "zh": "\t\t\t\tMessages::Add({\"The \" + givenName + \" 正在不规则移动，因为没有足够的船员来驾驶它。\","
+    },
+    {
+      "file": "source/MainPanel.cpp",
+      "line": "\t\t\t\t\tout << \"This \" + name + \" is carrying:\\n\";",
+      "zh": "\t\t\t\t\tout << \"这艘 \" + name + \" 携带了：\\n\";",
+      "count": 2
+    },
+    {
+      "file": "source/MainPanel.cpp",
+      "line": "\t\t\tout << \"This \" + name + \" is not carrying any cargo.\\n\";",
+      "zh": "\t\t\tout << \"这艘 \" + name + \" 未携带任何货物。\\n\";"
+    },
+    {
+      "file": "source/MainPanel.cpp",
+      "line": "\t\t\tout << \"This \" + name + \" is equipped with:\\n\";",
+      "zh": "\t\t\tout << \"这艘 \" + name + \" 装备了：\\n\";"
+    },
+    {
+      "file": "source/MainPanel.cpp",
+      "line": "\t\t\tout << \"This \" + name + \" is not equipped with any outfits.\\n\";",
+      "zh": "\t\t\tout << \"这艘 \" + name + \" 未装备任何装备。\\n\";"
+    },
+    {
+      "file": "source/MainPanel.cpp",
+      "line": "\t\t\tout << \"This \" + name + \" is carrying:\\n\";",
+      "zh": "\t\t\tout << \"这艘 \" + name + \" 携带了：\\n\";"
+    },
+    {
+      "file": "source/MainPanel.cpp",
+      "line": "\t\tout << \"Your scanners cannot make any sense of the interior of the \" + name + \".\";",
+      "zh": "\t\tout << \"你的扫描器无法理解 \" + name + \".\";"
+    },
+    {
+      "file": "source/MainPanel.cpp",
+      "line": "\t\t\tMessages::Add({\"Unable to hail target \" + target->Noun() + \".\", GameData::MessageCategories().Get(\"high\")});",
+      "zh": "\t\t\tMessages::Add({\"无法呼叫目标 \" + target->Noun() + \".\", GameData::MessageCategories().Get(\"high\")});"
+    },
+    {
+      "file": "source/MainPanel.cpp",
+      "line": "\t\t\tMessages::Add({\"Unable to send hail: \" + target->Noun() + \" is entering hyperspace.\",",
+      "zh": "\t\t\tMessages::Add({\"无法发送呼叫：\" + target->Noun() + \" 正在进入超空间。\","
+    },
+    {
+      "file": "source/MainPanel.cpp",
+      "line": "\t\t\tMessages::Add({\"Unable to send hail: \" + planet->Noun() + \" is not inhabited.\",",
+      "zh": "\t\t\tMessages::Add({\"无法发送呼叫：\" + planet->Noun() + \" 无人居住。\","
+    },
+    {
+      "file": "source/PlayerInfo.cpp",
+      "line": "\t\t\tMessages::Add({\"You hire \" + to_string(added) + (added == 1",
+      "zh": "\t\t\tMessages::Add({\"你雇佣了 \" + to_string(added) + (added == 1"
+    },
+    {
+      "file": "source/PlayerInfo.cpp",
+      "line": "\t\t\t\t? \" extra crew member to fill your now-empty bunk.\"",
+      "zh": "\t\t\t\t? \" 名额外船员来填补空出的床位。\""
+    },
+    {
+      "file": "source/PlayerInfo.cpp",
+      "line": "\t\t\t\t: \" extra crew members to fill your now-empty bunks.\"),",
+      "zh": "\t\t\t\t: \" 名额外船员来填补空出的床位。\"),"
+    },
+    {
+      "file": "source/PlayerInfo.cpp",
+      "line": "\t\t\t\tMessages::Add({\"You fired a crew member to free up a bunk for a passenger.\",",
+      "zh": "\t\t\t\tMessages::Add({\"你解雇了一名船员以为乘客腾出床位。\","
+    },
+    {
+      "file": "source/PlayerInfo.cpp",
+      "line": "\t\t\t\tMessages::Add({\"You fired \" + to_string(extra) + \" crew members to free up bunks for passengers.\",",
+      "zh": "\t\t\t\tMessages::Add({\"你解雇了 \" + to_string(extra) + \" 名船员以为乘客腾出床位。\","
+    },
+    {
+      "file": "source/PlayerInfo.cpp",
+      "line": "\t\t\tMessages::Add({\"You fired \" + to_string(extra) + \" crew members because you have no bunks for them.\",",
+      "zh": "\t\t\tMessages::Add({\"你解雇了 \" + to_string(extra) + \" 名船员，因为你没有空床位。\","
+    },
+    {
+      "file": "source/PlayerInfo.cpp",
+      "line": "\t\t\tMessages::Add({\"You fired a crew member because you have no bunk for them.\",",
+      "zh": "\t\t\tMessages::Add({\"你解雇了一名船员，因为你没有空床位。\","
+    },
+    {
+      "file": "source/PlayerInfo.cpp",
+      "line": "\t\t\t\tMessages::Add({\"You failed to meet the deadline for the mission \\\"\" + mission.DisplayName() + \"\\\".\",",
+      "zh": "\t\t\t\tMessages::Add({\"你未能在截止日期前完成任务「\" + mission.DisplayName() + \"\\\".\","
+    },
+    {
+      "file": "source/PlayerInfo.cpp",
+      "line": "\t\t\tstring message = (uncarried > 1) ? \"Some escorts were\" : \"One escort was\";",
+      "zh": "\t\t\tstring message = (uncarried > 1) ? \"部分护航舰\" : \"一艘护航舰\";"
+    },
+    {
+      "file": "source/PlayerInfo.cpp",
+      "line": "\t\t\tMessages::Add({message + \" unable to dock with a carrier.\", GameData::MessageCategories().Get(\"normal\")});",
+      "zh": "\t\t\tMessages::Add({message + \" 无法停靠航母。\", GameData::MessageCategories().Get(\"normal\")});"
+    },
+    {
+      "file": "source/PlayerInfo.cpp",
+      "line": "\t\tstring message = \"You receive \" + Format::List<map, string, int64_t>(income,",
+      "zh": "\t\tstring message = \"你获得了 \" + Format::List<map, string, int64_t>(income,"
+    },
+    {
+      "file": "source/OutfitterPanel.cpp",
+      "line": "\t\t\t\t\treturn \"You cannot install this outfit, because it takes up \"",
+      "zh": "\t\t\t\t\treturn \"无法安装此装备，因为它占用 \""
+    },
+    {
+      "file": "source/OutfitterPanel.cpp",
+      "line": "\t\t\t\t\t\t\terrors.push_back(\"You cannot install this outfit, because it requires \"",
+      "zh": "\t\t\t\t\t\t\terrors.push_back(\"无法安装此装备，因为它需要 \""
+    },
+    {
+      "file": "source/OutfitterPanel.cpp",
+      "line": "\t\t\t\t\t\t+ Format::CargoString(needed, name) + \", and this ship has \"",
+      "zh": "\t\t\t\t\t\t+ Format::CargoString(needed, name) + \"，而此飞船仅有 \""
+    },
+    {
+      "file": "source/OutfitterPanel.cpp",
+      "line": "\t\t\t\t\t\t+ Format::MassString(space) + \" free.\";",
+      "zh": "\t\t\t\t\t\t+ Format::MassString(space) + \" 剩余。\";"
+    },
+    {
+      "file": "source/OutfitterPanel.cpp",
+      "line": "\t\t\t\t\t\t\t\t+ \" free.\");",
+      "zh": "\t\t\t\t\t\t\t\t+ \" 剩余。\");"
+    },
+    {
+      "file": "source/PlayerInfo.cpp",
+      "line": "\t\t\t\tMessages::Add({\"Mission \\\"\" + it.first->DisplayName()",
+      "zh": "\t\t\t\tMessages::Add({\"任务「\" + it.first->DisplayName()",
+      "count": 2
+    },
+    {
+      "file": "source/PlayerInfo.cpp",
+      "line": "\t\t\t\t\t+ \"\\\" aborted because you do not have space for the cargo.\",",
+      "zh": "\t\t\t\t\t+ \"」中止，因为你没有足够的货舱空间。\","
+    },
+    {
+      "file": "source/PlayerInfo.cpp",
+      "line": "\t\t\t\t\t+ \"\\\" aborted because you do not have enough passenger bunks free.\",",
+      "zh": "\t\t\t\t\t+ \"」中止，因为你没有足够的空闲客舱。\","
+    },
+    {
+      "file": "source/OutfitterPanel.cpp",
+      "line": "\t\t\t\t\terrors.push_back(\"Only part of your ship's outfit capacity is usable for weapons. \"",
+      "zh": "\t\t\t\t\terrors.push_back(\"你飞船的装备容量中只有一部分可用于武器。\""
+    },
+    {
+      "file": "source/OutfitterPanel.cpp",
+      "line": "\t\t\t\t\terrors.push_back(\"Only part of your ship's outfit capacity is usable for engines. \"",
+      "zh": "\t\t\t\t\terrors.push_back(\"你飞船的装备容量中只有一部分可用于引擎。\""
+    },
+    {
+      "file": "source/ShipManager.cpp",
+      "line": "\t\t(Giving() ? \"added to\" : \"removed from\") + \" your fleet.\",",
+      "zh": "\t\t(Giving() ? \"added to\" : \"removed from\") + \"你的舰队。\","
+    },
+    {
+      "file": "source/Ship.cpp",
+      "line": "\t\t\t\t+ \" \\\"\" + GivenName() + \"\\\" has been destroyed.\",",
+      "zh": "\t\t\t\t+ \" \\\"\" + GivenName() + \"」已被摧毁。\","
+    },
+    {
+      "file": "source/Ship.cpp",
+      "line": "\t\t\t\t\t\t\t+ \"\\\" has activated its self-destruct mechanism.\",",
+      "zh": "\t\t\t\t\t\t\t+ \"」已启动自毁机制。\","
+    },
+    {
+      "file": "source/Mission.cpp",
+      "line": "\t\t\t\t\t\" \\\"\" + event.Target()->GivenName() + \"\\\" has been plundered. \";",
+      "zh": "\t\t\t\t\t\" \\\"\" + event.Target()->GivenName() + \"」已被掠夺。\";"
+    },
+    {
+      "file": "source/Mission.cpp",
+      "line": "\t\t\t\tMessages::Add({message + \"Mission failed: \\\"\" + displayName + \"\\\".\",",
+      "zh": "\t\t\t\tMessages::Add({message + \"任务失败：「\" + displayName + \"\\\".\","
+    },
+    {
+      "file": "source/AI.cpp",
+      "line": "\t\t\t\t\t\t\" Your fleet will jump when ready.\",",
+      "zh": "\t\t\t\t\t\t\" 你的舰队将在准备就绪后跳跃。\","
+    },
+    {
+      "file": "source/ShipInfoPanel.cpp",
+      "line": "\t\t\tDialogPanel::FunctionButton(this, \"Rename\", 'r', &ShipInfoPanel::Rename),",
+      "zh": "\t\t\tDialogPanel::FunctionButton(this, \"重命名\", 'r', &ShipInfoPanel::Rename),"
+    },
+    {
+      "file": "source/ShipInfoPanel.cpp",
+      "line": "\t\t\t\"Change this ship's name?\", (*shipIt)->GivenName()));",
+      "zh": "\t\t\t\"修改这艘飞船的名称？\", (*shipIt)->GivenName()));"
+    },
+    {
+      "file": "source/ShipInfoPanel.cpp",
+      "line": "\t\t\tstring message = \"Are you sure you want to disown \\\"\"",
+      "zh": "\t\t\tstring message = \"确定要放弃「\""
+    },
+    {
+      "file": "source/ShipInfoPanel.cpp",
+      "line": "\t\t\t\t+ \"\\\"? Disowning a ship rather than selling it means you will not get any money for it.\";",
+      "zh": "\t\t\t\t+ \"」？放弃飞船不会获得任何退款。\";"
+    },
+    {
+      "file": "source/ShipInfoPanel.cpp",
+      "line": "\t\t\t\tmessage += \"\\nThe following unique items carried by the ship will be lost:\";",
+      "zh": "\t\t\t\tmessage += \"\\n飞船携带的以下独特物品将永久丢失：\";"
+    },
+    {
+      "file": "source/ShipInfoPanel.cpp",
+      "line": "\t\t\t\t\tmessage += \"\\nand \" + to_string(otherUniquesCount) + \" other unique outfits\";",
+      "zh": "\t\t\t\t\tmessage += \"\\n以及 \" + to_string(otherUniquesCount) + \" 件其他独特装备\";"
+    },
+    {
+      "file": "source/ShipInfoPanel.cpp",
+      "line": "\t\t\t\t\"How many tons of \" + Format::LowerCase(selectedCommodity)",
+      "zh": "\t\t\t\t\"要丢弃多少吨 \" + Format::LowerCase(selectedCommodity)"
+    },
+    {
+      "file": "source/ShipInfoPanel.cpp",
+      "line": "\t\t\t\t\"How many tons of \" + Format::LowerCase(selectedPlunder->DisplayName())",
+      "zh": "\t\t\t\t\"要丢弃多少吨 \" + Format::LowerCase(selectedPlunder->DisplayName())"
+    },
+    {
+      "file": "source/ShipInfoPanel.cpp",
+      "line": "\t\t\t\t\t+ \" do you want to jettison?\", amount));",
+      "zh": "\t\t\t\t\t+ \"？\", amount));"
+    },
+    {
+      "file": "source/ShipInfoPanel.cpp",
+      "line": "\t\t\t\t\t+ \" do you want to jettison?\", plunderAmount));",
+      "zh": "\t\t\t\t\t+ \"？\", plunderAmount));"
+    },
+    {
+      "file": "source/ShipInfoPanel.cpp",
+      "line": "\t\t\t\tAddUniqueMessage(\"How many \" + selectedPlunder->PluralName() + \" do you want to jettison?\",",
+      "zh": "\t\t\t\tAddUniqueMessage(\"要丢弃多少 \" + selectedPlunder->PluralName() + \"？\","
+    },
+    {
+      "file": "source/ShipInfoPanel.cpp",
+      "line": "\t\t\t\tAddUniqueMessage(\"How many \" + selectedOutfit->PluralName() + \" do you want to jettison?\",",
+      "zh": "\t\t\t\tAddUniqueMessage(\"要丢弃多少 \" + selectedOutfit->PluralName() + \"？\","
+    },
+    {
+      "file": "source/ShipInfoPanel.cpp",
+      "line": "\t\t\t\tAddUniqueMessage(\"Are you sure you want to jettison a \" + selectedPlunder->DisplayName() + \"?\",",
+      "zh": "\t\t\t\tAddUniqueMessage(\"确定要丢弃一件 \" + selectedPlunder->DisplayName() + \"?\","
+    },
+    {
+      "file": "source/ShipInfoPanel.cpp",
+      "line": "\t\t\t\tAddUniqueMessage(\"Are you sure you want to jettison a \" + selectedOutfit->DisplayName() + \"?\",",
+      "zh": "\t\t\t\tAddUniqueMessage(\"确定要丢弃一件 \" + selectedOutfit->DisplayName() + \"?\","
+    },
+    {
+      "file": "source/ShipInfoPanel.cpp",
+      "line": "\t\t\t\t\"Are you sure you want to jettison all of this ship's regular cargo?\"));",
+      "zh": "\t\t\t\t\"确定要丢弃这艘飞船的所有普通货物？\"));"
+    },
+    {
+      "file": "source/ShipInfoPanel.cpp",
+      "line": "\t\t\t\t\"Are you sure you want to jettison all of this ship's cargo?\"));",
+      "zh": "\t\t\t\t\"确定要丢弃这艘飞船的所有货物？\"));"
+    },
+    {
+      "file": "source/ShipyardPanel.cpp",
+      "line": "\t\tGetUI().Push(DialogPanel::Info(\"The escorts that you currently have active put you over your fleet capacity. \"",
+      "zh": "\t\tGetUI().Push(DialogPanel::Info(\"你现有的活跃护卫舰已超出舰队容量上限。\""
+    },
+    {
+      "file": "source/ShipyardPanel.cpp",
+      "line": "\t\t\t\"You will not be able to depart from this planet unless you park or sell your escorts to make room\"s +",
+      "zh": "\t\t\t\"除非你停泊或出售部分护卫舰以腾出空间，否则无法离开此星球\"s +"
+    },
+    {
+      "file": "source/ShipyardPanel.cpp",
+      "line": "\t\t\t(shipCap ? \".\" : \", or change your flagship to a ship with a higher cost toward your limit, as \"",
+      "zh": "\t\t\t(shipCap ? \".\" : \"，或将旗舰更换为一艘更昂贵的飞船，因为\""
+    },
+    {
+      "file": "source/ShipyardPanel.cpp",
+      "line": "\t\t\t\"your flagship does not count toward the fleet capacity.\")));",
+      "zh": "\t\t\t\"你的旗舰不计入舰队容量限制。\")));"
+    },
+    {
+      "file": "source/ShipyardPanel.cpp",
+      "line": "\t\treturn \"Buying this ship requires a special license. \"",
+      "zh": "\t\treturn \"购买这艘飞船需要特殊许可证。\""
+    },
+    {
+      "file": "source/ShipyardPanel.cpp",
+      "line": "\t\t\t\"You will probably need to complete some sort of mission to get one.\";",
+      "zh": "\t\t\t\"你可能需要完成某些任务来获取。\";"
+    },
+    {
+      "file": "source/ShipyardPanel.cpp",
+      "line": "\t\t\treturn \"You do not have enough credits to buy this ship. \"",
+      "zh": "\t\t\treturn \"你没有足够的资金购买这艘飞船。\""
+    },
+    {
+      "file": "source/ShipyardPanel.cpp",
+      "line": "\t\treturn \"You do not have enough credits to buy this ship. \"",
+      "zh": "\t\treturn \"你没有足够的资金购买这艘飞船。\""
+    },
+    {
+      "file": "source/ShipyardPanel.cpp",
+      "line": "\t\t\treturn \"You do not have enough credits to buy this ship, \"",
+      "zh": "\t\t\treturn \"你没有足够的资金购买这艘飞船，\""
+    },
+    {
+      "file": "source/ShipyardPanel.cpp",
+      "line": "\t\t\t\t\"because it will cost you an extra \" + Format::AbbreviatedNumber(licenseCost) +",
+      "zh": "\t\t\t\t\"因为许可证还需要额外花费 \" + Format::AbbreviatedNumber(licenseCost) +"
+    },
+    {
+      "file": "source/ShipyardPanel.cpp",
+      "line": "\t\t\t\t\" credits to buy the necessary licenses. \"",
+      "zh": "\t\t\t\t\" 资金来购买必要的许可证。\""
+    },
+    {
+      "file": "source/ShipyardPanel.cpp",
+      "line": "\t\t\t\t\"Consider checking if the bank will offer you a loan.\";",
+      "zh": "\t\t\t\t\"不妨看看银行是否愿意给你贷款。\";",
+      "count": 2
+    },
+    {
+      "file": "source/ShipyardPanel.cpp",
+      "line": "\t\t\t+ \" for the licenses required to operate this ship, in addition to its cost.\"",
+      "zh": "\t\t\t+ \" 用于购买运营此舰船的许可证（不含舰船本体费用）。\""
+    },
+    {
+      "file": "source/LoadPanel.cpp",
+      "line": "\t\t\t\"Are you sure you want to delete the selected pilot, \\\"\" + loadedInfo.Name()",
+      "zh": "\t\t\t\"确定要删除选中的驾驶员「\" + loadedInfo.Name()"
+    },
+    {
+      "file": "source/LoadPanel.cpp",
+      "line": "\t\t\t\t+ \"\\\", and all their saved games?\\n\\n(This will permanently delete the pilot data.)\\n\"",
+      "zh": "\t\t\t\t+ \"」及其所有存档吗？\\n\\n（这将永久删除驾驶员数据。）\\n\""
+    },
+    {
+      "file": "source/LoadPanel.cpp",
+      "line": "\t\t\t\t+ \"Confirm the name of the pilot you want to delete.\"));",
+      "zh": "\t\t\t\t+ \"请输入你要删除的驾驶员名称以确认。\"));"
+    },
+    {
+      "file": "source/LoadPanel.cpp",
+      "line": "\t\t\t\t\"Are you sure you want to delete the selected saved game file, \\\"\"",
+      "zh": "\t\t\t\t\"确定要删除选中的存档文件「\""
+    },
+    {
+      "file": "source/LoadPanel.cpp",
+      "line": "\t\t\t\t\"If you load this snapshot, it will overwrite your current game. \"",
+      "zh": "\t\t\t\t\"加载此快照将覆盖当前的游戏进度。\""
+    },
+    {
+      "file": "source/BankPanel.cpp",
+      "line": "\t\t\t\"Paying off part of this debt will reduce your daily payments and the \"",
+      "zh": "\t\t\t\"偿还部分债务将减少每日还款额和\""
+    },
+    {
+      "file": "source/BankPanel.cpp",
+      "line": "\t\t\t\"interest that it costs you. How many extra credits will you pay?\"));",
+      "zh": "\t\t\t\"利息支出。你要额外偿还多少资金？\"));"
+    },
+    {
+      "file": "source/MapPanel.cpp",
+      "line": "\t\t\t\t\ttext = \"You are here, with:\\n\";",
+      "zh": "\t\t\t\t\ttext = \"你在这里，随行有：\\n\";"
+    },
+    {
+      "file": "source/MapPanel.cpp",
+      "line": "\t\t\t\t\ttext = \"You are here.\";",
+      "zh": "\t\t\t\t\ttext = \"你在这里。\";"
+    },
+    {
+      "file": "source/MapPanel.cpp",
+      "line": "\t\t\t\ttext += to_string(t.activeShips) + (t.activeShips == 1 ? \" active escort\\n\" : \" active escorts\\n\");",
+      "zh": "\t\t\t\ttext += to_string(t.activeShips) + (t.activeShips == 1 ? \" 艘活跃护卫舰\\n\" : \" 艘活跃护卫舰\\n\");"
+    },
+    {
+      "file": "source/MapPanel.cpp",
+      "line": "\t\t\t\ttext += to_string(t.activeShips) + (t.activeShips == 1 ? \" escort\" : \" escorts\");",
+      "zh": "\t\t\t\ttext += to_string(t.activeShips) + (t.activeShips == 1 ? \" 艘护卫舰\" : \" 艘护卫舰\");"
+    },
+    {
+      "file": "source/MapPanel.cpp",
+      "line": "\t\t\t\ttext += to_string(t.parkedShips) + (t.parkedShips == 1 ? \" parked escort\" : \" parked escorts\");",
+      "zh": "\t\t\t\ttext += to_string(t.parkedShips) + (t.parkedShips == 1 ? \" 艘已停泊护卫舰\" : \" 艘已停泊护卫舰\");"
+    },
+    {
+      "file": "source/MapPanel.cpp",
+      "line": "\t\t\t\ttext += to_string(sum) + (sum == 1 ? \" stored outfit\" : \" stored outfits\");",
+      "zh": "\t\t\t\ttext += to_string(sum) + (sum == 1 ? \" 件存储装备\" : \" 件存储装备\");"
+    },
+    {
+      "file": "source/MapPanel.cpp",
+      "line": "\t\tGetUI().Push(DialogPanel::RequestString(this, &MapPanel::Find, \"Search for:\", \"\", Truncate::NONE, true));",
+      "zh": "\t\tGetUI().Push(DialogPanel::RequestString(this, &MapPanel::Find, \"搜索：\", \"\", Truncate::NONE, true));"
+    },
+    {
+      "file": "source/MapPanel.cpp",
+      "line": "\t\ttext = \"Selected system: \" + selectedSystem->DisplayName();",
+      "zh": "\t\ttext = \"选中星系：\" + selectedSystem->DisplayName();"
+    },
+    {
+      "file": "source/MapPanel.cpp",
+      "line": "\t\ttext = \"Selected system: unexplored system\";",
+      "zh": "\t\ttext = \"选中星系：未探索星系\";"
+    },
+    {
+      "file": "source/MapPlanetCard.cpp",
+      "line": "\t\treputationLabel = \"No Spaceport\";",
+      "zh": "\t\treputationLabel = \"无航天港\";"
+    },
+    {
+      "file": "source/MapPlanetCard.cpp",
+      "line": "\t\t\t\treputationLabel = \"Friendly\";",
+      "zh": "\t\t\t\treputationLabel = \"友好\";"
+    },
+    {
+      "file": "source/MapPlanetCard.cpp",
+      "line": "\t\t\t\treputationLabel = \"Restricted\";",
+      "zh": "\t\t\t\treputationLabel = \"限制\";"
+    },
+    {
+      "file": "source/MapPlanetCard.cpp",
+      "line": "\t\t\t\treputationLabel = \"Hostile\";",
+      "zh": "\t\t\t\treputationLabel = \"敌对\";"
+    },
+    {
+      "file": "source/MapPlanetCard.cpp",
+      "line": "\t\t\t\treputationLabel = \"Dominated\";",
+      "zh": "\t\t\t\treputationLabel = \"占领\";"
+    },
+    {
+      "file": "source/PreferencesPanel.cpp",
+      "line": "\t\t\t\t\t\"Rebinding this key will change the keypress you need to access this menu. \"",
+      "zh": "\t\t\t\t\t\"重新绑定将改变你访问此菜单的按键。\""
+    },
+    {
+      "file": "source/PreferencesPanel.cpp",
+      "line": "\t\t\t\t\t\"You really shouldn't rebind this unless needed.\", true));",
+      "zh": "\t\t\t\t\t\"如无必要，不建议重新绑定此按键。\", true));"
+    },
+    {
+      "file": "source/HailPanel.cpp",
+      "line": "\t\t\tstring helpOffer = \"Looks like you've gotten yourself into a bit of trouble. \"",
+      "zh": "\t\t\tstring helpOffer = \"看起来你遇到了点麻烦。\""
+    },
+    {
+      "file": "source/HailPanel.cpp",
+      "line": "\t\t\t\t\"Would you like us to \";",
+      "zh": "\t\t\t\t\"需要我们帮你\";"
+    },
+    {
+      "file": "source/HailPanel.cpp",
+      "line": "\t\t\t\t\"After battling the fleets, you can demand tribute again for the planet to relent.\\n\";",
+      "zh": "\t\t\t\t\"击败这些舰队后，你可以再次索要贡品，迫使这颗星球屈服。\\n\";"
+    },
+    {
+      "file": "source/HailPanel.cpp",
+      "line": "\t\t\t\tmessage += \"This act may hurt your reputation severely with the \" + gov->DisplayName() + \" government. \";",
+      "zh": "\t\t\t\tmessage += \"此举可能会严重损害你在\" + gov->DisplayName() + \" 政府的声望。\";"
+    },
+    {
+      "file": "source/HailPanel.cpp",
+      "line": "\t\t\tmessage += \"Do you want to proceed?\";",
+      "zh": "\t\t\tmessage += \"确定要继续吗？\";"
+    },
+    {
+      "file": "source/BoardingPanel.cpp",
+      "line": "\t\t\tGetUI().Push(DialogPanel::Info(\"The moment you blast through the airlock, a series of explosions \"",
+      "zh": "\t\t\tGetUI().Push(DialogPanel::Info(\"就在你炸开气闸的瞬间，一连串的爆炸\""
+    },
+    {
+      "file": "source/BoardingPanel.cpp",
+      "line": "\t\t\t\t\"rocks the enemy ship. They appear to have set off their self-destruct sequence...\"));",
+      "zh": "\t\t\t\t\"震动了敌舰。他们似乎启动了自毁程序……\"));"
+    },
+    {
+      "file": "source/BoardingPanel.cpp",
+      "line": "\t\tAddMessage(\"(It will end if you both choose to \\\"defend.\\\")\");",
+      "zh": "\t\tAddMessage(\"（如果双方都选择\\\"防守\\\"，战斗将结束。）\");"
+    },
+    {
+      "file": "source/BoardingPanel.cpp",
+      "line": "\t\t\t\tmessage += \"You lose \" + to_string(yourCasualties)",
+      "zh": "\t\t\t\tmessage += \"你损失了 \" + to_string(yourCasualties)"
+    },
+    {
+      "file": "source/BoardingPanel.cpp",
+      "line": "\t\t\t\tmessage += \"You lose \" + to_string(yourCasualties) + \" crew.\";",
+      "zh": "\t\t\t\tmessage += \"你损失了 \" + to_string(yourCasualties) + \" 名船员。\";"
+    },
+    {
+      "file": "source/BoardingPanel.cpp",
+      "line": "\t\t\t\t\t+ \" crew; they lose \" + to_string(enemyCasualties) + \".\";",
+      "zh": "\t\t\t\t\t+ \" 名船员；他们损失了 \" + to_string(enemyCasualties) + \".\";"
+    },
+    {
+      "file": "source/BoardingPanel.cpp",
+      "line": "\t\t\t\tmessage += \"They lose \" + to_string(enemyCasualties) + \" crew.\";",
+      "zh": "\t\t\t\tmessage += \"他们损失了 \" + to_string(enemyCasualties) + \" 名船员。\";"
+    },
+    {
+      "file": "source/BoardingPanel.cpp",
+      "line": "\t\t\t\t\tstring transferMessage = Format::Number(crewTransferred) + \" crew member\";",
+      "zh": "\t\t\t\t\tstring transferMessage = Format::Number(crewTransferred) + \" 名船员\";"
+    },
+    {
+      "file": "source/BoardingPanel.cpp",
+      "line": "\t\t\t\t\ttransferMessage += \" been transferred.\";",
+      "zh": "\t\t\t\t\ttransferMessage += \" 已转移。\";"
+    },
+    {
+      "file": "source/Engine.cpp",
+      "line": "\t\t\tSendMessage(previous, \"Thank you for your assistance, Captain \"",
+      "zh": "\t\t\tSendMessage(previous, \"感谢你的援助，\""
+    },
+    {
+      "file": "source/Engine.cpp",
+      "line": "\t\tmessage = \"Please assist us in \";",
+      "zh": "\t\tmessage = \"请协助我们\";"
+    },
+    {
+      "file": "source/Engine.cpp",
+      "line": "\t\tmessage += (attackerCount == 1 ? \" ship.\" : \" ships.\");",
+      "zh": "\t\tmessage += \" 飞船。\";"
+    },
+    {
+      "file": "source/Engine.cpp",
+      "line": "\t\tmessage = \"We are under attack by \";",
+      "zh": "\t\tmessage = \"我们正遭到 \";"
+    },
+    {
+      "file": "source/AI.cpp",
+      "line": "\tmessage += toSet ? (\"assume \\\"\" + toSet->TrueName() + \"\\\" formation.\") : \"no longer fly in formation.\";",
+      "zh": "\tmessage += toSet ? (\"采用「\" + toSet->TrueName() + \"」编队。\") : \"不再编队飞行。\";"
+    },
+    {
+      "file": "source/AI.cpp",
+      "line": "\t\tIssueOrder(newOrder, \"holding fire.\");",
+      "zh": "\t\tIssueOrder(newOrder, \"停火待命。\");"
+    },
+    {
+      "file": "source/AI.cpp",
+      "line": "\t\tIssueOrder(newOrder, \"holding position.\");",
+      "zh": "\t\tIssueOrder(newOrder, \"保持位置。\");"
+    },
+    {
+      "file": "source/AI.cpp",
+      "line": "\t\tIssueOrder(newOrder, \"gathering around your flagship.\");",
+      "zh": "\t\tIssueOrder(newOrder, \"正在旗舰周围集结。\");"
+    },
+    {
+      "file": "source/TradingPanel.cpp",
+      "line": "\t\t\tstr += \"mission cargo and other items.\";",
+      "zh": "\t\t\tstr += \"任务货物及其他物品。\";"
+    },
+    {
+      "file": "source/TradingPanel.cpp",
+      "line": "\t\t\tstr += \"outfits and mission cargo.\";",
+      "zh": "\t\t\tstr += \"装备和任务货物。\";"
+    },
+    {
+      "file": "source/TradingPanel.cpp",
+      "line": "\t\t\tstr += \"outfits and minables.\";",
+      "zh": "\t\t\tstr += \"装备和矿物。\";"
+    },
+    {
+      "file": "source/TradingPanel.cpp",
+      "line": "\t\t\tstr += \"outfits.\";",
+      "zh": "\t\t\tstr += \"装备。\";"
+    },
+    {
+      "file": "source/TradingPanel.cpp",
+      "line": "\t\t\tstr += \"minables.\";",
+      "zh": "\t\t\tstr += \"矿物。\";"
+    },
+    {
+      "file": "source/TradingPanel.cpp",
+      "line": "\t\t\tstr += \"mission cargo.\";",
+      "zh": "\t\t\tstr += \"任务货物。\";"
+    },
+    {
+      "file": "source/OutfitterPanel.cpp",
+      "line": "\t\treturn \"No outfit selected.\";",
+      "zh": "\t\treturn \"未选择装备。\";"
+    },
+    {
+      "file": "source/OutfitterPanel.cpp",
+      "line": "\t\t\treturn \"You cannot \" + actionName + \" maps. Once you buy one, it is yours permanently.\";",
+      "zh": "\t\t\treturn \"你不能\" + actionName + \" 星图。购买后永久拥有。\";"
+    },
+    {
+      "file": "source/OutfitterPanel.cpp",
+      "line": "\t\t\t\treturn \"You cannot \" + actionName + \" licenses. Once you obtain one, it is yours permanently.\";",
+      "zh": "\t\t\t\treturn \"你不能\" + actionName + \" 许可证。获得后永久拥有。\";"
+    },
+    {
+      "file": "source/OutfitterPanel.cpp",
+      "line": "\t\t\treturn \"You cannot \" + actionName + \" licenses.\";",
+      "zh": "\t\t\treturn \"你不能\" + actionName + \" 许可证。\";"
+    },
+    {
+      "file": "source/OutfitterPanel.cpp",
+      "line": "\t\t\t\tstring errorMessage = \"You cannot \" + actionName + \" this from \" +",
+      "zh": "\t\t\t\tstring errorMessage = \"你不能\" + actionName + \" this from \" +"
+    },
+    {
+      "file": "source/OutfitterPanel.cpp",
+      "line": "\t\t\treturn \"You cannot place maps into \" + LocationName(toLocation) + \".\";",
+      "zh": "\t\t\treturn \"你不能将星图放入\" + LocationName(toLocation) + \"。\";"
+    },
+    {
+      "file": "source/OutfitterPanel.cpp",
+      "line": "\t\t\t\treturn \"You cannot place licenses into \" + LocationName(toLocation) + \".\";",
+      "zh": "\t\t\t\treturn \"你不能将许可证放入\" + LocationName(toLocation) + \"。\";"
+    },
+    {
+      "file": "source/OutfitterPanel.cpp",
+      "line": "\t\t\treturn \"You cannot place licenses into \" + LocationName(toLocation) + \".\";",
+      "zh": "\t\t\treturn \"你不能将许可证放入\" + LocationName(toLocation) + \"。\";"
+    },
+    {
+      "file": "source/OutfitterPanel.cpp",
+      "line": "\t\t\treturn \"You already have one of these licenses, so there is no reason to buy another.\";",
+      "zh": "\t\t\treturn \"你已拥有此许可证，无需重复购买。\";"
+    },
+    {
+      "file": "source/OutfitterPanel.cpp",
+      "line": "\t\t\t\t\t\t\"You already have one of these licenses, so there is no reason to buy another.\"};",
+      "zh": "\t\t\t\t\t\t\"你已拥有此许可证，无需重复购买。\"};"
+    },
+    {
+      "file": "source/MissionPanel.cpp",
+      "line": "\t\t\t\t\"Abort mission \\\"\" + acceptedIt->DisplayName() + \"\\\"?\"));",
+      "zh": "\t\t\t\t\"放弃任务「\" + acceptedIt->DisplayName() + \"\\\"?\"));"
+    },
+    {
+      "file": "source/MissionPanel.cpp",
+      "line": "\t\t\tout << \"You must fire \" << crewToFire << \" of your flagship's non-essential crew members and sell \"",
+      "zh": "\t\t\tout << \"你必须解雇 \" << crewToFire << \" 名旗舰非必要船员并出售 \""
+    },
+    {
+      "file": "source/MissionPanel.cpp",
+      "line": "\t\t\tout << \"You must fire \" << crewToFire",
+      "zh": "\t\t\tout << \"你必须解雇 \" << crewToFire"
+    },
+    {
+      "file": "source/MissionPanel.cpp",
+      "line": "\t\t\t\t<< Format::CargoString(cargoToSell, \"ordinary commodities\") << \" to make room for this mission. Continue?\";",
+      "zh": "\t\t\t\t<< Format::CargoString(cargoToSell, \"普通货物\") << \" 以为此任务腾出空间。是否继续？\";"
+    },
+    {
+      "file": "source/MissionPanel.cpp",
+      "line": "\t\t\t\t<< \" to make room for this mission. Continue?\";",
+      "zh": "\t\t\t\t<< \" 以为此任务腾出空间。是否继续？\";"
+    },
+    {
+      "file": "source/MissionPanel.cpp",
+      "line": "\t\t\t\t<< \" of your flagship's non-essential crew members to make room for this mission. Continue?\";",
+      "zh": "\t\t\t\t<< \" 名旗舰非必要船员以为此任务腾出空间。是否继续？\";"
+    },
+    {
+      "file": "source/MissionPanel.cpp",
+      "line": "\t\t\t\t\ttext = \"Sort by convenience: \"",
+      "zh": "\t\t\t\t\ttext = \"按便利性排序：\""
+    },
+    {
+      "file": "source/ConversationPanel.cpp",
+      "line": "\t\t\tstring name = \"\\t\\tName: \" + firstName + \" \" + lastName + \".\\n\";",
+      "zh": "\t\t\tstring name = \"\\t\\t姓名：\" + firstName + \" \" + lastName + \".\\n\";"
+    },
+    {
+      "file": "source/Ship.cpp",
+      "line": "\t\t\t\t\t? \"no key.\" : \"key: \" + child.Token(1)));",
+      "zh": "\t\t\t\t\t? \"无键值。\" : \"key: \" + child.Token(1)));"
+    },
+    {
+      "file": "source/LoadPanel.cpp",
+      "line": "\t\t\t\t\"Any progress will be lost, unless you have saved other snapshots. \"",
+      "zh": "\t\t\t\t\"当前进度将丢失，除非你已经保存了其他快照。\""
+    },
+    {
+      "file": "source/LoadPanel.cpp",
+      "line": "\t\t\t\t\"Are you sure you want to do that?\"));",
+      "zh": "\t\t\t\t\"确定要这样做吗？\"));"
+    },
+    {
+      "file": "source/MissionPanel.cpp",
+      "line": "\t\t\t\t\t\t\t\"Prioritize missions going to a planet or system that is already a destination of one of your missions\";",
+      "zh": "\t\t\t\t\t\t\t\"优先显示去往已有任务目的地的任务\";"
+    },
+    {
+      "file": "source/NPC.cpp",
+      "line": "\t\t\treturn \"stock model \\\"\" + ship->VariantName() + \"\\\"\";",
+      "zh": "\t\t\treturn \"标准型号「\" + ship->VariantName() + \"\\\"\";"
+    },
+    {
+      "file": "source/TradingPanel.cpp",
+      "line": "\t\t\tout << \"and \" << Format::MassString(count) << \" more.\";",
+      "zh": "\t\t\tout << \"另外 \" << Format::MassString(count) << \"\";"
+    },
+    {
+      "file": "source/TradingPanel.cpp",
+      "line": "\t\t\tout << \"and \" << Format::Number(count) << \" more.\";",
+      "zh": "\t\t\tout << \"另外 \" << Format::Number(count) << \"\";"
+    },
+    {
+      "file": "source/text/Format.h",
+      "line": "\t\t\tresult += \" and \" + std::to_string(remaining) + \" more.\";",
+      "zh": "\t\t\tresult += \"，还有 \" + std::to_string(remaining) + \" 项。\";"
+    },
+    {
+      "file": "source/ShipInfoPanel.cpp",
+      "line": "\t\t\t\tname += \" (\" + to_string(it.second) + \"x)\";",
+      "zh": "\t\t\t\tname += \"（\" + to_string(it.second) + \"件）\";"
+    },
+    {
+      "file": "source/text/Format.cpp",
+      "line": "\t\treturn \"1 ton\";",
+      "zh": "\t\treturn \"1 吨\";"
+    },
+    {
+      "file": "source/text/Format.cpp",
+      "line": "\treturn Format::Number(amount) + \" tons\";",
+      "zh": "\treturn Format::Number(amount) + \" 吨\";"
+    },
+    {
+      "file": "source/text/Format.cpp",
+      "line": "\treturn MassString(amount) + \" of \" + cargo;",
+      "zh": "\treturn MassString(amount) + \" 的 \" + cargo;"
+    },
+    {
+      "file": "source/BoardingPanel.cpp",
+      "line": "\t\t\t\t\tAddMessage(\"Illegal outfits can attract heavy penalties.\");",
+      "zh": "\t\t\t\t\tAddMessage(\"非法装备会招致严厉处罚。\");"
+    },
+    {
+      "file": "source/BoardingPanel.cpp",
+      "line": "\t\t\t\t\tAddMessage(\"You may wish to avoid law enforcement!\");",
+      "zh": "\t\t\t\t\tAddMessage(\"你最好避开执法船只！\");"
+    },
+    {
+      "file": "source/PlanetPanel.cpp",
+      "line": "\t\t\t\t\"Some of your ships in other systems are not able to fly:\\n\" + shipNames +",
+      "zh": "\t\t\t\t\"你在其他星系的部分舰船无法飞行：\\n\" + shipNames +"
+    },
+    {
+      "file": "source/PlanetPanel.cpp",
+      "line": "\t\t\t\t\"\\nDo you want to park those ships and depart?\", Truncate::MIDDLE));",
+      "zh": "\t\t\t\t\"\\n要停泊这些舰船并起飞吗？\", Truncate::MIDDLE));"
+    },
+    {
+      "file": "source/PlanetPanel.cpp",
+      "line": "\t\tGetUI().Push(DialogPanel::Info(\"The escorts that you currently have active put you over your fleet capacity. \"",
+      "zh": "\t\tGetUI().Push(DialogPanel::Info(\"你当前出动的护航舰已超出舰队容量上限。\""
+    },
+    {
+      "file": "source/PlanetPanel.cpp",
+      "line": "\t\t\t\"Park or sell your escorts to make room\"s + (shipCap ? \".\" : \", or change your flagship to a ship with a \"",
+      "zh": "\t\t\t\"请停泊或出售护航舰以腾出空间\"s + (shipCap ? \".\" : \"，或将旗舰更换为一艘对容量占用更\""
+    },
+    {
+      "file": "source/PlanetPanel.cpp",
+      "line": "\t\t\t\"higher cost toward your limit, as your flagship does not count toward the fleet capacity.\")));",
+      "zh": "\t\t\t\"高的舰船，因为旗舰不计入舰队容量。\")));"
+    },
+    {
+      "file": "source/PlanetPanel.cpp",
+      "line": "\t\t\t\tout << \"\\nand \" + to_string(otherUniquesCount) + \" other unique outfits.\";",
+      "zh": "\t\t\t\tout << \"\\n以及 \" + to_string(otherUniquesCount) + \" 件其他独特装备。\";"
+    },
+    {
+      "file": "source/PlanetPanel.cpp",
+      "line": "\t\tout << \"If you take off now, you will:\";",
+      "zh": "\t\tout << \"如果现在起飞，你将：\";"
+    },
+    {
+      "file": "source/PlanetPanel.cpp",
+      "line": "\t\t\tout << \"\\n- abort a mission due to not having enough \";",
+      "zh": "\t\t\tout << \"\\n- 因缺少足够的\";"
+    },
+    {
+      "file": "source/PlanetPanel.cpp",
+      "line": "\t\t\t\tout << \"bunks available for \" << overbooked;",
+      "zh": "\t\t\t\tout << \"载人铺位来安置 \" << overbooked;"
+    },
+    {
+      "file": "source/PlanetPanel.cpp",
+      "line": "\t\t\t\tout << (overbooked > 1 ? \" of the passengers\" : \" passenger\");",
+      "zh": "\t\t\t\tout << (overbooked > 1 ? \" 名乘客\" : \" 名乘客\");"
+    },
+    {
+      "file": "source/PlanetPanel.cpp",
+      "line": "\t\t\t\tout << (missionCargoToSell > 0 ? \" and not having enough \" : \".\");",
+      "zh": "\t\t\t\tout << (missionCargoToSell > 0 ? \"，且缺少足够的 \" : \".\");"
+    },
+    {
+      "file": "source/PlanetPanel.cpp",
+      "line": "\t\t\t\tout << \"cargo space to hold \" << Format::CargoString(missionCargoToSell, \"mission cargo.\");",
+      "zh": "\t\t\t\tout << \"货舱空间来装载 \" << Format::CargoString(missionCargoToSell, \"任务货物。\");"
+    },
+    {
+      "file": "source/PlanetPanel.cpp",
+      "line": "\t\t\tout << (hasOutfitter ? \"store \" : \"sell \") << outfitsToSell << \" outfit\";",
+      "zh": "\t\t\tout << (hasOutfitter ? \"存入 \" : \"出售 \") << outfitsToSell << \" 件装备\";"
+    },
+    {
+      "file": "source/PlanetPanel.cpp",
+      "line": "\t\t\tout << (outfitsToSell > 1 ? \"s\" : \"\");",
+      "zh": "\t\t\tout << (outfitsToSell > 1 ? \"\" : \"\");"
+    },
+    {
+      "file": "source/PlanetPanel.cpp",
+      "line": "\t\t\tout << \" that none of your ships can hold.\";",
+      "zh": "\t\t\tout << \"，你的舰船无法将其全部容纳。\";"
+    },
+    {
+      "file": "source/PlanetPanel.cpp",
+      "line": "\t\t\t\tout << \" Some of the outfits are unique:\";",
+      "zh": "\t\t\t\tout << \" 其中一些是独特装备：\";"
+    },
+    {
+      "file": "source/PlanetPanel.cpp",
+      "line": "\t\t\tout << \"\\n- not be able to re-purchase unique outfits you sold at the outfitter:\";",
+      "zh": "\t\t\tout << \"\\n- 无法回购你在装配商处出售的独特装备：\";"
+    },
+    {
+      "file": "source/PlanetPanel.cpp",
+      "line": "\t\t\tout << \"\\n- launch with \";",
+      "zh": "\t\t\tout << \"\\n- 率领 \";"
+    },
+    {
+      "file": "source/PlanetPanel.cpp",
+      "line": "\t\t\t\tout << \"a ship\";",
+      "zh": "\t\t\t\tout << \"一艘舰船\";"
+    },
+    {
+      "file": "source/PlanetPanel.cpp",
+      "line": "\t\t\t\tout << nonJumpCount << \" ships\";",
+      "zh": "\t\t\t\tout << nonJumpCount << \" 艘舰船\";"
+    },
+    {
+      "file": "source/PlanetPanel.cpp",
+      "line": "\t\t\tout << \" that will not be able to leave the system.\";",
+      "zh": "\t\t\tout << \"，它们将无法离开本星系。\";"
+    },
+    {
+      "file": "source/PlanetPanel.cpp",
+      "line": "\t\t\tout << \"\\n- sell \" << Format::CargoString(commoditiesToSell, \"cargo\");",
+      "zh": "\t\t\tout << \"\\n- 出售 \" << Format::CargoString(commoditiesToSell, \"货物\");"
+    },
+    {
+      "file": "source/PlanetPanel.cpp",
+      "line": "\t\t\tout << \" that you do not have space for.\";",
+      "zh": "\t\t\tout << \"，因为你没有足够的空间存放。\";"
+    },
+    {
+      "file": "source/PlanetPanel.cpp",
+      "line": "\t\tout << \"\\nAre you sure you want to continue?\";",
+      "zh": "\t\tout << \"\\n确定要继续吗？\";"
+    },
+    {
+      "file": "source/GamerulesPanel.cpp",
+      "line": "\t\t\t\t\"You have set \\\"Lock Gamerules\\\" to true, which means that you will not be able \"",
+      "zh": "\t\t\t\t\"你已将“锁定游戏规则”设为 true，这意味着离开后将无法\""
+    },
+    {
+      "file": "source/GamerulesPanel.cpp",
+      "line": "\t\t\t\t\"to return to this panel to make further edits after leaving. Continue anyway?\", false));",
+      "zh": "\t\t\t\t\"再回到此面板进行更多修改。确定要继续吗？\", false));"
+    },
+    {
+      "file": "source/GamerulesPanel.cpp",
+      "line": "\t\tstring message = \"Set the minimum deprecation value. (Decimal value between 0 and 1.)\";",
+      "zh": "\t\tstring message = \"设置最低折旧比例。（0 到 1 之间的小数。）\";"
+    },
+    {
+      "file": "source/GamerulesPanel.cpp",
+      "line": "\t\tstring message = \"Set the depreciation grace period. (Integer value greater than or equal to 0.)\";",
+      "zh": "\t\tstring message = \"设置折旧宽限期。（大于等于 0 的整数。）\";"
+    },
+    {
+      "file": "source/GamerulesPanel.cpp",
+      "line": "\t\tstring message = \"Set the depreciation maximum age. (Integer value greater than or equal to 0.)\";",
+      "zh": "\t\tstring message = \"设置最长折旧年限。（大于等于 0 的整数。）\";"
+    },
+    {
+      "file": "source/GamerulesPanel.cpp",
+      "line": "\t\tstring message = \"Set the daily deprecation value. (Decimal value between 0 and 1.)\";",
+      "zh": "\t\tstring message = \"设置每日折旧比例。（0 到 1 之间的小数。）\";"
+    },
+    {
+      "file": "source/GamerulesPanel.cpp",
+      "line": "\t\tstring message = \"Set the person ship spawn attempt period. (Integer value greater than or equal to 1.)\";",
+      "zh": "\t\tstring message = \"设置民船生成尝试间隔。（大于等于 1 的整数。）\";"
+    },
+    {
+      "file": "source/GamerulesPanel.cpp",
+      "line": "\t\tstring message = \"Set the no person ship spawn weight. (Integer value greater than or equal to 0.)\";",
+      "zh": "\t\tstring message = \"设置无民船生成权重。（大于等于 0 的整数。）\";"
+    },
+    {
+      "file": "source/GamerulesPanel.cpp",
+      "line": "\t\tstring message = \"Set the NPC max mining time. (Integer value greater than or equal to 0.)\";",
+      "zh": "\t\tstring message = \"设置 NPC 最长采矿时间。（大于等于 0 的整数。）\";"
+    },
+    {
+      "file": "source/GamerulesPanel.cpp",
+      "line": "\t\tstring message = \"Set the universal frugal threshold. (Decimal value between 0 and 1.)\";",
+      "zh": "\t\tstring message = \"设置全局节俭阈值。（0 到 1 之间的小数。）\";"
+    },
+    {
+      "file": "source/GamerulesPanel.cpp",
+      "line": "\t\tstring message = \"Set the minimum system departure distance. (Decimal value greater than or equal to 0.)\";",
+      "zh": "\t\tstring message = \"设置最小星系出发距离。（大于等于 0 的小数。）\";"
+    },
+    {
+      "file": "source/GamerulesPanel.cpp",
+      "line": "\t\tstring message = \"Set the minimum system arrival distance. (Any decimal value.)\";",
+      "zh": "\t\tstring message = \"设置最小星系抵达距离。（任意小数。）\";"
+    },
+    {
+      "file": "source/GamerulesPanel.cpp",
+      "line": "\t\tstring message = \"Set the fleet spawn multiplier. (Decimal value greater than or equal to 0.)\";",
+      "zh": "\t\tstring message = \"设置舰队生成倍率。（大于等于 0 的小数。）\";"
+    },
+    {
+      "file": "source/GamerulesPanel.cpp",
+      "line": "\t\tstring message = \"Set the default max escort count. (Integer value greater than or equal to 0.)\";",
+      "zh": "\t\tstring message = \"设置默认最大护航舰数量。（大于等于 0 的整数。）\";"
+    },
+    {
+      "file": "source/GamerulesPanel.cpp",
+      "line": "\t\tstring message = \"Set the default max escort crew. (Integer value greater than or equal to 0.)\";",
+      "zh": "\t\tstring message = \"设置默认最大护航舰船员数。（大于等于 0 的整数。）\";"
+    },
+    {
+      "file": "source/GamerulesPanel.cpp",
+      "line": "\t\tstring message = \"Set the default administrative capacity. (Integer value greater than or equal to 0.)\";",
+      "zh": "\t\tstring message = \"设置默认管理容量。（大于等于 0 的整数。）\";"
+    },
+    {
+      "file": "source/OutfitterPanel.cpp",
+      "line": "\t\t\treturn \"You have already mapped all the systems shown by this map, so there is no reason to buy another.\";",
+      "zh": "\t\t\treturn \"这张地图显示的星系你已全部探索完毕，没有必要再购买一张。\";"
+    },
+    {
+      "file": "source/OutfitterPanel.cpp",
+      "line": "\t\t\t\t\t\t\"You have already mapped all the systems shown by this map, \"",
+      "zh": "\t\t\t\t\t\t\"这张地图显示的星系你已全部探索完毕，\""
+    },
+    {
+      "file": "source/OutfitterPanel.cpp",
+      "line": "\t\t\t\t\t\t\"so there is no reason to buy another.\"};",
+      "zh": "\t\t\t\t\t\t\"没有必要再购买一张。\"};"
+    },
+    {
+      "file": "source/OutfitterPanel.cpp",
+      "line": "\t\t\t\treturn \"No ship selected.\";",
+      "zh": "\t\t\t\treturn \"未选择舰船。\";",
+      "count": 2
+    },
+    {
+      "file": "source/OutfitterPanel.cpp",
+      "line": "\t\t\t\t\t\"You don't have any \" + selectedOutfit->PluralName() + \" to \" + actionName + \".\"};",
+      "zh": "\t\t\t\t\t\"你没有任何\" + selectedOutfit->PluralName() + \"可供\" + actionName + \".\"};"
+    },
+    {
+      "file": "source/OutfitterPanel.cpp",
+      "line": "\t\t\t\t\t\"You don't have any \" + selectedOutfit->PluralName() + \" in cargo to \" + actionName + \".\"};",
+      "zh": "\t\t\t\t\t\"你没有任何\" + selectedOutfit->PluralName() + \"（位于货舱）可供\" + actionName + \".\"};"
+    },
+    {
+      "file": "source/OutfitterPanel.cpp",
+      "line": "\t\t\t\t\t\"You don't have any \" + selectedOutfit->PluralName() + \" in storage to \" + actionName + \".\"};",
+      "zh": "\t\t\t\t\t\"你没有任何\" + selectedOutfit->PluralName() + \"（位于存储）可供\" + actionName + \".\"};"
+    },
+    {
+      "file": "source/OutfitterPanel.cpp",
+      "line": "\t\t\t\t\t(playerShips.size() > 1 ? \"any of the selected ships\" : \"your ship\") + \", because:\\n\";",
+      "zh": "\t\t\t\t\t(playerShips.size() > 1 ? \"any of the selected ships\" : \"your ship\") + \"，原因:\\n\";"
+    },
+    {
+      "file": "source/OutfitterPanel.cpp",
+      "line": "\t\t\t\t\t\t\t+ shipName + \"\\\", because:\\n\";",
+      "zh": "\t\t\t\t\t\t\t+ shipName + \"”，原因:\\n\";"
+    },
+    {
+      "file": "source/OutfitterPanel.cpp",
+      "line": "\t\t\t\t\t\terrorMessage += to_string(++i) + \". You cannot \" + actionName + \" this outfit from \\\"\"",
+      "zh": "\t\t\t\t\t\terrorMessage += to_string(++i) + \"。你无法\" + actionName + \" 这艘舰船上的此装备 “\""
+    },
+    {
+      "file": "source/OutfitterPanel.cpp",
+      "line": "\t\t\t\t\t\"You cannot buy this outfit here. It is only being shown in the list because you already \"",
+      "zh": "\t\t\t\t\t\"无法在此购买此装备。它显示在列表中只是因为你已经\""
+    },
+    {
+      "file": "source/OutfitterPanel.cpp",
+      "line": "\t\t\t\t\t\"have one, but this \" + planet->Noun() + \" does not sell them.\"};",
+      "zh": "\t\t\t\t\t\"拥有一个，但这颗\" + planet->Noun() + \"并不出售它。\"};"
+    },
+    {
+      "file": "source/OutfitterPanel.cpp",
+      "line": "\t\t\t\tstring errorMessage = \"There are several reasons why you cannot \" + actionName + \" this outfit:\\n\";",
+      "zh": "\t\t\t\tstring errorMessage = \"你无法\" + actionName + \"此装备的原因有多项:\\n\";"
+    },
+    {
+      "file": "source/OutfitterPanel.cpp",
+      "line": "\t\t\t\t\terrors.push_back(TonsFree(cargoNeeded, cargoSpace, \"cargo space\"));",
+      "zh": "\t\t\t\t\terrors.push_back(TonsFree(cargoNeeded, cargoSpace, \"货舱空间\"));"
+    },
+    {
+      "file": "source/OutfitterPanel.cpp",
+      "line": "\t\t\t\t\treturn \"Cannot afford to buy this item and load into cargo.\";",
+      "zh": "\t\t\t\t\treturn \"资金不足以购买此物品并装入货舱。\";"
+    },
+    {
+      "file": "source/OutfitterPanel.cpp",
+      "line": "\t\t\tstring message = \"Do you want to reload all the ammunition for your ship\";",
+      "zh": "\t\t\tstring message = \"要为你的舰船补充全部弹药\";"
+    },
+    {
+      "file": "source/OutfitterPanel.cpp",
+      "line": "\t\t\tmessage += (count == 1) ? \"?\" : \"s?\";",
+      "zh": "\t\t\tmessage += (count == 1) ? \"？\" : \"？\";"
+    },
+    {
+      "file": "source/OutfitterPanel.cpp",
+      "line": "\t\t\t\tmessage += \" It will cost \" + Format::CreditString(cost) + \".\";",
+      "zh": "\t\t\t\tmessage += \"，费用为 \" + Format::CreditString(cost) + \".\";"
+    },
+    {
+      "file": "source/OutfitterPanel.cpp",
+      "line": "\t\tresult = MoveOutfit(OutfitLocation::Shop, OutfitLocation::Ship, \"buy and install\");",
+      "zh": "\t\tresult = MoveOutfit(OutfitLocation::Shop, OutfitLocation::Ship, \"购买并安装\");"
+    },
+    {
+      "file": "source/OutfitterPanel.cpp",
+      "line": "\t\t\tresult = MoveOutfit(OutfitLocation::Shop, OutfitLocation::Cargo, \"buy and load\");",
+      "zh": "\t\t\tresult = MoveOutfit(OutfitLocation::Shop, OutfitLocation::Cargo, \"购买并装入\");"
+    },
+    {
+      "file": "source/OutfitterPanel.cpp",
+      "line": "\t\tresult = MoveOutfit(OutfitLocation::Cargo, OutfitLocation::Ship, \"install\");",
+      "zh": "\t\tresult = MoveOutfit(OutfitLocation::Cargo, OutfitLocation::Ship, \"安装\");"
+    },
+    {
+      "file": "source/OutfitterPanel.cpp",
+      "line": "\t\t\tresult = MoveOutfit(OutfitLocation::Storage, OutfitLocation::Ship, \"install\");",
+      "zh": "\t\t\tresult = MoveOutfit(OutfitLocation::Storage, OutfitLocation::Ship, \"安装\");"
+    },
+    {
+      "file": "source/OutfitterPanel.cpp",
+      "line": "\t\t\tresult = MoveOutfit(OutfitLocation::Ship, OutfitLocation::Shop, \"sell\");",
+      "zh": "\t\t\tresult = MoveOutfit(OutfitLocation::Ship, OutfitLocation::Shop, \"出售\");"
+    },
+    {
+      "file": "source/OutfitterPanel.cpp",
+      "line": "\t\t\tresult = MoveOutfit(OutfitLocation::Shop, OutfitLocation::Storage, \"store\");",
+      "zh": "\t\t\tresult = MoveOutfit(OutfitLocation::Shop, OutfitLocation::Storage, \"存入\");"
+    },
+    {
+      "file": "source/OutfitterPanel.cpp",
+      "line": "\t\tresult = MoveOutfit(OutfitLocation::Ship, OutfitLocation::Cargo, \"uninstall\");",
+      "zh": "\t\tresult = MoveOutfit(OutfitLocation::Ship, OutfitLocation::Cargo, \"卸载\");"
+    },
+    {
+      "file": "source/OutfitterPanel.cpp",
+      "line": "\t\t\tresult = MoveOutfit(OutfitLocation::Ship, OutfitLocation::Storage, \"uninstall\");",
+      "zh": "\t\t\tresult = MoveOutfit(OutfitLocation::Ship, OutfitLocation::Storage, \"卸载\");"
+    },
+    {
+      "file": "source/ShipyardPanel.cpp",
+      "line": "\t\t\t\t\"If you want to buy it, you must sell \" + ship + \" first.\";",
+      "zh": "\t\t\t\t\"如果你想购买它，必须先出售\" + ship + \"。\";"
+    },
+    {
+      "file": "source/ShipyardPanel.cpp",
+      "line": "\t\t\t\" If that is okay with you, go ahead and enter a name for your brand new \";",
+      "zh": "\t\t\t\" 如果没问题，请为你全新的\";"
+    },
+    {
+      "file": "source/ShipyardPanel.cpp",
+      "line": "\t\tmessage = \"WARNING: This planet has no Outfitter. \"",
+      "zh": "\t\tmessage = \"警告：这颗星球没有装配商。\""
+    },
+    {
+      "file": "source/ShipyardPanel.cpp",
+      "line": "\t\t\t\"There is no way to retain the outfits in storage.\\n\";",
+      "zh": "\t\t\t\"存储中的装备将无法保留。\\n\";"
+    },
+    {
+      "file": "source/ShipyardPanel.cpp",
+      "line": "\t\t\tmessage += \",\\nand \";",
+      "zh": "\t\t\tmessage += \"，\\n以及 \";"
+    },
+    {
+      "file": "source/ShipyardPanel.cpp",
+      "line": "\t\tmessage += \" Any outfits will be placed in storage.\";",
+      "zh": "\t\tmessage += \" 所有装备将被放入存储。\";"
+    },
+    {
+      "file": "source/StartConditionsPanel.cpp",
+      "line": "\t\tdescription->SetText(\"No valid starting scenarios were defined!\\n\\n\"",
+      "zh": "\t\tdescription->SetText(\"未定义有效的开局情景！\\n\\n\""
+    },
+    {
+      "file": "source/StartConditionsPanel.cpp",
+      "line": "\t\t\t\"Make sure you installed Endless Sky (and any plugins) properly.\");",
+      "zh": "\t\t\t\"请确认你已正确安装 Endless Sky（以及任何插件）。\");"
+    },
+    {
+      "file": "source/LoadPanel.cpp",
+      "line": "\t\tGetUI().Push(DialogPanel::RequestString(this, &LoadPanel::SnapshotCallback, \"Warning: \\\"\" + suffix",
+      "zh": "\t\tGetUI().Push(DialogPanel::RequestString(this, &LoadPanel::SnapshotCallback, \"警告：“\" + suffix"
+    },
+    {
+      "file": "source/LoadPanel.cpp",
+      "line": "\t\t\t+ \"\\\" is being used for an existing snapshot.\\nOverwrite it?\", suffix));",
+      "zh": "\t\t\t+ \"”已被现有快照占用。\\n要覆盖它吗？\", suffix));"
+    },
+    {
+      "file": "source/MapSalesPanel.cpp",
+      "line": "\t\tGetUI().Push(DialogPanel::RequestString(this, &MapSalesPanel::DoFind, \"Search for:\"));",
+      "zh": "\t\tGetUI().Push(DialogPanel::RequestString(this, &MapSalesPanel::DoFind, \"搜索:\"));"
+    },
+    {
+      "file": "source/MessageLogPanel.cpp",
+      "line": "\t\tGetUI().Push(DialogPanel::CallFunctionIfOk(&Messages::ClearLog, \"Clear the message log?\", false));",
+      "zh": "\t\tGetUI().Push(DialogPanel::CallFunctionIfOk(&Messages::ClearLog, \"清空消息日志？\", false));"
+    },
+    {
+      "file": "source/MapShipyardPanel.cpp",
+      "line": "\t\t\tstring info = Format::Number(ship->MaxShields()) + \" shields / \";",
+      "zh": "\t\t\tstring info = Format::Number(ship->MaxShields()) + \" 护盾 / \";"
+    },
+    {
+      "file": "source/MapOutfitterPanel.cpp",
+      "line": "\t\t\t\tinfo = \"(Mined from asteroids)\";",
+      "zh": "\t\t\t\tinfo = \"（从小行星中开采）\";"
+    },
+    {
+      "file": "source/ItemInfoDisplay.cpp",
+      "line": "\t\tstatic const string NOUN[2] = {\"outfit\", \"ship\"};",
+      "zh": "\t\tstatic const string NOUN[2] = {\"装备\", \"舰船\"};"
+    },
+    {
+      "file": "source/ItemInfoDisplay.cpp",
+      "line": "\t\tstring fullText = text + \"\\tTo purchase this \" + NOUN[isShip] + \" you must have \";",
+      "zh": "\t\tstring fullText = text + \"\\t要购买此\" + NOUN[isShip] + \"，你必须拥有 \";"
+    },
+    {
+      "file": "source/MissionPanel.cpp",
+      "line": "\t\t\tout << \"You must sell \" << Format::CargoString(cargoToSell, \"ordinary commodities\")",
+      "zh": "\t\t\tout << \"你必须出售 \" << Format::CargoString(cargoToSell, \"普通货物\")"
+    },
+    {
+      "file": "source/ShipInfoDisplay.cpp",
+      "line": "\t\tout << \"cost (\" << (100 * depreciated) / fullCost << \"%):\";",
+      "zh": "\t\tout << \"成本（\" << (100 * depreciated) / fullCost << \"%):\";"
+    },
+    {
+      "file": "source/OutfitInfoDisplay.cpp",
+      "line": "\t\tout << \"cost (\" << (100 * buyValue) / cost << \"%):\";",
+      "zh": "\t\tout << \"成本（\" << (100 * buyValue) / cost << \"%):\";"
+    },
+    {
+      "file": "source/OutfitInfoDisplay.cpp",
+      "line": "\t\t\tout << \"sells for (\" << (100 * sellValue) / cost << \"%):\";",
+      "zh": "\t\t\tout << \"售价（\" << (100 * sellValue) / cost << \"%):\";"
+    },
+    {
+      "file": "source/OutfitInfoDisplay.cpp",
+      "line": "\t\tattributeValues.emplace_back(\"continuous (\" + Format::Number(value) + \"%)\");",
+      "zh": "\t\tattributeValues.emplace_back(\"持续（\" + Format::Number(value) + \"%)\");"
+    },
+    {
+      "file": "source/OutfitterPanel.cpp",
+      "line": "\t\t\t\treturn \"ship\";",
+      "zh": "\t\t\t\treturn \"飞船\";",
+      "count": 1
+    },
+    {
+      "file": "source/OutfitterPanel.cpp",
+      "line": "\t\t\t\treturn \"shop\";",
+      "zh": "\t\t\t\treturn \"商店\";",
+      "count": 1
+    },
+    {
+      "file": "source/OutfitterPanel.cpp",
+      "line": "\t\t\t\treturn \"cargo\";",
+      "zh": "\t\t\t\treturn \"货舱\";",
+      "count": 1
+    },
+    {
+      "file": "source/OutfitterPanel.cpp",
+      "line": "\t\t\t\treturn \"storage\";",
+      "zh": "\t\t\t\treturn \"仓库\";",
+      "count": 1
+    },
+    {
+      "file": "source/GamerulesPanel.cpp",
+      "line": "\t\tstring message = \"Set the minimum system arrival distance when the arrival distance is based on the \"",
+      "zh": "\t\tstring message = \"设置最小星系到达距离（当到达距离基于星系的宜居距离计算时）。（小数，需大于或等于 0。）\"",
+      "count": 1
+    },
+    {
+      "file": "source/GamerulesPanel.cpp",
+      "line": "\t\t\t\"habitable distance of the system. (Decimal value greater than or equal to 0.)\";",
+      "zh": "\t\t\t\"\";",
+      "count": 2
+    },
+    {
+      "file": "source/GamerulesPanel.cpp",
+      "line": "\t\tstring message = \"Set the maximum system arrival distance when the arrival distance is based on the \"",
+      "zh": "\t\tstring message = \"设置最大星系到达距离（当到达距离基于星系的宜居距离计算时）。（小数，需大于或等于 0。）\"",
+      "count": 1
+    },
+    {
+      "file": "source/Planet.cpp",
+      "line": "\t\treturn \"Somehow, this planet does not have a government.\";",
+      "zh": "\t\treturn \"不知为何，这颗星球没有所属政府。\";",
+      "count": 1
+    },
+    {
+      "file": "source/Planet.cpp",
+      "line": "\t\treturn \"We are already paying you as much as we can afford.\";",
+      "zh": "\t\treturn \"我们已经在支付我们所能承受的最高贡金了。\";",
+      "count": 1
+    },
+    {
+      "file": "source/Planet.cpp",
+      "line": "\t\treturn \"Please don't joke about that sort of thing.\";",
+      "zh": "\t\treturn \"请别拿这种事开玩笑。\";",
+      "count": 1
+    },
+    {
+      "file": "source/Planet.cpp",
+      "line": "\t\treturn \"You're not worthy of our time.\";",
+      "zh": "\t\treturn \"你不配浪费我们的时间。\";",
+      "count": 1
+    },
+    {
+      "file": "source/Planet.cpp",
+      "line": "\t\treturn \"Our defense fleet will make short work of you.\";",
+      "zh": "\t\treturn \"我们的防御舰队会很快解决你。\";",
+      "count": 1
+    },
+    {
+      "file": "source/Planet.cpp",
+      "line": "\t\treturn \"We're not ready to surrender yet.\";",
+      "zh": "\t\treturn \"我们还没准备好投降。\";",
+      "count": 1
+    },
+    {
+      "file": "source/text/Format.cpp",
+      "line": "\t\treturn \"1 credit\";",
+      "zh": "\t\treturn \"1 信用点\";",
+      "count": 1
+    },
+    {
+      "file": "source/text/Format.cpp",
+      "line": "\treturn (abbreviated ? AbbreviatedNumber(value) : Number(value)) + \" credits\";",
+      "zh": "\treturn (abbreviated ? AbbreviatedNumber(value) : Number(value)) + \" 信用点\";",
+      "count": 1
+    },
+    {
+      "file": "source/ShipyardPanel.cpp",
+      "line": "\t\t\tmessage += \" and \";",
+      "zh": "\t\t\tmessage += \" 和 \";",
+      "count": 1
+    },
+    {
+      "file": "source/ShipyardPanel.cpp",
+      "line": "\t\tmessage += \"and \" + to_string(count - (MAX_LIST - 1)) + \" other ships\";",
+      "zh": "\t\tmessage += \"以及另外 \" + to_string(count - (MAX_LIST - 1)) + \" 艘飞船\";",
+      "count": 1
+    },
+    {
+      "file": "source/GameAction.cpp",
+      "line": "\t\t\tmessage = (isVowel ? \"An \" : \"A \");",
+      "zh": "\t\t\tmessage = (isVowel ? \"\" : \"\");",
+      "count": 1
+    },
+    {
+      "file": "source/GameAction.cpp",
+      "line": "\t\t\tmessage += \" added to your \";",
+      "zh": "\t\t\tmessage += \"已添加到你的\";",
+      "count": 1
+    },
+    {
+      "file": "source/GameAction.cpp",
+      "line": "\t\t\tmessage += \" removed from your \";",
+      "zh": "\t\t\tmessage += \"已从你的\";",
+      "count": 1
+    },
+    {
+      "file": "source/GameAction.cpp",
+      "line": "\t\t\t\tstring special = \"The \" + nameWas;",
+      "zh": "\t\t\t\tstring special = nameWas;",
+      "count": 1
+    },
+    {
+      "file": "source/GameAction.cpp",
+      "line": "\t\t\t\tspecial += \" put in your cargo hold because there is not enough space to install \";",
+      "zh": "\t\t\t\tspecial += \" 已放入你的货舱，因为船上没有足够空间安装\";",
+      "count": 1
+    },
+    {
+      "file": "source/GameAction.cpp",
+      "line": "\t\t\t\tspecial += (isSingle ? \"it\" : \"them\");",
+      "zh": "\t\t\t\tspecial += (isSingle ? \"\" : \"\");",
+      "count": 1
+    },
+    {
+      "file": "source/GameAction.cpp",
+      "line": "\t\t\t\tspecial += \" in your ship.\";",
+      "zh": "\t\t\t\tspecial += \"。\";",
+      "count": 1
+    },
+    {
+      "file": "source/GameAction.cpp",
+      "line": "\t\t\tmessage += \"cargo hold and your flagship.\";",
+      "zh": "\t\t\tmessage += \"货舱和旗舰。\";",
+      "count": 1
+    },
+    {
+      "file": "source/GameAction.cpp",
+      "line": "\t\t\tmessage += \"cargo hold.\";",
+      "zh": "\t\t\tmessage += \"货舱。\";",
+      "count": 1
+    },
+    {
+      "file": "source/GameAction.cpp",
+      "line": "\t\t\tmessage += \"flagship.\";",
+      "zh": "\t\t\tmessage += \"旗舰。\";",
+      "count": 1
+    },
+    {
+      "file": "source/Engine.cpp",
+      "line": "\t\tmessage += (target->GetPersonality().Disables() ? \"disabling \" : \"destroying \");",
+      "zh": "\t\tmessage += (target->GetPersonality().Disables() ? \"瘫痪 \" : \"摧毁 \");",
+      "count": 1
+    },
+    {
+      "file": "source/Engine.cpp",
+      "line": "\t\tmessage += (attackerCount == 1 ? \"this \" : \"these \");",
+      "zh": "\t\tmessage += (attackerCount == 1 ? \"这艘 \" : \"这些 \");",
+      "count": 1
+    },
+    {
+      "file": "source/Engine.cpp",
+      "line": "\t\t\tmessage += \"a \";",
+      "zh": "\t\t\tmessage += \"一艘 \";",
+      "count": 1
+    },
+    {
+      "file": "source/Engine.cpp",
+      "line": "\t\tmessage += (attackerCount == 1 ? \" ship\" : \" ships\");",
+      "zh": "\t\tmessage += \" 飞船的攻击\";",
+      "count": 1
+    },
+    {
+      "file": "source/Engine.cpp",
+      "line": "\t\tmessage += \". Please assist us!\";",
+      "zh": "\t\tmessage += \"。请协助我们！\";",
+      "count": 1
+    },
+    {
+      "file": "source/AI.cpp",
+      "line": "\t\t\t\t\t\tmessage += \" \" + to_string(badlyDamaged) + \" badly damaged \"",
+      "zh": "\t\t\t\t\t\tmessage += \" \" + to_string(badlyDamaged) + \" 艘严重受损的\"",
+      "count": 1
+    },
+    {
+      "file": "source/AI.cpp",
+      "line": "\t\t\t\t\t\t\t+ (badlyDamaged == 1 ? \"ship has\" : \"ships have\") + \" been forced to deploy.\";",
+      "zh": "\t\t\t\t\t\t\t+ \"飞船已被迫部署。\";",
+      "count": 1
+    },
+    {
+      "file": "source/AI.cpp",
+      "line": "\t\t\t\t\tmessage += \" Deployed ships will remain in combat until manually recalled.\";",
+      "zh": "\t\t\t\t\tmessage += \" 已部署的飞船将留在战斗中，直到手动召回。\";",
+      "count": 1
+    },
+    {
+      "file": "source/AI.cpp",
+      "line": "\t\t\t\t\tmessage += \" \" + to_string(badlyDamaged) + \" badly damaged \"",
+      "zh": "\t\t\t\t\tmessage += \" \" + to_string(badlyDamaged) + \" 艘严重受损的\"",
+      "count": 1
+    },
+    {
+      "file": "source/AI.cpp",
+      "line": "\t\t\t\t\t\t+ (badlyDamaged == 1 ? \"ship\" : \"ships\") + \" will remain docked until repaired.\";",
+      "zh": "\t\t\t\t\t\t+ \"飞船将保持停靠，直到修复。\";",
+      "count": 1
+    },
+    {
+      "file": "source/AI.cpp",
+      "line": "\t\t\tstring message = \"Note: you have \";",
+      "zh": "\t\t\tstring message = \"提示：你有\";",
+      "count": 1
+    },
+    {
+      "file": "source/AI.cpp",
+      "line": "\t\t\tmessage += (missions == 1 ? \"a mission that requires\" : \"missions that require\");",
+      "zh": "\t\t\tmessage += (missions == 1 ? \"一个任务需要\" : \"多个任务需要\");",
+      "count": 1
+    },
+    {
+      "file": "source/AI.cpp",
+      "line": "\t\t\tmessage += \" landing on \";",
+      "zh": "\t\t\tmessage += \"降落在\";",
+      "count": 1
+    },
+    {
+      "file": "source/AI.cpp",
+      "line": "\t\t\tmessage += \" in the system you are jumping to.\";",
+      "zh": "\t\t\tmessage += \"，它位于你即将跳转到的星系。\";",
+      "count": 1
+    },
+    {
+      "file": "source/PlayerInfo.cpp",
+      "line": "\t\t\tstring message = \"These active missions or jobs were deactivated due to a missing definition\"",
+      "zh": "\t\t\tstring message = \"以下进行中的任务或工作因定义缺失而被停用\"",
+      "count": 1
+    },
+    {
+      "file": "source/PlayerInfo.cpp",
+      "line": "\t\t\t\t\" - perhaps you recently removed a plugin?\\n\";",
+      "zh": "\t\t\t\t\" - 也许你最近移除了某个插件？\\n\";",
+      "count": 2
+    },
+    {
+      "file": "source/PlayerInfo.cpp",
+      "line": "\t\t\tmessage += \"They will be reactivated when the necessary plugin is reinstalled.\";",
+      "zh": "\t\t\tmessage += \"重新安装所需插件后，它们将被重新启用。\";",
+      "count": 1
+    },
+    {
+      "file": "source/PlayerInfo.cpp",
+      "line": "\t\t\tstring message = \"These scheduled or past events are undefined or contain undefined data\"",
+      "zh": "\t\t\tstring message = \"以下已排期或历史事件未定义，或包含未定义的数据\"",
+      "count": 1
+    },
+    {
+      "file": "source/PlayerInfo.cpp",
+      "line": "\t\t\tmessage += \"The universe may not be in the proper state until the necessary plugin is reinstalled.\";",
+      "zh": "\t\t\tmessage += \"在重新安装所需插件之前，宇宙可能未处于正确状态。\";",
+      "count": 1
+    },
+    {
+      "file": "source/Ship.cpp",
+      "line": "\t\tMessages::Add({\"The \" + government->DisplayName() + \" \" + Noun() + \" \\\"\"",
+      "zh": "\t\tMessages::Add({government->DisplayName() + \" \" + Noun() + \"\\\"\"",
+      "count": 1
+    },
+    {
+      "file": "source/Ship.cpp",
+      "line": "\t\t\t+ GivenName() + \"\\\" is attempting to scan your ship \\\"\" + target->GivenName() + \"\\\".\",",
+      "zh": "\t\t\t+ GivenName() + \"\\\"正在尝试扫描你的飞船 \\\"\" + target->GivenName() + \"\\\"。\",",
+      "count": 1
+    },
+    {
+      "file": "source/Ship.cpp",
+      "line": "\t\t\tMessages::Add({\"The \" + government->DisplayName() + \" \" + Noun() + \" \\\"\"",
+      "zh": "\t\t\tMessages::Add({government->DisplayName() + \" \" + Noun() + \"\\\"\"",
+      "count": 2
+    },
+    {
+      "file": "source/Ship.cpp",
+      "line": "\t\t\t\t+ GivenName() + \"\\\" completed its cargo scan of your ship \\\"\" + target->GivenName() + \"\\\".\",",
+      "zh": "\t\t\t\t+ GivenName() + \"\\\"已完成对你飞船 \\\"\" + target->GivenName() + \"\\\" 的货舱扫描。\",",
+      "count": 1
+    },
+    {
+      "file": "source/Ship.cpp",
+      "line": "\t\t\t\t+ GivenName() + \"\\\" completed its outfit scan of your ship \\\"\" + target->GivenName()",
+      "zh": "\t\t\t\t+ GivenName() + \"\\\"已完成对你飞船 \\\"\" + target->GivenName()",
+      "count": 1
+    },
+    {
+      "file": "source/Ship.cpp",
+      "line": "\t\t\t\t+ (target->cache.inscrutable ? \"\\\" with no useful results.\" : \"\\\".\"),",
+      "zh": "\t\t\t\t+ (target->cache.inscrutable ? \"\\\"但没有获得有用的结果。\" : \"\\\"。\"),",
+      "count": 1
+    },
+    {
+      "file": "source/Ship.cpp",
+      "line": "\t\t\tMessages::Add({\"Your \" + DisplayModelName()",
+      "zh": "\t\t\tMessages::Add({DisplayModelName()",
+      "count": 1
+    },
+    {
+      "file": "source/Ship.cpp",
+      "line": "\t\t\t\t\t\tMessages::Add({\"The \" + target->DisplayModelName() + \" \\\"\" + target->GivenName()",
+      "zh": "\t\t\t\t\t\tMessages::Add({target->DisplayModelName() + \" \\\"\" + target->GivenName()",
+      "count": 1
+    },
+    {
+      "file": "source/Mission.cpp",
+      "line": "\t\t\t\tmessage = \"Your \" + event.Target()->DisplayModelName() +",
+      "zh": "\t\t\t\tmessage = event.Target()->DisplayModelName() +",
+      "count": 1
+    },
+    {
+      "file": "source/AI.cpp",
+      "line": "\t\t\t\tmessage = \"The authorities on this \" + next->GetPlanet()->Noun() +",
+      "zh": "\t\t\t\tmessage = next->GetPlanet()->Noun() +",
+      "count": 1
+    },
+    {
+      "file": "source/AI.cpp",
+      "line": "\t\t\t\t\t\" refuse to clear you to land here.\";",
+      "zh": "\t\t\t\t\t\"的当局拒绝你在此降落。\";",
+      "count": 2
+    },
+    {
+      "file": "source/AI.cpp",
+      "line": "\t\t\t\tmessage = \"Switching landing targets. Now landing on \" + next->DisplayName() + \".\";",
+      "zh": "\t\t\t\tmessage = \"正在切换降落目标。现在降落于 \" + next->DisplayName() + \"。\";",
+      "count": 1
+    },
+    {
+      "file": "source/AI.cpp",
+      "line": "\t\t\t\tmessage = \"The authorities on this \" + target->GetPlanet()->Noun() +",
+      "zh": "\t\t\t\tmessage = target->GetPlanet()->Noun() +",
+      "count": 1
+    },
+    {
+      "file": "source/AI.cpp",
+      "line": "\t\t\t\tmessage = \"You can land on more than one \";",
+      "zh": "\t\t\t\tmessage = \"你可以降落在多个\";",
+      "count": 1
+    },
+    {
+      "file": "source/AI.cpp",
+      "line": "\t\t\t\t\tmessage += \" or \" + *it;",
+      "zh": "\t\t\t\t\tmessage += \" 或 \" + *it;",
+      "count": 1
+    },
+    {
+      "file": "source/AI.cpp",
+      "line": "\t\t\t\tmessage += \" in this system. Landing on \" + target->DisplayName() + \".\";",
+      "zh": "\t\t\t\tmessage += \"，它们都在本星系。正在降落于 \" + target->DisplayName() + \"。\";",
+      "count": 1
+    },
+    {
+      "file": "source/AI.cpp",
+      "line": "\t\t\t\tmessage = \"Landing on \" + target->DisplayName() + \".\";",
+      "zh": "\t\t\t\tmessage = \"正在降落于 \" + target->DisplayName() + \"。\";",
+      "count": 1
+    },
+    {
+      "file": "source/PlayerInfo.cpp",
+      "line": "\t\t\t\tmessage = \"You have lost reputation with \"",
+      "zh": "\t\t\t\tmessage = \"你失去了与\"",
+      "count": 1
+    },
+    {
+      "file": "source/PlayerInfo.cpp",
+      "line": "\t\t\t\t\t+ Format::List(governments, [](const Government *gov){ return \"the \" + gov->DisplayName(); })",
+      "zh": "\t\t\t\t\t+ Format::List(governments, [](const Government *gov){ return gov->DisplayName(); })",
+      "count": 1
+    },
+    {
+      "file": "source/PlayerInfo.cpp",
+      "line": "\t\t\t\t\t+ \" due to active tributes.\";",
+      "zh": "\t\t\t\t\t+ \"的声望，原因是仍在生效的贡金协议。\";",
+      "count": 1
+    },
+    {
+      "file": "source/AI.cpp",
+      "line": "\tstring message = to_string(count) + (count == 1 ? \" ship\" : \" ships\") + \" will \";",
+      "zh": "\tstring message = to_string(count) + \" 艘飞船将\";",
+      "count": 1
+    },
+    {
+      "file": "source/AI.cpp",
+      "line": "\t\t(isEnemy ? \"focusing fire on\" : \"following\") + (\" \\\"\" + target->GivenName() + \"\\\".\"));",
+      "zh": "\t\t(isEnemy ? \"集中火力攻击\" : \"跟随\") + (\"「\" + target->GivenName() + \"」。\"));",
+      "count": 1
+    },
+    {
+      "file": "source/AI.cpp",
+      "line": "\t\t\"focusing fire on \" + targetAsteroid->DisplayName() + \" \" + targetAsteroid->Noun() + \".\");",
+      "zh": "\t\t\"集中火力攻击 \" + targetAsteroid->DisplayName() + \"。\");",
+      "count": 1
+    },
+    {
+      "file": "source/AI.cpp",
+      "line": "\tstring description = \"moving to the given location\";",
+      "zh": "\tstring description = \"前往指定位置\";",
+      "count": 1
+    },
+    {
+      "file": "source/AI.cpp",
+      "line": "\t\tIssueOrder(newOrder, \"focusing fire on \\\"\" + target->GivenName() + \"\\\".\");",
+      "zh": "\t\tIssueOrder(newOrder, \"集中火力攻击「\" + target->GivenName() + \"」。\");",
+      "count": 1
+    },
+    {
+      "file": "source/AI.cpp",
+      "line": "\t\tIssueOrder(newOrder, \"scanning \\\"\" + target->GivenName() + \"\\\".\");",
+      "zh": "\t\tIssueOrder(newOrder, \"扫描「\" + target->GivenName() + \"」。\");",
+      "count": 1
+    },
+    {
+      "file": "source/AI.cpp",
+      "line": "\t\tIssueOrder(newOrder, \"preparing to harvest.\");",
+      "zh": "\t\tIssueOrder(newOrder, \"准备采集。\");",
+      "count": 1
+    },
+    {
+      "file": "source/AI.cpp",
+      "line": "\t\t\t? \"Your fleet is \" : includeFlagship ? \"Your flagship is \" : \"Your escort is \";",
+      "zh": "\t\t\t? \"你的舰队\" : includeFlagship ? \"你的旗舰\" : \"你的护航舰\";",
+      "count": 1
+    },
+    {
+      "file": "source/AI.cpp",
+      "line": "\t\t\t? \"The selected escorts are \" : \"The selected escort is \";",
+      "zh": "\t\t\t? \"选中的各护航舰\" : \"选中的护航舰\";",
+      "count": 1
+    },
+    {
+      "file": "source/AI.cpp",
+      "line": "\t\t\tMessages::Add({who + \"unable to and no longer \" + description,",
+      "zh": "\t\t\tMessages::Add({who + \"已无法继续\" + description,",
+      "count": 1
+    },
+    {
+      "file": "source/OutfitterPanel.cpp",
+      "line": "\t\t\t\t\t+ Format::CargoString(mass, \"mass\") + \" and your fleet has \"",
+      "zh": "\t\t\t\t\t+ Format::CargoString(mass, \"mass\") + \"，而舰队目前剩余 \""
+    },
+    {
+      "file": "source/OutfitterPanel.cpp",
+      "line": "\t\t\t\t\t+ Format::CargoString(freeCargo, \"cargo space\") + \" free.\"};",
+      "zh": "\t\t\t\t\t+ Format::CargoString(freeCargo, \"cargo space\") + \"。\"};"
+    },
+    {
+      "file": "source/OutfitterPanel.cpp",
+      "line": "\t\t\t\t\t\"You cannot load this outfit into cargo, because it takes up \"",
+      "zh": "\t\t\t\t\t\"你无法将此装备装入货舱，因为它占据 \""
+    }
+  ]
+}
