@@ -1,0 +1,580 @@
+# Translated display labels. C++ retains the English tooltip and settings keys.
+
+tip "display label:     engine capacity:"
+	"    引擎容量:"
+
+tip "display label:     weapon capacity:"
+	"    武器容量:"
+
+tip "display label:    Show enemy overlays"
+	"   显示敌方状态叠加"
+
+tip "display label:    Show escort overlays"
+	"   显示护卫舰状态叠加"
+
+tip "display label:    Show flagship overlay"
+	"   显示旗舰状态叠加"
+
+tip "display label:    Show neutral overlays"
+	"   显示中立状态叠加"
+
+tip "display label:   + outfits:"
+	"  + 装备:"
+
+tip "display label: (No description given.)"
+	"（无描述。）"
+
+tip "display label: Aim turrets with mouse"
+	"用鼠标瞄准炮塔"
+
+tip "display label: Alert indicator"
+	"警报提示"
+
+tip "display label: Allows you to make hyperjumps."
+	"允许你进行超空间跳跃。"
+
+tip "display label: Always underline shortcuts"
+	"始终给快捷键加下划线"
+
+tip "display label: Animate main menu background"
+	"主菜单背景动画"
+
+tip "display label: Automatic aiming"
+	"自动瞄准"
+
+tip "display label: Automatic firing"
+	"自动开火"
+
+tip "display label: Automatically unpark flagship"
+	"自动解除旗舰停泊"
+
+tip "display label: Block screen saver"
+	"阻止屏幕保护"
+
+tip "display label: Boarding target priority"
+	"登舰目标优先级"
+
+tip "display label: Camera acceleration"
+	"镜头加速"
+
+tip "display label: Cannot track targets behind it."
+	"无法追踪身后目标。"
+
+tip "display label: Clickable radar display"
+	"可点击雷达"
+
+tip "display label: Cloaked ship outlines"
+	"隐形飞船轮廓"
+
+tip "display label: Control ship with mouse"
+	"用鼠标操纵飞船"
+
+tip "display label: Damaged fighters retreat"
+	"受损战斗机撤退"
+
+tip "display label: Date format"
+	"日期格式"
+
+tip "display label: Deadline blink by distance"
+	"按距离闪烁提示任务期限"
+
+tip "display label: Display"
+	"显示"
+
+tip "display label: Draw background haze"
+	"绘制背景雾霭"
+
+tip "display label: Draw starfield"
+	"绘制星空"
+
+tip "display label: Escorts expend ammo"
+	"护航舰消耗弹药"
+
+tip "display label: Extended jump effects"
+	"增强跃迁效果"
+
+tip "display label: Extra fleet status messages"
+	"额外舰队状态消息"
+
+tip "display label: Fighters transfer cargo"
+	"战斗机转移货物"
+
+tip "display label: Fixed starfield zoom"
+	"固定星空缩放"
+
+tip "display label: Fleet"
+	"舰队"
+
+tip "display label: Flotsam collection"
+	"拾取太空漂浮物"
+
+tip "display label: Gameplay"
+	"游戏"
+
+tip "display label: Graphics"
+	"图形"
+
+tip "display label: HUD"
+	"界面"
+
+tip "display label: Hide unexplored map regions"
+	"隐藏未探索的星图区域"
+
+tip "display label: Interrupt fast-forward"
+	"中断快进"
+
+tip "display label: Keyboard Navigation"
+	"键盘导航"
+
+tip "display label: Landing zoom"
+	"降落缩放"
+
+tip "display label: Lets you jump to any nearby system."
+	"让你跳到任何附近的星系。"
+
+tip "display label: Main zoom factor"
+	"主缩放倍率"
+
+tip "display label: Map"
+	"地图"
+
+tip "display label: N/A"
+	"不适用"
+
+tip "display label: Notify on destination"
+	"到达任务目的地时提示"
+
+tip "display label: Other"
+	"其他"
+
+tip "display label: Parallax background"
+	"视差背景"
+
+tip "display label: Performance"
+	"性能"
+
+tip "display label: Prioritize flagship use"
+	"优先使用旗舰"
+
+tip "display label: Projectiles can control thrust."
+	"投射物可控制推力。"
+
+tip "display label: Reactivate first-time help"
+	"重新启用首次帮助"
+
+tip "display label: Reduce large graphics"
+	"缩小大型图像"
+
+tip "display label: Rehire extra crew when lost"
+	"损失船员后补招"
+
+tip "display label: Render motion blur"
+	"渲染动态模糊"
+
+tip "display label: Repair fighters in"
+	"战斗机维修方式"
+
+tip "display label: Rotate flagship in HUD"
+	"抬头显示中的旗舰图标旋转"
+
+tip "display label: Save message log"
+	"保存消息日志"
+
+tip "display label: Screen mode"
+	"屏幕模式"
+
+tip "display label: Scroll speed"
+	"滚动速度"
+
+tip "display label: Ship outlines in HUD"
+	"抬头显示中的飞船轮廓"
+
+tip "display label: Ship outlines in shops"
+	"商店中的飞船轮廓"
+
+tip "display label: Show CPU / GPU load"
+	"显示 CPU 和 GPU 负载"
+
+tip "display label: Show asteroid scanner overlay"
+	"显示小行星扫描覆盖层"
+
+tip "display label: Show escort systems on map"
+	"在星图显示护航舰所在星系"
+
+tip "display label: Show hyperspace flash"
+	"显示超空间闪光"
+
+tip "display label: Show mini-map"
+	"显示小地图"
+
+tip "display label: Show missile overlays"
+	"显示导弹覆盖层"
+
+tip "display label: Show planet labels"
+	"显示行星标签"
+
+tip "display label: Show status overlays"
+	"显示状态覆盖层"
+
+tip "display label: Show stored outfits on map"
+	"在星图显示已存放的装备"
+
+tip "display label: Targeting"
+	"目标选择"
+
+tip "display label: This is not an installable item."
+	"这不是可安装物品。"
+
+tip "display label: This item is mined from asteroids."
+	"此物品从陨石中开采。"
+
+tip "display label: This item is unique."
+	"此物品为唯一物品。"
+
+tip "display label: This map reveals minables."
+	"此地图显示可采矿物。"
+
+tip "display label: This outfit cannot be plundered."
+	"这件装备无法被缴获。"
+
+tip "display label: This outfit is considered an atrocity."
+	"此装备被视为暴行。"
+
+tip "display label: This ship will sell for:"
+	"此飞船出售价格为:"
+
+tip "display label: Title bar theme"
+	"标题栏主题"
+
+tip "display label: Tooltip activation time"
+	"悬浮提示触发时间"
+
+tip "display label: Turret overlays"
+	"炮塔覆盖层"
+
+tip "display label: Turret tracking"
+	"炮塔跟踪"
+
+tip "display label: VSync"
+	"垂直同步"
+
+tip "display label: View zoom factor"
+	"视图缩放倍率"
+
+tip "display label: Weapons"
+	"武器"
+
+tip "display label: Window rounding"
+	"窗口圆角"
+
+tip "display label: Windows Options"
+	"Windows 选项"
+
+tip "display label: You may board while cloaked."
+	"隐身时可进行登船。"
+
+tip "display label: You may deploy from bays while cloaked."
+	"隐身时可从机库部署。"
+
+tip "display label: You may make hails while cloaked."
+	"隐身时可发送呼叫。"
+
+tip "display label: You may pick up flotsam while cloaked."
+	"隐身时可拾取漂浮物。"
+
+tip "display label: You may scan other ships while cloaked."
+	"隐身时可扫描其他飞船。"
+
+tip "display label: You may use afterburners while cloaked."
+	"隐身时可使用后燃器。"
+
+tip "display label: acceleration:"
+	"加速度:"
+
+tip "display label: adaptive"
+	"自适应"
+
+tip "display label: all"
+	"全部"
+
+tip "display label: always"
+	"始终"
+
+tip "display label: always on"
+	"始终开启"
+
+tip "display label: ammo usage:"
+	"弹药消耗:"
+
+tip "display label: ammo:"
+	"弹药:"
+
+tip "display label: anti-missile:"
+	"反导:"
+
+tip "display label: arc:"
+	"弧度:"
+
+tip "display label: audio"
+	"音频"
+
+tip "display label: blast radius:"
+	"爆炸半径:"
+
+tip "display label: blindspots only"
+	"仅盲区"
+
+tip "display label: both"
+	"两者"
+
+tip "display label: cargo"
+	"货物"
+
+tip "display label: cargo space:"
+	"货舱容量:"
+
+tip "display label: cargo:"
+	"货舱:"
+
+tip "display label: category:"
+	"分类:"
+
+tip "display label: charging shields:"
+	"充能护盾:"
+
+tip "display label: cost:"
+	"价格:"
+
+tip "display label: dark"
+	"深色"
+
+tip "display label: done"
+	"完成"
+
+tip "display label: dropoff modifier:"
+	"衰减系数:"
+
+tip "display label: dropoff range:"
+	"衰减范围:"
+
+tip "display label: empty hull:"
+	"空船体:"
+
+tip "display label: escorts only"
+	"仅护航舰"
+
+tip "display label: fancy"
+	"精细"
+
+tip "display label: fast"
+	"快速"
+
+tip "display label: firing:"
+	"开火:"
+
+tip "display label: flagship only"
+	"仅旗舰"
+
+tip "display label: focused"
+	"集中"
+
+tip "display label: frugally"
+	"节俭"
+
+tip "display label: fuel capacity:"
+	"燃料容量:"
+
+tip "display label: fuel:"
+	"燃料:"
+
+tip "display label: fullscreen"
+	"全屏"
+
+tip "display label: gun ports free:"
+	"火炮位剩余:"
+
+tip "display label: guns only"
+	"仅固定火炮"
+
+tip "display label: heavy"
+	"强烈"
+
+tip "display label: homing type:"
+	"制导类型:"
+
+tip "display label: hull (repair):"
+	"船体（修复）:"
+
+tip "display label: hull:"
+	"船体:"
+
+tip "display label: idle:"
+	"待机:"
+
+tip "display label: inaccuracy:"
+	"偏差:"
+
+tip "display label: infrared tracking:"
+	"红外追踪:"
+
+tip "display label: large"
+	"大"
+
+tip "display label: largest only"
+	"仅最大的图像"
+
+tip "display label: license:"
+	"许可证:"
+
+tip "display label: light"
+	"浅色"
+
+tip "display label: mass with no cargo:"
+	"空载质量："
+
+tip "display label: mass:"
+	"质量:"
+
+tip "display label: max speed:"
+	"最大速度:"
+
+tip "display label: max:"
+	"最大值："
+
+tip "display label: medium"
+	"中等"
+
+tip "display label: message"
+	"消息"
+
+tip "display label: mining precision:"
+	"采矿精度:"
+
+tip "display label: missile strength:"
+	"导弹强度:"
+
+tip "display label: mixed"
+	"综合"
+
+tip "display label: model:"
+	"型号:"
+
+tip "display label: movement (full - no cargo):"
+	"机动性（满载 - 无货）:"
+
+tip "display label: movement:"
+	"机动性:"
+
+tip "display label: moving:"
+	"移动:"
+
+tip "display label: net change:"
+	"净变化:"
+
+tip "display label: never"
+	"从不"
+
+tip "display label: none"
+	"无"
+
+tip "display label: off"
+	"关闭"
+
+tip "display label: on"
+	"开"
+
+tip "display label: opportunistic"
+	"机会"
+
+tip "display label: optical tracking:"
+	"光学追踪:"
+
+tip "display label: outfit space free:"
+	"装备空间剩余:"
+
+tip "display label: parallel"
+	"并行"
+
+tip "display label: passengers"
+	"乘客"
+
+tip "display label: piercing:"
+	"穿透:"
+
+tip "display label: proximity"
+	"距离"
+
+tip "display label: radar tracking:"
+	"雷达追踪:"
+
+tip "display label: range:"
+	"射程:"
+
+tip "display label: repairing hull:"
+	"修复船体:"
+
+tip "display label: required crew / bunks:"
+	"所需船员 / 床位:"
+
+tip "display label: reversed"
+	"反向"
+
+tip "display label: sells for:"
+	"出售价格:"
+
+tip "display label: series"
+	"串行"
+
+tip "display label: shields (charge):"
+	"护盾（充能）:"
+
+tip "display label: shields / hull:"
+	"护盾 / 船体:"
+
+tip "display label: shields:"
+	"护盾:"
+
+tip "display label: shots / second:"
+	"射速:"
+
+tip "display label: small"
+	"小"
+
+tip "display label: system default"
+	"系统默认"
+
+tip "display label: tracking:"
+	"追踪:"
+
+tip "display label: tractor beam:"
+	"牵引光束:"
+
+tip "display label: turning:"
+	"转向:"
+
+tip "display label: turret mounts free:"
+	"炮塔座剩余:"
+
+tip "display label: turret turn rate:"
+	"炮塔转速:"
+
+tip "display label: turrets only"
+	"仅炮塔"
+
+tip "display label: value"
+	"价值"
+
+tip "display label: velocity:"
+	"速度:"
+
+tip "display label: visual"
+	"视觉"
+
+tip "display label: when firing"
+	"开火时"
+
+tip "display label: when jumping"
+	"跃迁时"
+
+tip "display label: windowed"
+	"窗口"

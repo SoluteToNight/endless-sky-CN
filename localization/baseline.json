@@ -1,0 +1,717 @@
+{
+  "schema": 1,
+  "upstream_ref": "v0.11.0",
+  "upstream_commit": "b757bebbb6fe0ae36878f19ae9651119b6e3eb87",
+  "ui_coverage": {
+    "flight checks.txt": {
+      "display_tokens": 10,
+      "translated_tokens": 10
+    },
+    "help.txt": {
+      "display_tokens": 117,
+      "translated_tokens": 111
+    },
+    "interfaces.txt": {
+      "display_tokens": 197,
+      "translated_tokens": 194
+    },
+    "landing messages.txt": {
+      "display_tokens": 8,
+      "translated_tokens": 8
+    },
+    "messages.txt": {
+      "display_tokens": 26,
+      "translated_tokens": 26
+    },
+    "ratings.txt": {
+      "display_tokens": 42,
+      "translated_tokens": 42
+    },
+    "swizzles.txt": {
+      "display_tokens": 0,
+      "translated_tokens": 0
+    },
+    "tooltips.txt": {
+      "display_tokens": 532,
+      "translated_tokens": 532
+    }
+  },
+  "hardcoded_port": {
+    "display_at_draw": 137,
+    "exact": 413,
+    "reviewed_variant": 31,
+    "indentation": 11,
+    "display_call_changed": 35,
+    "unresolved": 68,
+    "ui_data": 5,
+    "identical-expression": 4,
+    "map_legend_moved": 20,
+    "no_op": 2,
+    "reviewed_replacements": 35,
+    "display_labels_for_version": 193
+  },
+  "unmatched_donor_rows": [
+    {
+      "row": 106,
+      "file": "source/OutfitterPanel.cpp",
+      "line": "font.Draw(\"Quantity:\", Screen::BottomRight() - Point(SIDEBAR_WIDTH - 10, 33), dim);",
+      "upstream_evidence": {
+        "same_literals": [],
+        "similar": []
+      }
+    },
+    {
+      "row": 131,
+      "file": "source/ShipyardPanel.cpp",
+      "line": "font.Draw(\"Fleet Capacity:\", fleetCapPoint, dim);",
+      "upstream_evidence": {
+        "same_literals": [],
+        "similar": []
+      }
+    },
+    {
+      "row": 136,
+      "file": "source/ShipyardPanel.cpp",
+      "line": "font.Draw(\"Quantity:\", Screen::BottomRight() - Point(SIDEBAR_WIDTH - 10, 33), dim);",
+      "upstream_evidence": {
+        "same_literals": [],
+        "similar": []
+      }
+    },
+    {
+      "row": 166,
+      "file": "source/TradingPanel.cpp",
+      "line": "return \"Sell \" + outfitValue[0].name + \" for \" + Format::CreditString(profit) + \"?\";",
+      "upstream_evidence": {
+        "same_literals": [],
+        "similar": []
+      }
+    },
+    {
+      "row": 167,
+      "file": "source/TradingPanel.cpp",
+      "line": "out << \"Sell \";",
+      "upstream_evidence": {
+        "same_literals": [],
+        "similar": []
+      }
+    },
+    {
+      "row": 168,
+      "file": "source/TradingPanel.cpp",
+      "line": "out << \" for \" << Format::CreditString(profit) << '?' << endl;",
+      "upstream_evidence": {
+        "same_literals": [],
+        "similar": []
+      }
+    },
+    {
+      "row": 169,
+      "file": "source/TradingPanel.cpp",
+      "line": "out << Format::CargoString(tonsSold, sellMinables ? \"special commodities\" : \"outfits\");",
+      "upstream_evidence": {
+        "same_literals": [],
+        "similar": []
+      }
+    },
+    {
+      "row": 201,
+      "file": "source/BoardingPanel.cpp",
+      "line": "AddMessage(\"You cannot capture this ship as doing so\");",
+      "upstream_evidence": {
+        "same_literals": [],
+        "similar": []
+      }
+    },
+    {
+      "row": 202,
+      "file": "source/BoardingPanel.cpp",
+      "line": "AddMessage(\"would put you over your fleet capacity.\");",
+      "upstream_evidence": {
+        "same_literals": [],
+        "similar": []
+      }
+    },
+    {
+      "row": 214,
+      "file": "source/BoardingPanel.cpp",
+      "line": "AddMessage(Format::Number(fuelTransferred, 0) + \" fuel has been transferred.\");",
+      "upstream_evidence": {
+        "same_literals": [],
+        "similar": []
+      }
+    },
+    {
+      "row": 326,
+      "file": "source/OutfitterPanel.cpp",
+      "line": "errors.push_back(\"You cannot install this outfit in your ship.\");",
+      "upstream_evidence": {
+        "same_literals": [],
+        "similar": [
+          "errors.push_back(\"You cannot install this outfit, because it takes up \"",
+          "errors.push_back(\"You cannot install this outfit, because it requires \""
+        ]
+      }
+    },
+    {
+      "row": 350,
+      "file": "source/Ship.cpp",
+      "line": "Messages::Add({Format::Number(fuelTransferred, 0) + \" fuel transferred from your \"",
+      "upstream_evidence": {
+        "same_literals": [],
+        "similar": []
+      }
+    },
+    {
+      "row": 351,
+      "file": "source/Ship.cpp",
+      "line": "Messages::Add({Format::Number(fuelTransferred, 0) + \" fuel transferred from the \"",
+      "upstream_evidence": {
+        "same_literals": [],
+        "similar": []
+      }
+    },
+    {
+      "row": 352,
+      "file": "source/Ship.cpp",
+      "line": "+ GivenName() + \" to the \" + victim->GivenName() + \".\",",
+      "upstream_evidence": {
+        "same_literals": [],
+        "similar": []
+      }
+    },
+    {
+      "row": 353,
+      "file": "source/Ship.cpp",
+      "line": "+ victim->GivenName() + \" to the \" + GivenName() + \".\",",
+      "upstream_evidence": {
+        "same_literals": [],
+        "similar": []
+      }
+    },
+    {
+      "row": 354,
+      "file": "source/Ship.cpp",
+      "line": "+ GivenName() + \" to your \" + victim->GivenName() + \".\",",
+      "upstream_evidence": {
+        "same_literals": [],
+        "similar": [
+          "+ GivenName() + \"\\\" is attempting to scan your ship \\\"\" + target->GivenName() + \"\\\".\","
+        ]
+      }
+    },
+    {
+      "row": 355,
+      "file": "source/Ship.cpp",
+      "line": "+ victim->GivenName() + \" to your \" + GivenName() + \".\",",
+      "upstream_evidence": {
+        "same_literals": [],
+        "similar": []
+      }
+    },
+    {
+      "row": 356,
+      "file": "source/Ship.cpp",
+      "line": "Messages::Add({Format::Number(energyTransferred, 0) + \" energy transferred from your \"",
+      "upstream_evidence": {
+        "same_literals": [],
+        "similar": []
+      }
+    },
+    {
+      "row": 357,
+      "file": "source/Ship.cpp",
+      "line": "Messages::Add({Format::Number(energyTransferred, 0) + \" energy transferred from the \"",
+      "upstream_evidence": {
+        "same_literals": [],
+        "similar": []
+      }
+    },
+    {
+      "row": 358,
+      "file": "source/Ship.cpp",
+      "line": "Messages::Add({Format::Number(fuelTransferred, 0) + \" fuel siphoned from the \"",
+      "upstream_evidence": {
+        "same_literals": [],
+        "similar": []
+      }
+    },
+    {
+      "row": 359,
+      "file": "source/Ship.cpp",
+      "line": "Messages::Add({Format::Number(fuelTransferred, 0) + \" fuel siphoned from your \"",
+      "upstream_evidence": {
+        "same_literals": [],
+        "similar": []
+      }
+    },
+    {
+      "row": 360,
+      "file": "source/Ship.cpp",
+      "line": "Messages::Add({Format::Number(energyTransferred, 0) + \" energy siphoned from the \"",
+      "upstream_evidence": {
+        "same_literals": [],
+        "similar": []
+      }
+    },
+    {
+      "row": 361,
+      "file": "source/Ship.cpp",
+      "line": "Messages::Add({Format::Number(energyTransferred, 0) + \" energy siphoned from your \"",
+      "upstream_evidence": {
+        "same_literals": [],
+        "similar": []
+      }
+    },
+    {
+      "row": 418,
+      "file": "source/ShipyardPanel.cpp",
+      "line": "GetUI().Push(DialogPanel::Info(\"The escorts that you currently have active put you over your fleet capacity. \"",
+      "upstream_evidence": {
+        "same_literals": [],
+        "similar": []
+      }
+    },
+    {
+      "row": 419,
+      "file": "source/ShipyardPanel.cpp",
+      "line": "\"You will not be able to depart from this planet unless you park or sell your escorts to make room\"s +",
+      "upstream_evidence": {
+        "same_literals": [],
+        "similar": []
+      }
+    },
+    {
+      "row": 420,
+      "file": "source/ShipyardPanel.cpp",
+      "line": "(shipCap ? \".\" : \", or change your flagship to a ship with a higher cost toward your limit, as \"",
+      "upstream_evidence": {
+        "same_literals": [],
+        "similar": []
+      }
+    },
+    {
+      "row": 421,
+      "file": "source/ShipyardPanel.cpp",
+      "line": "\"your flagship does not count toward the fleet capacity.\")));",
+      "upstream_evidence": {
+        "same_literals": [],
+        "similar": []
+      }
+    },
+    {
+      "row": 461,
+      "file": "source/HailPanel.cpp",
+      "line": "message += \"This act may hurt your reputation severely with the \" + gov->DisplayName() + \" government. \";",
+      "upstream_evidence": {
+        "same_literals": [],
+        "similar": []
+      }
+    },
+    {
+      "row": 462,
+      "file": "source/HailPanel.cpp",
+      "line": "message += \"Do you want to proceed?\";",
+      "upstream_evidence": {
+        "same_literals": [],
+        "similar": []
+      }
+    },
+    {
+      "row": 484,
+      "file": "source/TradingPanel.cpp",
+      "line": "str += \"minables.\";",
+      "upstream_evidence": {
+        "same_literals": [],
+        "similar": [
+          "str += \"outfits.\";"
+        ]
+      }
+    },
+    {
+      "row": 509,
+      "file": "source/TradingPanel.cpp",
+      "line": "out << \"and \" << Format::MassString(count) << \" more.\";",
+      "upstream_evidence": {
+        "same_literals": [],
+        "similar": []
+      }
+    },
+    {
+      "row": 510,
+      "file": "source/TradingPanel.cpp",
+      "line": "out << \"and \" << Format::Number(count) << \" more.\";",
+      "upstream_evidence": {
+        "same_literals": [],
+        "similar": []
+      }
+    },
+    {
+      "row": 511,
+      "file": "source/text/Format.h",
+      "line": "result += \" and \" + std::to_string(remaining) + \" more.\";",
+      "upstream_evidence": {
+        "same_literals": [
+          "return result + \" and \" + toString(*it);"
+        ],
+        "similar": []
+      }
+    },
+    {
+      "row": 516,
+      "file": "source/BoardingPanel.cpp",
+      "line": "AddMessage(\"Illegal outfits can attract heavy penalties.\");",
+      "upstream_evidence": {
+        "same_literals": [],
+        "similar": []
+      }
+    },
+    {
+      "row": 517,
+      "file": "source/BoardingPanel.cpp",
+      "line": "AddMessage(\"You may wish to avoid law enforcement!\");",
+      "upstream_evidence": {
+        "same_literals": [],
+        "similar": []
+      }
+    },
+    {
+      "row": 520,
+      "file": "source/PlanetPanel.cpp",
+      "line": "GetUI().Push(DialogPanel::Info(\"The escorts that you currently have active put you over your fleet capacity. \"",
+      "upstream_evidence": {
+        "same_literals": [],
+        "similar": []
+      }
+    },
+    {
+      "row": 521,
+      "file": "source/PlanetPanel.cpp",
+      "line": "\"Park or sell your escorts to make room\"s + (shipCap ? \".\" : \", or change your flagship to a ship with a \"",
+      "upstream_evidence": {
+        "same_literals": [],
+        "similar": []
+      }
+    },
+    {
+      "row": 522,
+      "file": "source/PlanetPanel.cpp",
+      "line": "\"higher cost toward your limit, as your flagship does not count toward the fleet capacity.\")));",
+      "upstream_evidence": {
+        "same_literals": [],
+        "similar": []
+      }
+    },
+    {
+      "row": 548,
+      "file": "source/GamerulesPanel.cpp",
+      "line": "\"You have set \\\"Lock Gamerules\\\" to true, which means that you will not be able \"",
+      "upstream_evidence": {
+        "same_literals": [],
+        "similar": []
+      }
+    },
+    {
+      "row": 549,
+      "file": "source/GamerulesPanel.cpp",
+      "line": "\"to return to this panel to make further edits after leaving. Continue anyway?\", false));",
+      "upstream_evidence": {
+        "same_literals": [],
+        "similar": []
+      }
+    },
+    {
+      "row": 550,
+      "file": "source/GamerulesPanel.cpp",
+      "line": "string message = \"Set the minimum deprecation value. (Decimal value between 0 and 1.)\";",
+      "upstream_evidence": {
+        "same_literals": [],
+        "similar": []
+      }
+    },
+    {
+      "row": 551,
+      "file": "source/GamerulesPanel.cpp",
+      "line": "string message = \"Set the depreciation grace period. (Integer value greater than or equal to 0.)\";",
+      "upstream_evidence": {
+        "same_literals": [],
+        "similar": []
+      }
+    },
+    {
+      "row": 552,
+      "file": "source/GamerulesPanel.cpp",
+      "line": "string message = \"Set the depreciation maximum age. (Integer value greater than or equal to 0.)\";",
+      "upstream_evidence": {
+        "same_literals": [],
+        "similar": []
+      }
+    },
+    {
+      "row": 553,
+      "file": "source/GamerulesPanel.cpp",
+      "line": "string message = \"Set the daily deprecation value. (Decimal value between 0 and 1.)\";",
+      "upstream_evidence": {
+        "same_literals": [],
+        "similar": []
+      }
+    },
+    {
+      "row": 554,
+      "file": "source/GamerulesPanel.cpp",
+      "line": "string message = \"Set the person ship spawn attempt period. (Integer value greater than or equal to 1.)\";",
+      "upstream_evidence": {
+        "same_literals": [],
+        "similar": []
+      }
+    },
+    {
+      "row": 555,
+      "file": "source/GamerulesPanel.cpp",
+      "line": "string message = \"Set the no person ship spawn weight. (Integer value greater than or equal to 0.)\";",
+      "upstream_evidence": {
+        "same_literals": [],
+        "similar": []
+      }
+    },
+    {
+      "row": 556,
+      "file": "source/GamerulesPanel.cpp",
+      "line": "string message = \"Set the NPC max mining time. (Integer value greater than or equal to 0.)\";",
+      "upstream_evidence": {
+        "same_literals": [],
+        "similar": []
+      }
+    },
+    {
+      "row": 557,
+      "file": "source/GamerulesPanel.cpp",
+      "line": "string message = \"Set the universal frugal threshold. (Decimal value between 0 and 1.)\";",
+      "upstream_evidence": {
+        "same_literals": [],
+        "similar": []
+      }
+    },
+    {
+      "row": 558,
+      "file": "source/GamerulesPanel.cpp",
+      "line": "string message = \"Set the minimum system departure distance. (Decimal value greater than or equal to 0.)\";",
+      "upstream_evidence": {
+        "same_literals": [],
+        "similar": []
+      }
+    },
+    {
+      "row": 559,
+      "file": "source/GamerulesPanel.cpp",
+      "line": "string message = \"Set the minimum system arrival distance. (Any decimal value.)\";",
+      "upstream_evidence": {
+        "same_literals": [],
+        "similar": []
+      }
+    },
+    {
+      "row": 560,
+      "file": "source/GamerulesPanel.cpp",
+      "line": "string message = \"Set the fleet spawn multiplier. (Decimal value greater than or equal to 0.)\";",
+      "upstream_evidence": {
+        "same_literals": [],
+        "similar": []
+      }
+    },
+    {
+      "row": 561,
+      "file": "source/GamerulesPanel.cpp",
+      "line": "string message = \"Set the default max escort count. (Integer value greater than or equal to 0.)\";",
+      "upstream_evidence": {
+        "same_literals": [],
+        "similar": []
+      }
+    },
+    {
+      "row": 562,
+      "file": "source/GamerulesPanel.cpp",
+      "line": "string message = \"Set the default max escort crew. (Integer value greater than or equal to 0.)\";",
+      "upstream_evidence": {
+        "same_literals": [],
+        "similar": []
+      }
+    },
+    {
+      "row": 563,
+      "file": "source/GamerulesPanel.cpp",
+      "line": "string message = \"Set the default administrative capacity. (Integer value greater than or equal to 0.)\";",
+      "upstream_evidence": {
+        "same_literals": [],
+        "similar": []
+      }
+    },
+    {
+      "row": 568,
+      "file": "source/OutfitterPanel.cpp",
+      "line": "\"You don't have any \" + selectedOutfit->PluralName() + \" to \" + actionName + \".\"};",
+      "upstream_evidence": {
+        "same_literals": [
+          "return \"You don't have any \" + selectedOutfit->PluralName() + \" in cargo to \" + actionName + \".\";",
+          "return \"You don't have any \" + selectedOutfit->PluralName() + \" in storage to \" + actionName + \".\";",
+          "return \"You don't have any \" + selectedOutfit->PluralName() + \" to \" + actionName + \".\";"
+        ],
+        "similar": [
+          "return \"You don't have any \" + selectedOutfit->PluralName() + \" to \" + actionName + \".\";",
+          "return \"You don't have any \" + selectedOutfit->PluralName() + \" in cargo to \" + actionName + \".\";",
+          "return \"You don't have any \" + selectedOutfit->PluralName() + \" in storage to \" + actionName + \".\";"
+        ]
+      }
+    },
+    {
+      "row": 579,
+      "file": "source/OutfitterPanel.cpp",
+      "line": "errors.push_back(TonsFree(cargoNeeded, cargoSpace, \"cargo space\"));",
+      "upstream_evidence": {
+        "same_literals": [
+          "+ Format::CargoString(freeCargo, \"cargo space\") + \" free.\";"
+        ],
+        "similar": []
+      }
+    },
+    {
+      "row": 586,
+      "file": "source/OutfitterPanel.cpp",
+      "line": "result = MoveOutfit(OutfitLocation::Cargo, OutfitLocation::Ship, \"install\");",
+      "upstream_evidence": {
+        "same_literals": [
+          "result = MoveOutfit(OutfitLocation::Storage, OutfitLocation::Ship, \"install\");"
+        ],
+        "similar": [
+          "result = MoveOutfit(OutfitLocation::Storage, OutfitLocation::Ship, \"install\");",
+          "result = MoveOutfit(OutfitLocation::Shop, OutfitLocation::Ship, \"buy and install\");",
+          "result = MoveOutfit(OutfitLocation::Ship, OutfitLocation::Shop, \"sell\");"
+        ]
+      }
+    },
+    {
+      "row": 626,
+      "file": "source/OutfitterPanel.cpp",
+      "line": "message += \"'s largest cargo hold only has \" + Format::CargoString(largestHold, \"cargo space\") + \".\";",
+      "upstream_evidence": {
+        "same_literals": [
+          "+ Format::CargoString(freeCargo, \"cargo space\") + \" free.\";",
+          "message += \" It will cost \" + Format::CreditString(cost) + \".\";",
+          "return \"You cannot place licenses into \" + LocationName(toLocation) + \".\";",
+          "return \"You cannot place maps into \" + LocationName(toLocation) + \".\";",
+          "return \"You don't have any \" + selectedOutfit->PluralName() + \" in cargo to \" + actionName + \".\";",
+          "return \"You don't have any \" + selectedOutfit->PluralName() + \" in storage to \" + actionName + \".\";"
+        ],
+        "similar": []
+      }
+    },
+    {
+      "row": 652,
+      "file": "source/GamerulesPanel.cpp",
+      "line": "string message = \"Set the minimum system arrival distance when the arrival distance is based on the \"",
+      "upstream_evidence": {
+        "same_literals": [],
+        "similar": []
+      }
+    },
+    {
+      "row": 653,
+      "file": "source/GamerulesPanel.cpp",
+      "line": "\"habitable distance of the system. (Decimal value greater than or equal to 0.)\";",
+      "upstream_evidence": {
+        "same_literals": [],
+        "similar": []
+      }
+    },
+    {
+      "row": 654,
+      "file": "source/GamerulesPanel.cpp",
+      "line": "string message = \"Set the maximum system arrival distance when the arrival distance is based on the \"",
+      "upstream_evidence": {
+        "same_literals": [],
+        "similar": []
+      }
+    },
+    {
+      "row": 658,
+      "file": "source/Planet.cpp",
+      "line": "return \"Somehow, this planet does not have a government.\";",
+      "upstream_evidence": {
+        "same_literals": [],
+        "similar": []
+      }
+    },
+    {
+      "row": 683,
+      "file": "source/AI.cpp",
+      "line": "message += \" \" + to_string(badlyDamaged) + \" badly damaged \"",
+      "upstream_evidence": {
+        "same_literals": [],
+        "similar": []
+      }
+    },
+    {
+      "row": 684,
+      "file": "source/AI.cpp",
+      "line": "+ (badlyDamaged == 1 ? \"ship has\" : \"ships have\") + \" been forced to deploy.\";",
+      "upstream_evidence": {
+        "same_literals": [],
+        "similar": []
+      }
+    },
+    {
+      "row": 685,
+      "file": "source/AI.cpp",
+      "line": "message += \" Deployed ships will remain in combat until manually recalled.\";",
+      "upstream_evidence": {
+        "same_literals": [],
+        "similar": []
+      }
+    },
+    {
+      "row": 686,
+      "file": "source/AI.cpp",
+      "line": "message += \" \" + to_string(badlyDamaged) + \" badly damaged \"",
+      "upstream_evidence": {
+        "same_literals": [],
+        "similar": []
+      }
+    },
+    {
+      "row": 687,
+      "file": "source/AI.cpp",
+      "line": "+ (badlyDamaged == 1 ? \"ship\" : \"ships\") + \" will remain docked until repaired.\";",
+      "upstream_evidence": {
+        "same_literals": [],
+        "similar": []
+      }
+    },
+    {
+      "row": 722,
+      "file": "source/AI.cpp",
+      "line": "IssueOrder(newOrder, \"scanning \\\"\" + target->GivenName() + \"\\\".\");",
+      "upstream_evidence": {
+        "same_literals": [
+          "(isEnemy ? \"focusing fire on\" : \"following\") + (\" \\\"\" + target->GivenName() + \"\\\".\"));",
+          "IssueOrder(newOrder, \"focusing fire on \\\"\" + target->GivenName() + \"\\\".\");"
+        ],
+        "similar": [
+          "IssueOrder(newOrder, \"focusing fire on \\\"\" + target->GivenName() + \"\\\".\");"
+        ]
+      }
+    }
+  ],
+  "sha256": {
+    "localization/zh_ui/display labels.txt": "3d1eb49f9f1e774adfabd0cd9cc2d6f2cf39df2fbe6dc334f4ead544b6814516",
+    "localization/zh_ui/flight checks.txt": "39fa72fc2b3f711b70458bff368618c45c09d86dba6758e8ce35b2492a668ade",
+    "localization/zh_ui/help.txt": "970fe094b521e5b9b5bb0d5800c0ae09b1da99091683fa3ec12847da8450a83e",
+    "localization/zh_ui/interfaces.txt": "8afd77a37c1a5c3f26316891083586f090390bbced75bbd5c69af0aa3fc343d9",
+    "localization/zh_ui/landing messages.txt": "33768672191d0a78db9ec247cdc2a85ee4af56bd1d02c0cb702d47edda42f6a5",
+    "localization/zh_ui/messages.txt": "73eb6d7d14502e14bb870378ae715fa2d478d2d9fd62958e8cd31467dbe8d0d5",
+    "localization/zh_ui/ratings.txt": "6aae80dea0237898a27e89d4f51380b9dc18d7a443cff897a50e602bc1e7d04f",
+    "localization/zh_ui/swizzles.txt": "c7569e2c031d86a3157f905d78a3b242d978d9f1da913ed0e9e5551228f18b2c",
+    "localization/zh_ui/tooltips.txt": "a86e02f71b1990646e2e5c900119d0c6fccd5d43758bc8b1c5e8a8746ecb60d8",
+    "localization/hardcoded_zh.json": "5d0d0cb0977d44447c422053f6c43684539816da543767566bf1331ab360dec5",
+    "scripts/inject_hardcoded.py": "59aa33abe607cdc09a1053b2015dba29e8f1491b7e80f8c47e092456cbe66f94"
+  }
+}
