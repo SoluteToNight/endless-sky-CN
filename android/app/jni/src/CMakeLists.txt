@@ -47,6 +47,19 @@ set(SDL_SHARED OFF) # doesn't seem to work right... For now passing in via gradl
 set(SDL_STATIC ON)
 add_subdirectory(SDL2-2.0.20          EXCLUDE_FROM_ALL)
 
+# CJK glyphs are rasterized at runtime by FreeType, so it has to be in the
+# dependency graph. Every optional backend is disabled: the vendored libpng and
+# zlib above would otherwise be found a second time under conflicting targets,
+# and the font files we ship are plain sfnt. These have to be forced cache
+# variables -- freetype declares cmake_minimum_required(VERSION 3.0), so
+# CMP0077 is OLD there and its own option() calls would win over plain set().
+set(FT_DISABLE_ZLIB ON CACHE BOOL "" FORCE)
+set(FT_DISABLE_BZIP2 ON CACHE BOOL "" FORCE)
+set(FT_DISABLE_PNG ON CACHE BOOL "" FORCE)
+set(FT_DISABLE_HARFBUZZ ON CACHE BOOL "" FORCE)
+set(FT_DISABLE_BROTLI ON CACHE BOOL "" FORCE)
+add_subdirectory(freetype-2.13.2      EXCLUDE_FROM_ALL)
+
 include_directories(
    ${CMAKE_SOURCE_DIR}/src
    ${CMAKE_SOURCE_DIR}/src/libpng-1.6.37/
@@ -73,6 +86,9 @@ execute_process(COMMAND git describe --tags
 						OUTPUT_STRIP_TRAILING_WHITESPACE)
 
 set(ENDLESS_SKY_VERSION "${version}-${mobile_version}")
+if(DEFINED ENDLESS_SKY_VERSION_NAME)
+	set(ENDLESS_SKY_VERSION "${ENDLESS_SKY_VERSION_NAME}")
+endif()
 add_definitions(-DENDLESS_SKY_VERSION="${ENDLESS_SKY_VERSION}")
 
 # This forces vanilla file api
@@ -293,6 +309,7 @@ add_library(main SHARED
    ${CMAKE_SOURCE_DIR}/../../../source/text/FontSet.cpp
    ${CMAKE_SOURCE_DIR}/../../../source/text/Format.cpp
    ${CMAKE_SOURCE_DIR}/../../../source/text/Table.cpp
+   ${CMAKE_SOURCE_DIR}/../../../source/text/TextureAtlas.cpp
    ${CMAKE_SOURCE_DIR}/../../../source/text/Utf8.cpp
    ${CMAKE_SOURCE_DIR}/../../../source/text/WrappedText.cpp
    ${CMAKE_SOURCE_DIR}/../../../source/TextArea.cpp
@@ -322,5 +339,6 @@ target_link_libraries(main
    png_static
    z
    jpeg-static
+   freetype
    GLESv3
 )

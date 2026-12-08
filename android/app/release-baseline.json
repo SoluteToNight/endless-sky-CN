@@ -1,0 +1,7 @@
+{
+  "upstream_ref": "v0.11.4",
+  "upstream_sha": "406661ebc4920816d02ac66e7e89e18554cfe0c8",
+  "desktop_sha": "9294ecea86533dc7055f5dd7daa88abd9b6dd1e0",
+  "mobile_tag": "64",
+  "mobile_sha": "e97bd6d0358bf8775343ca00c81a7f48f2b3d3eb"
+}

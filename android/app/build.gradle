@@ -12,10 +12,11 @@ android {
     ndkVersion "26.3.11579264"
     defaultConfig {
         applicationId "com.github.thewierdnut.endless_mobile"
+        applicationIdSuffix ".zh"
         minSdkVersion 21
         targetSdkVersion 33
         versionCode 64
-        versionName "0.11.4-64"
+        versionName "0.11.4-64-zh"
         externalNativeBuild {
             // ndkBuild {
             //     arguments "APP_PLATFORM=android-18"
@@ -23,7 +24,7 @@ android {
             //     // abiFilters 'armeabi-v7a', 'arm64-v8a'
             // }
             cmake {
-                arguments "-DANDROID_APP_PLATFORM=android-18", "-DANDROID_STL=c++_static", "-DCMAKE_BUILD_TYPE=Release", "-DSDL_SHARED=0"
+                arguments "-DANDROID_APP_PLATFORM=android-18", "-DANDROID_STL=c++_static", "-DCMAKE_BUILD_TYPE=Release", "-DSDL_SHARED=0", "-DENDLESS_SKY_VERSION_NAME=${versionName}"
                 // Each abi we enable increases the apk size by 20 meg
                 // abiFilters 'armeabi-v7a', 'arm64-v8a', 'x86', 'x86_64'
                 abiFilters 'arm64-v8a', 'armeabi-v7a'

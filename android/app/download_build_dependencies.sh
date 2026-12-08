@@ -16,6 +16,11 @@ curl -Lo SDL2.tar.gz https://www.libsdl.org/release/SDL2-2.0.20.tar.gz
 echo "c56aba1d7b5b0e7e999e4a7698c70b63a3394ff9704b5f6e1c57e0c16f04dd06  SDL2.tar.gz" | sha256sum -c - || exit
 tar xzf SDL2.tar.gz -C ../jni/src
 
+echo "Downloading FreeType"
+curl -Lo freetype.tar.gz https://downloads.sourceforge.net/project/freetype/freetype2/2.13.2/freetype-2.13.2.tar.gz
+echo "1ac27e16c134a7f2ccea177faba19801131116fd682efc1f5737037c5db224b5  freetype.tar.gz" | sha256sum -c - || exit
+tar xzf freetype.tar.gz -C ../jni/src
+
 # echo "Downloading OpenAL-Soft"
 # curl -kLo openal-soft.tar.bz2  https://openal-soft.org/openal-releases/openal-soft-1.22.0.tar.bz2
 # echo "ce0f9300de3de7bc737b0be2a995619446e493521d070950eea53eddd533fc9b  openal-soft.tar.bz2" | sha256sum -c - || exit

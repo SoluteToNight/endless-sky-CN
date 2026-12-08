@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "upstream_ref": "v0.11.4",
+  "upstream_commit": "406661ebc4920816d02ac66e7e89e18554cfe0c8",
+  "ui_coverage": {
+    "flight checks.txt": {
+      "display_tokens": 10,
+      "translated_tokens": 10
+    },
+    "help.txt": {
+      "display_tokens": 119,
+      "translated_tokens": 113
+    },
+    "interfaces.txt": {
+      "display_tokens": 246,
+      "translated_tokens": 243
+    },
+    "landing messages.txt": {
+      "display_tokens": 8,
+      "translated_tokens": 8
+    },
+    "messages.txt": {
+      "display_tokens": 26,
+      "translated_tokens": 26
+    },
+    "ratings.txt": {
+      "display_tokens": 42,
+      "translated_tokens": 42
+    },
+    "swizzles.txt": {
+      "display_tokens": 0,
+      "translated_tokens": 0
+    },
+    "tooltips.txt": {
+      "display_tokens": 684,
+      "translated_tokens": 684
+    }
+  },
+  "hardcoded_port": {
+    "display_at_draw": 137,
+    "exact": 581,
+    "ui_data": 5,
+    "no_op": 2,
+    "indentation": 1,
+    "reviewed_replacements": 0,
+    "display_labels_for_version": 273
+  },
+  "unmatched_donor_rows": [],
+  "sha256": {
+    "localization/zh_ui/display labels.txt": "3ae365783ba2366f6fd745c6508f592061af65b5431dfbfef7b18d7246a45459",
+    "localization/zh_ui/flight checks.txt": "39fa72fc2b3f711b70458bff368618c45c09d86dba6758e8ce35b2492a668ade",
+    "localization/zh_ui/help.txt": "73647f2b6b5aa28314ea50d73000a5175136ffd09f11730eea4179350a8b6c03",
+    "localization/zh_ui/interfaces.txt": "f8204d648140f5d3ee4cc2a599683d9f78eeaa3fc58c07863e3bfa08415e90ed",
+    "localization/zh_ui/landing messages.txt": "33768672191d0a78db9ec247cdc2a85ee4af56bd1d02c0cb702d47edda42f6a5",
+    "localization/zh_ui/messages.txt": "26ebe0fab0cf337de2f07e9bd6a52548b24125a9f3268d58454b156347d371c2",
+    "localization/zh_ui/ratings.txt": "6aae80dea0237898a27e89d4f51380b9dc18d7a443cff897a50e602bc1e7d04f",
+    "localization/zh_ui/swizzles.txt": "c7569e2c031d86a3157f905d78a3b242d978d9f1da913ed0e9e5551228f18b2c",
+    "localization/zh_ui/tooltips.txt": "af814ba5bb822e8cb68107d474de553133e5b3dcd635c218b3215595a0e29592",
+    "localization/hardcoded_zh.json": "4c208957e5033712327bf5e6ec140166e50e4e2007bc25ee8c86ad296c0392b9",
+    "scripts/inject_hardcoded.py": "9731237fe7870dda8617281a67d4e383a5488943c076638453efbb35ee5f8d27"
+  }
+}

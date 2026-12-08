@@ -1,3 +1,5 @@
 libjpeg-*
 libpng-*
 SDL2-*
+freetype-*
+__pycache__/
