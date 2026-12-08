@@ -303,7 +303,6 @@ void WrappedText::Wrap()
 			if(traversingWord)
 			{
 				traversingWord = false;
-				text[charStart] = '\0';
 				word.length = charStart - word.index;
 				const int width = font->Width(text.c_str() + word.index, word.length, '\0');
 				if(word.x + width > wrapWidth)
