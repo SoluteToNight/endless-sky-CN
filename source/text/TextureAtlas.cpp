@@ -16,6 +16,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "TextureAtlas.h"
 
 #include <cstring>
+#include <vector>
 
 using namespace std;
 
@@ -32,9 +33,13 @@ TextureAtlas::TextureAtlas(int width, int height)
 	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
 	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
 
-	// Use GL_RED format for FreeType bitmap data.
-	glTexImage2D(GL_TEXTURE_2D, 0, GL_RED, atlasWidth, atlasHeight, 0,
-		GL_RED, GL_UNSIGNED_BYTE, nullptr);
+	// OpenGL ES 3.0 requires a sized internal format (GL_R8) for single-channel
+	// red textures. Zero-initialize the atlas so glyph padding stays transparent.
+	vector<unsigned char> empty(static_cast<size_t>(atlasWidth) * atlasHeight, 0);
+	glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
+	glTexImage2D(GL_TEXTURE_2D, 0, GL_R8, atlasWidth, atlasHeight, 0,
+		GL_RED, GL_UNSIGNED_BYTE, empty.data());
+	glPixelStorei(GL_UNPACK_ALIGNMENT, 4);
 }
 
 
@@ -85,6 +90,7 @@ void TextureAtlas::Upload(int x, int y, int width, int height, const unsigned ch
 
 	glTexSubImage2D(GL_TEXTURE_2D, 0, x, y, width, height,
 		GL_RED, GL_UNSIGNED_BYTE, data);
+	glPixelStorei(GL_UNPACK_ALIGNMENT, 4);
 }
 
 
