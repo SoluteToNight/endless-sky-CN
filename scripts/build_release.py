@@ -32,6 +32,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from build_android_release import build_android, build_tools, load_baseline, signing_config
+
 SCRIPT_DIR = Path(__file__).resolve().parent
 REPO_ROOT = SCRIPT_DIR.parent
 DEFAULT_PROJECT_ID = "e7251e11-329f-4c64-9708-2f7b0fb3a0a3"
@@ -356,6 +358,11 @@ def render_release_notes(manifest: dict[str, Any]) -> str:
             f"- **硬编码注入命中率**：`{hc.get('matched_entries', 0)} / {hc.get('total_entries', 0)}` "
             f"(**{hc.get('match_rate_pct', 0)}%**)"
         )
+    if android := manifest.get("android"):
+        lines.append(
+            f"- **Android 基准**：endless-mobile `{android['mobile_tag']}` "
+            f"(`{android['mobile_sha'][:9]}`)，中文源码 `{android['source_commit'][:9]}`"
+        )
     lines.extend([
         f"- **UI 译文覆盖 (`localization/zh_ui`)**：{len(manifest.get('zh_ui_overlaid', []))} 个文件",
         "",
@@ -367,13 +374,20 @@ def render_release_notes(manifest: dict[str, Any]) -> str:
     for art in manifest["artifacts"]:
         size_mb = art["size_bytes"] / (1024 * 1024)
         lines.append(f"| `{art['name']}` | {size_mb:.2f} MB | {art['description']} |")
+    lines.extend(["", "## 版本选择建议", ""])
+    if any("-win64-" in art["name"] for art in manifest["artifacts"]):
+        lines.extend([
+            "- **Windows 完整汉化**：下载 `*-win64-hardcoded.zip`，或在有安装程序时下载 `*-win64-hardcoded-setup.exe`。",
+            "- **Windows 无硬编码注入版**：下载 `*-win64-clean.zip`，或在有安装程序时下载 `*-win64-clean-setup.exe`。",
+        ])
+    if android := manifest.get("android"):
+        lines.append(
+            "- **Android**：下载 `*-android.apk` 安装，支持 ARM 64 位和 32 位。"
+            if android["signed"] else
+            "- **Android**：`*-android-unsigned.apk` 需签名后才能安装。"
+        )
     lines.extend([
-        "",
-        "## 版本选择建议",
-        "",
-        "- **大多数 Windows 玩家**：推荐下载 `*-win64-hardcoded-setup.exe`（安装版）或 `*-win64-hardcoded.zip`（免安装便携版），界面与剧情汉化最完整。",
-        "- **需要无硬编码纯净引擎**：可下载 `*-win64-clean-setup.exe` 或 `*-win64-clean.zip`（仅含 CJK 渲染引擎与数据层汉化）。",
-        "- **已有 CJK 引擎仅需更新译文**：下载 `*-zh-CN-data.zip` 直接覆盖游戏 `data/` 目录（含全部主数据译文与 `_ui/` 界面译文）。",
+        "- **已有 CJK 引擎仅需更新译文**：下载 `*-zh-CN-data.zip` 直接覆盖游戏 `data/` 目录。",
         "",
     ])
     return "\n".join(lines)
@@ -453,9 +467,11 @@ def main() -> None:
     parser.add_argument("--mapping", help="可选：显式指定 hardcoded_zh.json 路径")
     parser.add_argument("--zh-ui-dir", help="可选：显式指定 zh_ui 目录路径")
     parser.add_argument("--strict-hardcoded", action="store_true", help="硬编码注入存在未命中条目时中止构建")
-    parser.add_argument("--skip-build", action="store_true", help="跳过 C++ 编译，仅生成独立译文覆盖包")
+    parser.add_argument("--skip-build", action="store_true", help="跳过 Windows 构建，可单独构建 Android")
     parser.add_argument("--include-plugin", action="store_true", help="实验性：额外生成插件化译文包（默认关闭，因 ES 插件合并机制会产生重复任务警告与双语追加）")
     parser.add_argument("--skip-installer", action="store_true", help="跳过 NSIS 安装程序生成")
+    parser.add_argument("--android-repo", type=Path, help="包含 Android 汉化提交的 endless-mobile Git 仓库")
+    parser.add_argument("--android-commit", help="构建 Android APK 的完整 Git SHA，仅限版本 tag")
     parser.add_argument("--keep-worktree", action="store_true", help="构建完成后保留临时 worktree 便于调试")
     parser.add_argument("--publish", action="store_true", help="完成后通过 gh release 自动发布到 GitHub")
     parser.add_argument("--prerelease", action="store_true", help="标记为 GitHub Pre-release（用于 continuous-cn）")
@@ -474,6 +490,10 @@ def main() -> None:
         parser.error("发布 tag 必须是 vX.Y.Z-cn、vX.Y.Z-cn.<rev> 或 continuous-cn")
     if args.version_label != version_label:
         parser.error(f"制品版本标识必须是 {version_label}")
+    if bool(args.android_repo) != bool(args.android_commit):
+        parser.error("--android-repo 与 --android-commit 必须一起提供")
+    if args.android_commit and (not stable_tag or args.mapping or args.zh_ui_dir):
+        parser.error("Android 制品仅随版本 tag 构建，并使用该 tag 锁定的汉化输入")
 
     build_sha = git_rev_parse(REPO_ROOT, args.build_ref)
     upstream_sha = git_rev_parse(REPO_ROOT, args.upstream_ref)
@@ -484,6 +504,12 @@ def main() -> None:
     if locked["upstream_commit"] != upstream_sha:
         raise SystemExit(f"汉化基线要求上游 {locked['upstream_commit']}，实际指定了 {upstream_sha}")
     verify_localization_inputs(build_sha, locked)
+    android_baseline = None
+    if args.android_commit:
+        args.android_repo = args.android_repo.resolve()
+        android_baseline = load_baseline(args.android_repo, args.android_commit, required_base, upstream_sha, build_sha)
+        android_signing = signing_config(args.publish)
+        android_tools = build_tools()
     if args.publish and (args.mapping or args.zh_ui_dir):
         raise SystemExit("正式发布只允许使用汉化提交内锁定的 UI 和注入映射")
     injector = read_git_file(build_sha, "scripts/inject_hardcoded.py")
@@ -533,6 +559,7 @@ def main() -> None:
     worktree_dir: Path | None = None
     worktree_created = False
     hardcoded_report: dict[str, Any] | None = None
+    android_meta: dict[str, Any] | None = None
     artifacts_meta: list[dict[str, Any]] = []
     zh_ui_overlaid: list[str] = []
 
@@ -590,6 +617,15 @@ def main() -> None:
                 copyright_file=copyright_src,
             )
             register_artifact(plugin_zip, "实验性：Endless Sky 插件化译文包（不推荐直接替代覆盖包）")
+
+        if android_baseline:
+            apk, source, android_meta = build_android(
+                args.android_repo, args.android_commit, android_baseline, export_dir, out_dir, ver,
+                android_signing, android_tools,
+            )
+            signing_label = "已签名" if android_meta["signed"] else "未签名"
+            register_artifact(apk, f"Android 中文版 APK（{signing_label}，ARM 64 位和 32 位）")
+            register_artifact(source, "Android 版对应源码补丁及复建说明")
 
         # 5. Build clean & hardcoded variants inside isolated worktree
         if not args.skip_build:
@@ -744,6 +780,8 @@ def main() -> None:
         "artifacts": artifacts_meta,
     }
     manifest_file = out_dir / "release-manifest.json"
+    if android_meta:
+        manifest["android"] = android_meta
     manifest_file.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     notes_file = out_dir / "RELEASE_NOTES.md"
