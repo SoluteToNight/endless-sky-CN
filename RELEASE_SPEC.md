@@ -115,7 +115,25 @@ feature/cjk-localization   ← 滚动汉化主线（持续向前维护，定期�
 ./scripts/release.ps1 -BuildRef v0.11.4-cn -UpstreamRef v0.11.4 -ReleaseTag v0.11.4-cn -VersionLabel v0.11.4 -SkipBuild
 ```
 
-仓库仅常驻 `master` 与 `feature/cjk-localization` 两条分支。`v0.11.0-cn`–`v0.11.4-cn` 为一次性补发附注 Tag，未来仅沿 `feature/cjk-localization` 向前维护新版本并在对齐提交上直接打 `v<X.Y.Z>-cn` Tag。
+### 5.4 Android 版本制品
+
+Android 随版本 tag 发布。首个基线由 Endless Sky `v0.11.4`、endless-mobile `64` 和桌面汉化 `v0.11.4-cn` 组成。Android 源码提交内的 `android/app/release-baseline.json` 锁定这三项输入。APK 复用本次发布的 Remis 数据快照和桌面 UI 译文，触控、手柄和存档操作沿用手机版的界面结构及相应中文标签。
+
+从本仓库运行以下命令可构建 Android 和数据覆盖包。移除 `-SkipBuild` 可同时生成 Windows 制品。`-OutputRoot` 应指向新的构建目录。
+
+```powershell
+$mobileCommit = git -C ../endless-mobile rev-parse "v0.11.4-cn^{commit}"
+./scripts/release.ps1 -BuildRef v0.11.4-cn -UpstreamRef v0.11.4 -ReleaseTag v0.11.4-cn -VersionLabel v0.11.4 -SnapshotId d9d099295a134d8a94bb0fc107bb27190ce2d59c01a38313d548bc56cc26d95c -AndroidRepo ../endless-mobile -AndroidCommit $mobileCommit -OutputRoot ./releases/android-build -SkipBuild
+```
+
+- 本地构建使用 JDK 21、Python 3.12 或更新版本、Android SDK Platform 30、SDK Build Tools、CMake 3.22.1 和 NDK 26.3.11579264。将 `JAVA_HOME` 指向 JDK 21，并通过 `ANDROID_HOME` 指定 SDK。可通过 `ES_ANDROID_DEPENDENCY_CACHE` 复用下载的原生依赖归档，脚本会重新核验 SHA-256。
+- 本地可构建未签名 APK。正式上传需要项目的长期密钥，使用 `ES_ANDROID_KEYSTORE`、`ES_ANDROID_KEY_ALIAS`、`ES_ANDROID_STORE_PASS` 和 `ES_ANDROID_KEY_PASS`。升级时沿用包名 `com.github.thewierdnut.endless_mobile.zh` 和同一签名证书，并递增 Android `versionCode`。
+- Android 输出包含同时支持 ARM64 和 ARMv7 的 APK、对应公开源码基线的二进制补丁与复建说明。APK 使用普通 ZIP 资源，源码包与 APK 一起纳入发布清单和校验和。已有桌面 Release 时，新一轮合并发布可使用版本修订号，例如 `v0.11.4-cn.1` 和文件名版本 `v0.11.4-r1`。
+- 更新 Android 基线时，先确认 endless-mobile 的版本 tag 已合入目标桌面 tag。移植 CJK 渲染并验证 GLES 3.0 纹理格式（`TextureAtlas` 必须使用 sized `GL_R8`）、APK 字体读取、触控界面（含 `compact_layout` 插件界面译文）、存档与双 ABI，且**必须经真机验证**（模拟器可能宽松放行非规范 GLES 调用），之后再更新锁定文件。
+
+2026 年 12 月 8 日的合并试验中，endless-mobile `64` 与 `v0.11.4-cn` 有 4 个冲突文件。手机版 `continuous`（`e5c9024fe`）与桌面 `continuous-cn`（`6b95064e4`）有 30 个冲突文件，涉及输入、存档、地图和渲染。手机版自己的滚动 tag 当时比 `64` 只多 1 个提交，桌面滚动版的上游基线比 `v0.11.4` 多 100 个提交。跟随桌面滚动版需要维护这部分移植并重复回归。
+
+桌面仓库仅常驻 `master` 与 `feature/cjk-localization` 两条分支；Android 仓库（`endless-mobile`）采用完全一致的**单主线 + Release Tag** 模型，仅常驻 `android`（纯上游镜像）与 `cjk-android`（滚动安卓汉化主线）两条分支，不保留常驻 `release/*` 分支。每次正式发布沿各自汉化主线向前维护并在对齐提交上直接打附注 Tag `v<X.Y.Z>-cn`。
 
 ---
 

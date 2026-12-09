@@ -17,6 +17,8 @@
 	[string]$OutputRoot = "",
 	[string]$Mapping = "",
 	[string]$ZhUiDir = "",
+	[string]$AndroidRepo = "",
+	[string]$AndroidCommit = "",
 	[switch]$StrictHardcoded,
 	[switch]$SkipBuild,
 	[switch]$IncludePlugin,
@@ -83,6 +85,8 @@ if ($StrictHardcoded) { $pyArgs += "--strict-hardcoded" }
 if ($SkipBuild) { $pyArgs += "--skip-build" }
 if ($IncludePlugin) { $pyArgs += "--include-plugin" }
 if ($SkipInstaller) { $pyArgs += "--skip-installer" }
+if ($AndroidRepo) { $pyArgs += @("--android-repo", $AndroidRepo) }
+if ($AndroidCommit) { $pyArgs += @("--android-commit", $AndroidCommit) }
 if ($KeepWorktree) { $pyArgs += "--keep-worktree" }
 if ($Publish) { $pyArgs += "--publish" }
 if ($Prerelease) { $pyArgs += "--prerelease" }
