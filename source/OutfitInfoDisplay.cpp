@@ -16,6 +16,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "OutfitInfoDisplay.h"
 
 #include "Depreciation.h"
+#include "text/DisplayLabel.h"
 #include "text/Format.h"
 #include "GameData.h"
 #include "Outfit.h"
@@ -519,7 +520,7 @@ void OutfitInfoDisplay::UpdateAttributes(const Outfit &outfit)
 	if(weapon->Ammo())
 	{
 		attributeLabels.emplace_back("ammo:");
-		attributeValues.emplace_back(weapon->Ammo()->DisplayName());
+		attributeValues.emplace_back(CjkDisplay::ObjectLabel("outfit", weapon->Ammo()->DisplayName()));
 		attributesHeight += 20;
 		if(weapon->AmmoUsage() != 1)
 		{
