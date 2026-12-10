@@ -33,8 +33,8 @@ TextureAtlas::TextureAtlas(int width, int height)
 	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
 	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
 
-	// OpenGL ES 3.0 requires a sized internal format (GL_R8) for single-channel
-	// red textures. Zero-initialize the atlas so glyph padding stays transparent.
+	// Use sized internal format GL_R8 so both desktop OpenGL 3.0+ and OpenGL ES 3.0
+	// accept the single-channel atlas, and zero-initialize so glyph padding stays clear.
 	vector<unsigned char> empty(static_cast<size_t>(atlasWidth) * atlasHeight, 0);
 	glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
 	glTexImage2D(GL_TEXTURE_2D, 0, GL_R8, atlasWidth, atlasHeight, 0,

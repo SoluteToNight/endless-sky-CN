@@ -840,12 +840,14 @@ void PreferencesPanel::DrawControls()
 			}
 			table.DrawGap(10);
 			table.DrawUnderline(medium);
-			table.Draw(categoryString, bright);
+			table.Draw(CjkDisplay::Label(categoryString), bright);
 			table.Draw("Key", bright);
 			table.DrawGap(5);
 		}
 		else
 		{
+			const string &description = command.Description();
+			const string label = CjkDisplay::Label(description);
 			int index = zones.size();
 			// Mark conflicts.
 			bool isFastForwardSyncToCapsLock = command.Has(Command::FASTFORWARD)
@@ -863,7 +865,7 @@ void PreferencesPanel::DrawControls()
 			bool isHovering = (index == hover && !isEditing);
 			if(!isHovering && index == selected)
 			{
-				auto textWidth = FontSet::Get(14).Width(command.Description());
+				auto textWidth = FontSet::Get(14).Width(label);
 				table.SetHighlight(-120, textWidth - 110);
 				table.DrawHighlight(back);
 			}
@@ -873,14 +875,14 @@ void PreferencesPanel::DrawControls()
 			if(isHovering)
 			{
 				table.DrawHighlight(back);
-				hoverItem = command.Description();
+				hoverItem = description;
 			}
 
 			zones.emplace_back(table.GetCenterPoint(), table.GetRowSize(), command);
 
 			const Color &keyColor = isFastForwardSyncToCapsLock ? dim : medium;
 			const Color &descColor = isFastForwardSyncToCapsLock ? dim : medium;
-			table.Draw(command.Description(), descColor);
+			table.Draw(label, descColor);
 			std::string controlName = "(None)";
 			if(controlTypeDropdown->Text() == SHOW_GESTURES)
 				controlName = command.GestureName();
@@ -888,7 +890,7 @@ void PreferencesPanel::DrawControls()
 				controlName = command.ButtonName();
 			else
 				controlName = command.KeyName();
-			table.Draw(controlName, isEditing ? bright : keyColor);
+			table.Draw(CjkDisplay::Label(controlName), isEditing ? bright : keyColor);
 		}
 	}
 

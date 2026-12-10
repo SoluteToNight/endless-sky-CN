@@ -137,7 +137,7 @@ void ShipInfoDisplay::UpdateAttributes(const Ship &ship, const PlayerInfo &playe
 	attributeHeaderValues.clear();
 
 	attributeHeaderLabels.push_back("model:");
-	attributeHeaderValues.push_back(ship.DisplayModelName());
+	attributeHeaderValues.push_back(CjkDisplay::ObjectLabel("ship", ship.DisplayModelName()));
 
 	attributesHeight = 20;
 
@@ -146,7 +146,7 @@ void ShipInfoDisplay::UpdateAttributes(const Ship &ship, const PlayerInfo &playe
 	{
 		attributeHeaderLabels.push_back("category:");
 		const string &category = ship.BaseAttributes().Category();
-		attributeHeaderValues.push_back(category.empty() ? "???" : category);
+		attributeHeaderValues.push_back(category.empty() ? "???" : CjkDisplay::Label(category));
 		attributesHeight += 20;
 	}
 
@@ -432,7 +432,7 @@ void ShipInfoDisplay::UpdateAttributes(const Ship &ship, const PlayerInfo &playe
 			heatTable.push_back(Format::Number(60. * attributes.Get("afterburner heat")));
 		}
 		attributesHeight += 20;
-		tableLabels.push_back("turning:");
+		tableLabels.push_back("turning energy:");
 		energyTable.push_back(Format::Number(-60. * attributes.Get("turning energy")));
 		heatTable.push_back(Format::Number(60. * attributes.Get("turning heat")));
 	}
@@ -529,7 +529,7 @@ void ShipInfoDisplay::UpdateOutfits(const Ship &ship, const PlayerInfo &player, 
 	map<string, map<string, int>> listing;
 	for(const auto &it : ship.Outfits())
 		if(it.first->IsDefined() && !it.first->Category().empty() && !it.first->DisplayName().empty())
-			listing[it.first->Category()][it.first->DisplayName()] += it.second;
+			listing[it.first->Category()][CjkDisplay::ObjectLabel("outfit", it.first->DisplayName())] += it.second;
 
 	for(const auto &cit : listing)
 	{

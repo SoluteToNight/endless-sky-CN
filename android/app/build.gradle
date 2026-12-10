@@ -15,8 +15,8 @@ android {
         applicationIdSuffix ".zh"
         minSdkVersion 21
         targetSdkVersion 33
-        versionCode 64
-        versionName "0.11.4-64-zh"
+        versionCode 65
+        versionName "0.11.4-65-zh"
         externalNativeBuild {
             // ndkBuild {
             //     arguments "APP_PLATFORM=android-18"

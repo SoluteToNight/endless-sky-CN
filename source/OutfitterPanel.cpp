@@ -21,6 +21,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "DialogPanel.h"
 #include "text/DisplayText.h"
 #include "shader/FillShader.h"
+#include "text/DisplayLabel.h"
 #include "text/Font.h"
 #include "text/FontSet.h"
 #include "text/Format.h"
@@ -300,7 +301,7 @@ double OutfitterPanel::DrawDetails(const Point &center)
 			CanMoveOutfit(OutfitLocation::Storage, OutfitLocation::Shop) ||
 			CanMoveOutfit(OutfitLocation::Ship, OutfitLocation::Shop),
 			collapsed.contains(DESCRIPTION));
-		selectedItem = selectedOutfit->DisplayName();
+		selectedItem = CjkDisplay::ObjectLabel("outfit", selectedOutfit->DisplayName());
 
 		const Drawable &thumbnail = selectedOutfit->Thumbnail();
 		const Sprite *thumbnailSprite = thumbnail.GetSprite();
@@ -1166,7 +1167,7 @@ void OutfitterPanel::DrawOutfit(const Outfit &outfit, const Point &center, bool 
 	DrawThumbnail(outfit.Thumbnail(), isSelected, center);
 
 	// Draw the outfit name.
-	const string &name = outfit.DisplayName();
+	const string name = CjkDisplay::ObjectLabel("outfit", outfit.DisplayName());
 	const Font &font = FontSet::Get(14);
 	Point offset(-.5 * OUTFIT_SIZE, -.5 * OUTFIT_SIZE + 10.);
 	font.Draw({name, {OUTFIT_SIZE, Alignment::CENTER, Truncate::MIDDLE}},

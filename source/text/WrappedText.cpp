@@ -19,7 +19,9 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "Font.h"
 #include "Utf8.h"
 
+#include <algorithm>
 #include <cstring>
+#include <string_view>
 
 using namespace std;
 
@@ -30,6 +32,14 @@ namespace {
 			   (c >= 0xAC00 && c <= 0xD7A3) ||   // Hangul Syllables
 			   (c >= 0xF900 && c <= 0xFAFF) ||   // CJK Compatibility Ideographs
 			   (c >= 0xFF00 && c <= 0xFFEF);      // Halfwidth and Fullwidth Forms
+	}
+
+	bool IsCJKClosingPunctuation(char32_t c)
+	{
+		// Sentence punctuation and closing quotes or brackets that stay with preceding text.
+		constexpr u32string_view closing = U"\u2019\u201D\u2026\u3001\u3002\u3009\u300B\u300D\u300F\u3011"
+			U"\u3015\u3017\u3019\u301B\uFF01\uFF09\uFF0C\uFF0E\uFF1A\uFF1B\uFF1F\uFF3D\uFF5D\uFF60\uFF63";
+		return closing.find(c) != u32string_view::npos;
 	}
 }
 
@@ -340,7 +350,7 @@ void WrappedText::Wrap()
 		else if(c <= ' ')
 			word.x += Space(c);
 		// CJK characters can break before them.
-		else if(breakableCJK)
+		else if(breakableCJK && !(traversingWord && IsCJKClosingPunctuation(c)))
 		{
 			// If we're in a word, end it at this CJK character.
 			if(traversingWord)
@@ -359,20 +369,27 @@ void WrappedText::Wrap()
 				lineWidth = word.x;
 			}
 
-			// Measure the CJK character itself.
-			size_t cjkStart = charStart;
-			const int cjkWidth = font->Width(text.c_str() + cjkStart, pos - cjkStart, '\0');
-			if(word.x + cjkWidth > wrapWidth && word.x > 0)
+			// Keep trailing punctuation in the same run so neither wrapping nor justification splits it off.
+			while(pos < text.length())
+			{
+				size_t next = pos;
+				if(!IsCJKClosingPunctuation(Utf8::DecodeCodePoint(text, next)))
+					break;
+				pos = next;
+			}
+			const size_t cjkLength = pos - charStart;
+			const int cjkWidth = font->Width(text.c_str() + charStart, cjkLength, '\0');
+			if(word.x + cjkWidth > wrapWidth && lineBegin < words.size())
 			{
 				word.y += lineHeight;
 				word.x = 0;
 				AdjustLine(lineBegin, lineWidth, false);
 			}
 
-			// Store the CJK character as its own word.
+			// Store the run as one word.
 			Word cjkWord;
-			cjkWord.index = cjkStart;
-			cjkWord.length = pos - cjkStart;
+			cjkWord.index = charStart;
+			cjkWord.length = cjkLength;
 			cjkWord.x = word.x;
 			cjkWord.y = word.y;
 			words.push_back(cjkWord);
@@ -440,8 +457,14 @@ void WrappedText::AdjustLine(size_t &lineBegin, int &lineWidth, bool isEnd)
 	// paragraph is left aligned, not justified.
 	if(alignment == Alignment::JUSTIFIED && !isEnd && wordCount > 1)
 	{
-		for(int i = 0; i < wordCount; ++i)
-			words[lineBegin + i].x += extraSpace * i / (wordCount - 1);
+		// Keep natural glyph advances on CJK lines so characters keep their horizontal positions.
+		const bool hasCJK = any_of(words.begin() + lineBegin, words.end(), [this](const Word &word) {
+			size_t pos = word.index;
+			return IsCJK(Utf8::DecodeCodePoint(text, pos));
+		});
+		if(!hasCJK)
+			for(int i = 0; i < wordCount; ++i)
+				words[lineBegin + i].x += extraSpace * i / (wordCount - 1);
 	}
 	else if(alignment == Alignment::CENTER || alignment == Alignment::RIGHT)
 	{
