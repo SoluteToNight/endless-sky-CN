@@ -12,40 +12,40 @@
 # this program. If not, see <https://www.gnu.org/licenses/>.
 
 "display capacities"
-	"outfit space" "剩余装备空间："
+	"outfit space" "outfit space free:"
 		required
-	"weapon capacity" "    武器容量："
+	"weapon capacity" "    weapon capacity:"
 		required
-	"engine capacity" "    引擎容量："
+	"engine capacity" "    engine capacity:"
 		required
-	"gun ports" "剩余炮口："
+	"gun ports" "gun ports free:"
 		required
 	# A rare gun port type found on some massive ships:
-	"spinal mount" "剩余轴炮挂点："
+	"spinal mount" "spinal mounts free:"
 		optional
-	"turret mounts" "剩余炮塔挂点："
+	"turret mounts" "turret mounts free:"
 		required
 
 	# Avgi capacities:
-	"anchor point" "剩余锚定点："
+	"anchor point" "anchor points free:"
 		optional
-	"lasing power" "剩余激光功率："
+	"lasing power" "lasing power free:"
 		optional
-	"magnetic nozzle" "剩余磁喷管："
+	"magnetic nozzle" "magnetic nozzles free:"
 		optional
 
 	# Bunrodea capacities:
-	"reactor upgrades" "剩余反应堆升级位："
+	"reactor upgrades" "reactor upgrades free:"
 		optional
-	"relay upgrades" "剩余中继器升级位："
+	"relay upgrades" "relay upgrades free:"
 		optional
-	"nanite upgrades" "剩余纳米机械升级位："
+	"nanite upgrades" "nanite upgrades free:"
 		optional
-	"solar cell" "剩余太阳能电池位："
+	"solar cell" "solar cells free:"
 		optional
 
 	# Successor capacities:
-	"multimodal armor" "剩余多模态装甲位"
+	"multimodal armor" "multimodal armor free"
 		optional
-	"shield connection point" "剩余护盾连接位"
+	"shield connection point" "shield connections free"
 		optional

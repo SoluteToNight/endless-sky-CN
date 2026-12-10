@@ -21,6 +21,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "DialogPanel.h"
 #include "DistanceMap.h"
 #include "Endpoint.h"
+#include "text/DisplayLabel.h"
 #include "text/Format.h"
 #include "GameData.h"
 #include "Government.h"
@@ -1666,8 +1667,8 @@ Mission Mission::Instantiate(const PlayerInfo &player, const shared_ptr<Ship> &b
 		subs["<origin>"] = boardingShip->GivenName();
 	else if(player.GetSystem())
 		subs["<origin>"] = player.GetSystem()->DisplayName();
-	subs["<planet>"] = result.destination ? result.destination->DisplayName() : "";
-	subs["<system>"] = result.destination ? result.destination->GetSystem()->DisplayName() : "";
+	subs["<planet>"] = result.destination ? CjkDisplay::ObjectLabel("planet", result.destination->DisplayName()) : "";
+	subs["<system>"] = result.destination ? CjkDisplay::ObjectLabel("system", result.destination->GetSystem()->DisplayName()) : "";
 	subs["<destination>"] = subs["<planet>"] + " in the " + subs["<system>"] + " system";
 	subs["<date>"] = result.deadline.ToString();
 	subs["<day>"] = result.deadline.LongString();

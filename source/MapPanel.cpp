@@ -24,6 +24,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "text/DisplayText.h"
 #include "Fleet.h"
 #include "shader/FogShader.h"
+#include "text/DisplayLabel.h"
 #include "text/Font.h"
 #include "text/FontSet.h"
 #include "text/Format.h"
@@ -485,7 +486,7 @@ void MapPanel::DrawOrbits()
 				habitColor[6]);
 
 	// Draw the name of the selected planet.
-	const string &name = selectedPlanet ? selectedPlanet->DisplayName() : selectedSystem->DisplayName();
+	const string name = selectedPlanet ? CjkDisplay::ObjectLabel("planet", selectedPlanet->DisplayName()) : CjkDisplay::ObjectLabel("system", selectedSystem->DisplayName());
 	Point namePos(Screen::Right() - 190., Screen::Top() + 7.);
 	font.Draw({name, {180, Alignment::CENTER, Truncate::BACK}},
 		namePos, *GameData::Colors().Get("medium"));
@@ -580,7 +581,7 @@ void MapPanel::DrawKey() const
 		vector<pair<string, Color>> alreadyDisplayed;
 		for(const auto &government : distances | views::values)
 		{
-			const string &displayName = government->DisplayName();
+			const string displayName = CjkDisplay::ObjectLabel("government", government->DisplayName());
 			const Color &displayColor = government->GetColor();
 			auto foundIt = ranges::find(alreadyDisplayed, make_pair(displayName, displayColor));
 			if(foundIt != alreadyDisplayed.end())
@@ -1337,7 +1338,7 @@ void MapPanel::UpdateCache()
 
 		const bool canViewSystem = player.CanView(system);
 		nodes.emplace_back(system.Position(), color,
-			player.KnowsName(system, isSimplified) ? system.DisplayName() : "",
+			player.KnowsName(system, isSimplified) ? CjkDisplay::ObjectLabel("system", system.DisplayName()) : "",
 			(&system == &playerSystem || &system == selectedSystem) ? closeNameColor : farNameColor,
 			canViewSystem ? system.GetGovernment() : nullptr,
 			canViewSystem ? system.GetMapIcons() : unmappedSystem);

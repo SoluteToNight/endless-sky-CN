@@ -152,7 +152,7 @@ void ShipInfoDisplay::UpdateAttributes(const Ship &ship, const PlayerInfo &playe
 	attributeHeaderValues.clear();
 
 	attributeHeaderLabels.emplace_back("model:");
-	attributeHeaderValues.emplace_back(ship.DisplayModelName());
+	attributeHeaderValues.emplace_back(CjkDisplay::ObjectLabel("ship", ship.DisplayModelName()));
 
 	attributesHeight = 20;
 
@@ -161,7 +161,7 @@ void ShipInfoDisplay::UpdateAttributes(const Ship &ship, const PlayerInfo &playe
 	{
 		attributeHeaderLabels.emplace_back("category:");
 		const string &category = ship.BaseAttributes().Category();
-		attributeHeaderValues.emplace_back(category.empty() ? "???" : category);
+		attributeHeaderValues.emplace_back(category.empty() ? "???" : CjkDisplay::Label(category));
 		attributesHeight += 20;
 	}
 
@@ -488,7 +488,7 @@ void ShipInfoDisplay::UpdateAttributes(const Ship &ship, const PlayerInfo &playe
 			heatTable.emplace_back(Format::Number(60. * attributes.Get("afterburner heat")));
 		}
 		attributesHeight += 20;
-		tableLabels.emplace_back("turning:");
+		tableLabels.emplace_back("turning energy:");
 		energyTable.emplace_back(Format::Number(-60. * attributes.Get("turning energy")));
 		heatTable.emplace_back(Format::Number(60. * attributes.Get("turning heat")));
 	}
@@ -585,7 +585,7 @@ void ShipInfoDisplay::UpdateOutfits(const Ship &ship, const PlayerInfo &player, 
 	map<string, map<string, int>> listing;
 	for(const auto &[outfit, count] : ship.Outfits())
 		if(outfit->IsDefined() && !outfit->Category().empty() && !outfit->DisplayName().empty())
-			listing[outfit->Category()][outfit->DisplayName()] += count;
+			listing[outfit->Category()][CjkDisplay::ObjectLabel("outfit", outfit->DisplayName())] += count;
 
 	// Display outfit categories in the same order that they're listed in the outfitter.
 	bool isFirst = true;
