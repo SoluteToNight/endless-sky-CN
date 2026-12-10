@@ -21,6 +21,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "DialogPanel.h"
 #include "text/DisplayText.h"
 #include "shader/FillShader.h"
+#include "text/DisplayLabel.h"
 #include "text/Font.h"
 #include "text/FontSet.h"
 #include "text/Format.h"
@@ -135,7 +136,7 @@ double ShipyardPanel::DrawDetails(const Point &center)
 	if(selectedShip)
 	{
 		shipInfo.Update(*selectedShip, player, hasFleetCapacity, collapsed.contains(DESCRIPTION), true);
-		selectedItem = selectedShip->DisplayModelName();
+		selectedItem = CjkDisplay::ObjectLabel("ship", selectedShip->DisplayModelName());
 
 		const Point spriteCenter(center.X(), center.Y() + 20 + TileSize() / 2);
 		const Point startPoint(center.X() - INFOBAR_WIDTH / 2 + 20, center.Y() + 20 + TileSize());

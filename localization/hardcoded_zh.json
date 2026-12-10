@@ -30,16 +30,6 @@
     },
     {
       "file": "source/OutfitInfoDisplay.cpp",
-      "line": "\t\tstatic const string PER_SECOND = \" / second:\";",
-      "zh": "\t\tstatic const string PER_SECOND = \" / 秒:\";"
-    },
-    {
-      "file": "source/OutfitInfoDisplay.cpp",
-      "line": "\t\tstatic const string PER_SHOT = \" / shot:\";",
-      "zh": "\t\tstatic const string PER_SHOT = \" / 发:\";"
-    },
-    {
-      "file": "source/OutfitInfoDisplay.cpp",
       "line": "\trequirementValues.push_back(buyValue ? Format::AbbreviatedNumber(buyValue) : \"free\");",
       "zh": "\trequirementValues.push_back(buyValue ? Format::AbbreviatedNumber(buyValue) : \"免费\");"
     },
@@ -954,12 +944,12 @@
     {
       "file": "source/MapDetailPanel.cpp",
       "line": "\t\tselectedSystem->DisplayName() : \"Unexplored System\";",
-      "zh": "\t\tselectedSystem->DisplayName() : \"未探索星系\";"
+      "zh": "\t\tCjkDisplay::ObjectLabel(\"system\", selectedSystem->DisplayName()) : \"未探索星系\";"
     },
     {
       "file": "source/MapDetailPanel.cpp",
       "line": "\tstring gov = canView ? selectedSystem->GetGovernment()->DisplayName() : \"Unknown Government\";",
-      "zh": "\tstring gov = canView ? selectedSystem->GetGovernment()->DisplayName() : \"未知政府\";"
+      "zh": "\tstring gov = canView ? CjkDisplay::ObjectLabel(\"government\", selectedSystem->GetGovernment()->DisplayName()) : \"未知政府\";"
     },
     {
       "file": "source/MapDetailPanel.cpp",
@@ -1751,7 +1741,7 @@
     {
       "file": "source/MapPanel.cpp",
       "line": "\t\ttext = \"Selected system: \" + selectedSystem->DisplayName();",
-      "zh": "\t\ttext = \"选中星系：\" + selectedSystem->DisplayName();"
+      "zh": "\t\ttext = \"选中星系：\" + CjkDisplay::ObjectLabel(\"system\", selectedSystem->DisplayName());"
     },
     {
       "file": "source/MapPanel.cpp",
@@ -2520,21 +2510,6 @@
       "zh": "\t\t\tout << \"你必须出售 \" << Format::CargoString(cargoToSell, \"普通货物\")"
     },
     {
-      "file": "source/ShipInfoDisplay.cpp",
-      "line": "\t\tout << \"cost (\" << (100 * depreciated) / fullCost << \"%):\";",
-      "zh": "\t\tout << \"成本（\" << (100 * depreciated) / fullCost << \"%):\";"
-    },
-    {
-      "file": "source/OutfitInfoDisplay.cpp",
-      "line": "\t\tout << \"cost (\" << (100 * buyValue) / cost << \"%):\";",
-      "zh": "\t\tout << \"成本（\" << (100 * buyValue) / cost << \"%):\";"
-    },
-    {
-      "file": "source/OutfitInfoDisplay.cpp",
-      "line": "\t\t\tout << \"sells for (\" << (100 * sellValue) / cost << \"%):\";",
-      "zh": "\t\t\tout << \"售价（\" << (100 * sellValue) / cost << \"%):\";"
-    },
-    {
       "file": "source/OutfitInfoDisplay.cpp",
       "line": "\t\tattributeValues.emplace_back(\"continuous (\" + Format::Number(value) + \"%)\");",
       "zh": "\t\tattributeValues.emplace_back(\"持续（\" + Format::Number(value) + \"%)\");"
@@ -2999,6 +2974,16 @@
       "line": "\t\t\tMessages::Add({who + \"unable to and no longer \" + description,",
       "zh": "\t\t\tMessages::Add({who + \"已无法继续\" + description,",
       "count": 1
+    },
+    {
+      "file": "source/Mission.cpp",
+      "line": "\tsubs[\"<destination>\"] = subs[\"<planet>\"] + \" in the \" + subs[\"<system>\"] + \" system\";",
+      "zh": "\tsubs[\"<destination>\"] = subs[\"<system>\"] + \"星系的\" + subs[\"<planet>\"];"
+    },
+    {
+      "file": "source/Mission.cpp",
+      "line": "\t\t\t\treturn planet->DisplayName() + \" in the \" + planet->GetSystem()->DisplayName() + \" system\";",
+      "zh": "\t\t\t\treturn CjkDisplay::ObjectLabel(\"system\", planet->GetSystem()->DisplayName()) + \"星系的\" + CjkDisplay::ObjectLabel(\"planet\", planet->DisplayName());"
     }
   ]
 }

@@ -18,6 +18,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "Color.h"
 #include "text/DisplayText.h"
 #include "shader/FillShader.h"
+#include "text/DisplayLabel.h"
 #include "text/Font.h"
 #include "text/FontSet.h"
 #include "GameData.h"
@@ -54,6 +55,7 @@ MapPlanetCard::MapPlanetCard(const StellarObject &object, unsigned number, bool 
 	string systemGovernmentName = planet->GetSystem()->GetGovernment()->DisplayName();
 	if(governmentName != "Uninhabited" && governmentName != systemGovernmentName)
 		hasGovernments = true;
+	governmentName = CjkDisplay::ObjectLabel("government", governmentName);
 
 	if(!hasSpaceport)
 		reputationLabel = "No Spaceport";
@@ -201,7 +203,7 @@ bool MapPlanetCard::DrawIfFits(const Point &uiPoint)
 
 		// Draw the name of the planet.
 		if(FitsCategory(categories + hasGovernments))
-			font.Draw({ planetName, alignLeft }, uiPoint + Point(0, textStart), isSelected ? medium : dim);
+			font.Draw({ CjkDisplay::ObjectLabel("planet", planetName), alignLeft }, uiPoint + Point(0, textStart), isSelected ? medium : dim);
 
 		// Draw the government name, reputation, shipyard, outfitter and visited.
 		const double margin = mapInterface->GetValue("text margin");
