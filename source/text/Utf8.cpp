@@ -99,42 +99,30 @@ namespace Utf8 {
 
 
 	// Determines the number of bytes used by the unicode code point in utf8.
-	int CodePointBytes(const char *str)
+	int CodePointBytes(string_view str)
 	{
-		// end - 00000000
-		if(!str || !*str)
+		const unsigned char first = str.front();
+		if(!first)
 			return 0;
-
-		// 1 byte - 0xxxxxxx
-		if((*str & 0x80) == 0)
+		if((first & 0x80) == 0)
 			return 1;
 
-		// invalid - 10?????? or 11?????? invalid
-		if((*str & 0x40) == 0 || (*(str + 1) & 0xc0) != 0x80)
+		int bytes;
+		if((first & 0xe0) == 0xc0)
+			bytes = 2;
+		else if((first & 0xf0) == 0xe0)
+			bytes = 3;
+		else if((first & 0xf8) == 0xf0)
+			bytes = 4;
+		else
 			return -1;
 
-		// 2 bytes - 110xxxxx 10xxxxxx
-		if((*str & 0x20) == 0)
-			return 2;
-
-		// invalid - 111????? 10?????? invalid
-		if((*(str + 2) & 0xc0) != 0x80)
+		if(str.size() < static_cast<size_t>(bytes))
 			return -1;
-
-		// 3 bytes - 1110xxxx 10xxxxxx 10xxxxxx
-		if((*str & 0x10) == 0)
-			return 3;
-
-		// invalid - 1111???? 10?????? 10?????? invalid
-		if((*(str + 3) & 0xc0) != 0x80)
-			return -1;
-
-		// 4 bytes - 11110xxx 10xxxxxx 10xxxxxx 10xxxxxx
-		if((*str & 0x8) == 0)
-			return 4;
-
-		// not unicode - 11111??? 10?????? 10?????? 10??????
-		return -1;
+		for(int i = 1; i < bytes; ++i)
+			if((str[i] & 0xc0) != 0x80)
+				return -1;
+		return bytes;
 	}
 
 
@@ -150,7 +138,7 @@ namespace Utf8 {
 		}
 
 		// invalid (-1) or end (0)
-		int bytes = CodePointBytes(str.data() + pos);
+		int bytes = CodePointBytes(str.substr(pos));
 		if(bytes < 1)
 		{
 			++pos;
