@@ -125,7 +125,17 @@ $out = './releases/rebuild-continuous-' + [guid]::NewGuid().ToString('N')
 
 ### 5.3 Android 稳定版复建（本地，不推送）
 
-Android 提交内的 `android/app/release-baseline.json` 锁定移动上游和桌面汉化输入。APK 复用同版 Remis 数据及 UI，触控、手柄和存档界面仍沿用 Android 布局。
+Android 提交里的 `android/app/release-baseline.json` 决定构建输入。格式 2 锁定移动上游 SHA、共用核心 SHA、游戏数据上游 SHA 和 Remis 快照 ID。脚本核对移动上游和共用核心的 Git 祖先关系、显式锁定的共用文件、Android 提交里的 UI 与注入映射，以及快照回执。Android 独立构建直接从 Android 提交取得汉化输入。
+
+```powershell
+$mobileCommit = (git -C ../endless-mobile rev-parse cjk-android).Trim()
+$out = './releases/rebuild-android-' + [guid]::NewGuid().ToString('N')
+./scripts/release.ps1 -AndroidRepo ../endless-mobile -AndroidCommit $mobileCommit -ReleaseTag v0.11.4-cn.1 -VersionLabel v0.11.4-r1 -OutputRoot $out -SkipBuild
+```
+
+格式 2 配套发行可同时指定桌面和 Android 提交。两端必须采用相同的数据上游、Remis 快照和 UI 覆盖，各自的程序与编译期注入来自自己的锁定提交。独立 Android 构建把 APK、数据包和源码补丁写到本地，补发到已有 Release 按第 5.4 节核对。
+
+以下命令用于格式 1 的历史 Android 提交 `48c00ebed`，这类快照仍按原桌面 SHA 重建：
 
 ```powershell
 $mobileCommit = '48c00ebedf773ce6e7af955e736df02f161f6a60'

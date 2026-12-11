@@ -32,7 +32,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from build_android_release import build_android, build_tools, load_baseline, signing_config
+from build_android_release import build_android, build_tools, load_baseline, signing_config, verify_baseline_inputs
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 REPO_ROOT = SCRIPT_DIR.parent
@@ -78,9 +78,9 @@ def git_rev_parse(repo: Path, ref: str) -> str:
     return proc.stdout.strip()
 
 
-def read_git_file(commit: str, path: str) -> bytes:
+def read_git_file(commit: str, path: str, repo: Path = REPO_ROOT) -> bytes:
     result = subprocess.run(
-        ["git", "-C", str(REPO_ROOT), "show", f"{commit}:{path}"],
+        ["git", "-C", str(repo), "show", f"{commit}:{path}"],
         capture_output=True, check=False,
     )
     if result.returncode != 0:
@@ -88,9 +88,9 @@ def read_git_file(commit: str, path: str) -> bytes:
     return result.stdout
 
 
-def prepare_ui_inputs(commit: str, destination: Path) -> None:
+def prepare_ui_inputs(commit: str, destination: Path, repo: Path = REPO_ROOT) -> None:
     tree = subprocess.check_output(
-        ["git", "-C", str(REPO_ROOT), "ls-tree", "-rz", "--name-only", commit, "--", "localization/zh_ui"],
+        ["git", "-C", str(repo), "ls-tree", "-rz", "--name-only", commit, "--", "localization/zh_ui"],
     )
     files = [name for name in tree.decode("utf-8").split("\0") if name.endswith(".txt")]
     if not files:
@@ -99,20 +99,20 @@ def prepare_ui_inputs(commit: str, destination: Path) -> None:
     for name in files:
         if Path(name).parent.as_posix() != "localization/zh_ui":
             raise SystemExit(f"UI 译文必须位于 localization/zh_ui 顶层：{name}")
-        (destination / Path(name).name).write_bytes(read_git_file(commit, name))
+        (destination / Path(name).name).write_bytes(read_git_file(commit, name, repo))
 
 
-def verify_localization_inputs(commit: str, locked: dict[str, Any]) -> None:
+def verify_localization_inputs(commit: str, locked: dict[str, Any], repo: Path = REPO_ROOT) -> None:
     hashes = locked["sha256"]
     ui_names = subprocess.check_output(
-        ["git", "-C", str(REPO_ROOT), "ls-tree", "-rz", "--name-only", commit, "--", "localization/zh_ui"],
+        ["git", "-C", str(repo), "ls-tree", "-rz", "--name-only", commit, "--", "localization/zh_ui"],
     ).decode("utf-8").split("\0")
     required = {name for name in ui_names if name.endswith(".txt")}
     required.update(("localization/hardcoded_zh.json", "scripts/inject_hardcoded.py"))
     if set(hashes) != required:
         raise SystemExit("汉化基线的文件清单与实际提交不一致")
     for path, expected in hashes.items():
-        if hashlib.sha256(read_git_file(commit, path)).hexdigest() != expected:
+        if hashlib.sha256(read_git_file(commit, path, repo)).hexdigest() != expected:
             raise SystemExit(f"汉化基线的 SHA-256 与实际提交不一致：{path}")
 
 
@@ -456,8 +456,8 @@ def publish_github_release(
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Endless Sky 简体中文版一键发布流水线")
-    parser.add_argument("--build-ref", required=True, help="用于编译 CJK 引擎的 Git 分支/Tag/Commit（如 feature/cjk-localization 或 release/v0.11.4-cn）")
-    parser.add_argument("--upstream-ref", required=True, help="用于 Remis 精确导出译文的上游 Git Tag/Commit（如 v0.11.4 或 master）")
+    parser.add_argument("--build-ref", help="桌面构建使用的 Git 分支、Tag 或提交，独立 Android 构建可省略")
+    parser.add_argument("--upstream-ref", help="Remis 源数据的上游 Git Tag 或提交，独立 Android 构建默认读取基线")
     parser.add_argument("--release-tag", required=True, help="发布 Tag 名称（如 v0.11.4-cn 或 continuous-cn）")
     parser.add_argument("--version-label", required=True, help="制品文件名版本标识（如 v0.11.4 或 continuous）")
     parser.add_argument("--remis-url", default=DEFAULT_REMIS_URL, help=f"Remis 后端地址（默认 {DEFAULT_REMIS_URL}）")
@@ -495,26 +495,61 @@ def main() -> None:
     if args.android_commit and (not stable_tag or args.mapping or args.zh_ui_dir):
         parser.error("Android 制品仅随版本 tag 构建，并使用该 tag 锁定的汉化输入")
 
-    build_sha = git_rev_parse(REPO_ROOT, args.build_ref)
-    upstream_sha = git_rev_parse(REPO_ROOT, args.upstream_ref)
-    locked = json.loads(read_git_file(build_sha, "localization/baseline.json"))
     required_base = stable_tag.group(1) if stable_tag else "continuous"
+    android_baseline = None
+    if args.android_commit:
+        args.android_repo = args.android_repo.resolve()
+        android_baseline = load_baseline(args.android_repo, args.android_commit)
+
+    android_only = args.skip_build and not args.build_ref and android_baseline is not None
+    input_repo = REPO_ROOT
+    if android_only:
+        if android_baseline.get("schema_version", 1) != 2:
+            parser.error("旧 Android 基线需指定 --build-ref 和 --upstream-ref")
+        if args.publish or args.include_plugin:
+            parser.error("独立 Android 构建输出本机制品；自动上传和插件打包使用桌面版本发布入口")
+        input_repo = args.android_repo
+        build_sha = args.android_commit
+        upstream_sha = android_baseline["upstream_sha"]
+        if args.upstream_ref and args.upstream_ref not in (android_baseline["upstream_ref"], upstream_sha):
+            parser.error("--upstream-ref 与 Android 基线锁定的游戏上游不同")
+        args.upstream_ref = android_baseline["upstream_ref"]
+        args.build_ref = build_sha
+    else:
+        if not args.build_ref or not args.upstream_ref:
+            parser.error("桌面发布必须同时指定 --build-ref 和 --upstream-ref")
+        build_sha = git_rev_parse(REPO_ROOT, args.build_ref)
+        upstream_sha = git_rev_parse(REPO_ROOT, args.upstream_ref)
+
+    locked = json.loads(read_git_file(build_sha, "localization/baseline.json", input_repo))
     if locked["upstream_ref"] != required_base:
         raise SystemExit(f"发布名要求基线 {required_base}，汉化提交基线为 {locked['upstream_ref']}")
     if locked["upstream_commit"] != upstream_sha:
         raise SystemExit(f"汉化基线要求上游 {locked['upstream_commit']}，实际指定了 {upstream_sha}")
-    verify_localization_inputs(build_sha, locked)
-    android_baseline = None
-    if args.android_commit:
-        args.android_repo = args.android_repo.resolve()
-        android_baseline = load_baseline(args.android_repo, args.android_commit, required_base, upstream_sha, build_sha)
+    verify_localization_inputs(build_sha, locked, input_repo)
+    if android_baseline is not None:
+        args.snapshot_id = verify_baseline_inputs(
+            args.android_repo, args.android_commit, android_baseline, required_base, upstream_sha,
+            None if android_only else build_sha, args.snapshot_id,
+        )
+        if not android_only and android_baseline.get("schema_version") == 2:
+            mobile_inputs = json.loads(read_git_file(
+                args.android_commit, "localization/baseline.json", args.android_repo,
+            ))
+            verify_localization_inputs(args.android_commit, mobile_inputs, args.android_repo)
+            desktop_ui = {name: digest for name, digest in locked["sha256"].items()
+                          if name.startswith("localization/zh_ui/")}
+            mobile_ui = {name: digest for name, digest in mobile_inputs["sha256"].items()
+                         if name.startswith("localization/zh_ui/")}
+            if desktop_ui != mobile_ui:
+                raise SystemExit("配套发行要求两端共用 UI 覆盖；Android 可使用独立构建入口")
         android_signing = signing_config(args.publish)
         android_tools = build_tools()
     if args.publish and (args.mapping or args.zh_ui_dir):
         raise SystemExit("正式发布只允许使用汉化提交内锁定的 UI 和注入映射")
-    injector = read_git_file(build_sha, "scripts/inject_hardcoded.py")
+    injector = read_git_file(build_sha, "scripts/inject_hardcoded.py", input_repo)
     mapping = Path(args.mapping).read_bytes() if args.mapping else read_git_file(
-        build_sha, "localization/hardcoded_zh.json"
+        build_sha, "localization/hardcoded_zh.json", input_repo
     )
     log(f"Build Ref: {args.build_ref} -> {build_sha[:12]}")
     log(f"Upstream Ref: {args.upstream_ref} -> {upstream_sha[:12]}")
@@ -535,7 +570,7 @@ def main() -> None:
         f"{args.remis_url.rstrip('/')}/api/agent/endless-sky/package-release",
         payload={
             "project_id": args.project_id,
-            "git_repo_path": str(REPO_ROOT),
+            "git_repo_path": str(input_repo),
             "release_tag": upstream_sha,
             "expected_commit_sha": upstream_sha,
             "output_dir": str(export_dir),
@@ -549,6 +584,8 @@ def main() -> None:
     )
     if remis_manifest["commit_sha"] != upstream_sha or not remis_manifest.get("snapshot_id"):
         raise SystemExit("Remis 返回的快照与请求的上游提交不一致")
+    if args.snapshot_id and remis_manifest["snapshot_id"] != args.snapshot_id:
+        raise SystemExit("Remis 返回的快照与锁定快照 ID 不一致")
     log(
         f"Remis 导出完成: {remis_manifest['files_packaged']} 文件, "
         f"覆盖率 {remis_manifest['coverage_pct']}% "
@@ -586,7 +623,7 @@ def main() -> None:
             zh_ui_src = Path(args.zh_ui_dir).resolve()
         else:
             zh_ui_src = out_dir / "inputs" / "zh_ui"
-            prepare_ui_inputs(build_sha, zh_ui_src)
+            prepare_ui_inputs(build_sha, zh_ui_src, input_repo)
         if not zh_ui_src.is_dir():
             raise SystemExit(f"UI 译文目录不存在：{zh_ui_src}")
         ui_hashes = {p.name: sha256_file(p) for p in sorted(zh_ui_src.glob("*.txt"))}

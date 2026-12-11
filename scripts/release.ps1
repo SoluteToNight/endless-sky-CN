@@ -1,9 +1,6 @@
 ﻿param(
-	[Parameter(Mandatory = $true)]
-	[string]$BuildRef,
-
-	[Parameter(Mandatory = $true)]
-	[string]$UpstreamRef,
+	[string]$BuildRef = "",
+	[string]$UpstreamRef = "",
 
 	[Parameter(Mandatory = $true)]
 	[string]$ReleaseTag,
@@ -70,13 +67,13 @@ function Resolve-Python {
 $pythonPath = Resolve-Python
 $pyArgs = @(
 	(Join-Path $PSScriptRoot "build_release.py"),
-	"--build-ref", $BuildRef,
-	"--upstream-ref", $UpstreamRef,
 	"--release-tag", $ReleaseTag,
 	"--version-label", $VersionLabel,
 	"--remis-url", $RemisUrl,
 	"--project-id", $ProjectId
 )
+if ($BuildRef) { $pyArgs += @("--build-ref", $BuildRef) }
+if ($UpstreamRef) { $pyArgs += @("--upstream-ref", $UpstreamRef) }
 if ($Mapping) { $pyArgs += @("--mapping", $Mapping) }
 if ($SnapshotId) { $pyArgs += @("--snapshot-id", $SnapshotId) }
 if ($OutputRoot) { $pyArgs += @("--output-root", $OutputRoot) }

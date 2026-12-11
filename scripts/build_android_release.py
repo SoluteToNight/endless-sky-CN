@@ -1,4 +1,4 @@
-"""Build the mobile port using the same frozen inputs as the desktop release."""
+"""Build the mobile port from its locked source and translation inputs."""
 
 from __future__ import annotations
 
@@ -18,26 +18,62 @@ PACKAGE = "com.github.thewierdnut.endless_mobile.zh"
 MOBILE_REPO_URL = "https://github.com/thewierdnut/endless-mobile"
 ABIS = ("arm64-v8a", "armeabi-v7a")
 SIGNING_VARS = ("ES_ANDROID_KEYSTORE", "ES_ANDROID_KEY_ALIAS", "ES_ANDROID_STORE_PASS", "ES_ANDROID_KEY_PASS")
+CORE_PATHS = (
+    "source/text/Utf8.cpp", "source/text/Utf8.h",
+    "source/text/TextureAtlas.cpp", "source/text/TextureAtlas.h",
+    "source/text/GlyphCache.h", "source/text/DisplayLabel.h",
+    "shaders/font.vert", "data/Ubuntu-Regular.ttf", "data/SourceHanSansCN-Regular.otf",
+)
 
 
 def git(repo: Path, *args: str) -> bytes:
     return subprocess.check_output(["git", "-C", str(repo), *args])
 
 
-def load_baseline(repo: Path, commit: str, upstream_ref: str, upstream_sha: str, desktop_sha: str) -> dict:
+def load_baseline(repo: Path, commit: str) -> dict:
     if not re.fullmatch(r"[0-9a-f]{40}", commit):
         raise SystemExit("--android-commit 必须是 Android 汉化源码的完整 Git SHA")
     baseline = json.loads(git(repo, "show", f"{commit}:android/app/release-baseline.json"))
+    schema = baseline.get("schema_version", 1)
+    if schema not in (1, 2):
+        raise SystemExit("不支持此 Android 发布基线格式")
+    fields = ("mobile_sha", "desktop_sha") if schema == 1 else ("mobile_sha", "core_sha")
+    for field in (*fields, "upstream_sha"):
+        if not re.fullmatch(r"[0-9a-f]{40}", baseline.get(field, "")):
+            raise SystemExit(f"Android 发布基线的 {field} 必须是完整 Git SHA")
+    if schema == 2 and not re.fullmatch(r"[0-9a-f]{64}", baseline.get("remis_snapshot_id", "")):
+        raise SystemExit("Android 发布基线必须锁定完整的 Remis 快照 ID")
+    for field in fields:
+        if subprocess.run(
+            ["git", "-C", str(repo), "merge-base", "--is-ancestor", baseline[field], commit], check=False
+        ).returncode:
+            raise SystemExit(f"Android 提交没有包含基线锁定的 {field}")
+    return baseline
+
+
+def verify_baseline_inputs(
+    repo: Path, commit: str, baseline: dict, upstream_ref: str, upstream_sha: str,
+    desktop_sha: str | None, snapshot_id: str | None,
+) -> str | None:
+    if baseline.get("schema_version", 1) == 2:
+        if (baseline["upstream_ref"], baseline["upstream_sha"]) != (upstream_ref, upstream_sha):
+            raise SystemExit("Android 发布锁定的游戏上游与本次发布不同")
+        locked_snapshot = baseline["remis_snapshot_id"]
+        if snapshot_id is not None and snapshot_id != locked_snapshot:
+            raise SystemExit("Android 发布锁定的 Remis 快照与本次发布不同")
+        for path in CORE_PATHS:
+            if git(repo, "show", f"{commit}:{path}") != git(repo, "show", f"{baseline['core_sha']}:{path}"):
+                raise SystemExit(f"Android 的 {path} 与锁定的共用核心提交不同")
+        return locked_snapshot
+
     if (baseline["upstream_ref"], baseline["upstream_sha"], baseline["desktop_sha"]) != (
         upstream_ref, upstream_sha, desktop_sha
     ):
         raise SystemExit("Android 源码锁定的上游和桌面汉化输入与本次发布不同")
-    for parent in (baseline["mobile_sha"], desktop_sha):
-        subprocess.run(["git", "-C", str(repo), "merge-base", "--is-ancestor", parent, commit], check=True)
     for path in ("localization/hardcoded_zh.json", "scripts/inject_hardcoded.py"):
         if git(repo, "show", f"{commit}:{path}") != git(repo, "show", f"{desktop_sha}:{path}"):
             raise SystemExit(f"Android 的 {path} 与锁定的桌面提交不同")
-    return baseline
+    return snapshot_id
 
 
 def signing_config(publish: bool) -> tuple[Path, str] | None:
