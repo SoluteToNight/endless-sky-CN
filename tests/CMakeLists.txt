@@ -52,6 +52,7 @@ target_sources(EndlessSkyTests PRIVATE
 	unit/src/text/test_format.cpp
 	unit/src/text/test_layout.cpp
 	unit/src/text/test_truncate.cpp
+	unit/src/text/test_utf8.cpp
 )
 
 list(APPEND INTEGRATION_TESTS
