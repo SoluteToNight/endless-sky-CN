@@ -53,7 +53,7 @@ feature/cjk-localization   ← 滚动汉化主线（持续向前维护，定期�
 
 | # | 文件名 | 类型 | 内部结构与说明 |
 |---|---|---|---|
-| 1 | `EndlessSky-<ver>-zh-CN-data.zip` | 独立译文覆盖包 | 根目录含 `data/`（Remis 导出的对齐译文 + 该版本 `localization/zh_ui/*` 覆盖到 `data/_ui/`）与 `release_package_manifest.json`。适用于已有 CJK 引擎的玩家直接覆盖游戏 `data/` 目录。 |
+| 1 | `EndlessSky-<ver>-zh-CN-data.zip` | 独立译文覆盖包 | 根目录含 `data/`（Remis 导出的对齐译文 + 该版本 `localization/zh_ui/*` 覆盖到 `data/_ui/`）与 `release_package_manifest.json`。仅供对应 CJK 构建且上游完整 SHA 一致的安装覆盖 `data/`；不确定时在新目录安装完整版。 |
 | 2 | `EndlessSky-<ver>-zh-CN-win64-hardcoded.zip` | 硬编码注入版便携包 | CJK 引擎 + `inject_hardcoded.py` 注入后的 `Endless Sky.exe` + 完整中文 `data/`（含 `_ui` 与字体）+ DLL + 完整游戏资源。 |
 | 3 | `EndlessSky-<ver>-zh-CN-win64-hardcoded-setup.exe` | 硬编码注入版安装程序 | 与 #2 完全一致内容的 NSIS 安装程序（CPack 生成）。 |
 | 4 | `EndlessSky-<ver>-zh-CN-win64-clean.zip` | 无硬编码注入版便携包 | 纯净英文 C++ 源码编译的 CJK 引擎 + 完整中文 `data/`（含 `_ui` 与字体）+ DLL + 完整游戏资源。 |
@@ -75,7 +75,7 @@ feature/cjk-localization   ← 滚动汉化主线（持续向前维护，定期�
 
 ### 4.1 流水线阶段
 1. **环境预检**：校验 Git 仓库、Remis 服务（`GET /api/agent/preflight`）、`cmake`/`ninja`/`cpack`/`makensis`/`x86_64-w64-mingw32-g++`。
-2. **Remis 译文导出**：从 `--upstream-ref` 解析完整 SHA，与 `--build-ref` 的汉化清单交叉核对，再将 SHA 传给 Remis。导出保存目标原文和译文的快照 ID、两个 ZIP 和分层命中统计。使用 `-SnapshotId` 可重建同一输入，`-OutputRoot` 指向独立复建目录。Remis 覆盖率仅统计 UI 覆盖前、可提取的源条目。
+2. **Remis 译文导出**：从 `--upstream-ref` 解析完整 SHA，与 `--build-ref` 的汉化清单交叉核对，再将 SHA 传给 Remis。导出保存目标原文和译文的快照 ID、两个 ZIP 和分层命中统计。传入 `-SnapshotId` 复建时，Remis 返回的快照 ID 必须与请求完全一致，否则停止。用 `-OutputRoot` 指向独立复建目录。Remis 覆盖率仅统计 UI 覆盖前、可提取的源条目。
 3. **UI 译文叠加与独立译文包构建**：
    - 将目标 `--build-ref` 中的 `localization/zh_ui/*.txt` 覆盖到导出树的 `_ui/`；
    - 打包 `EndlessSky-<ver>-zh-CN-data.zip`（如显式传入 `--include-plugin` 才额外生成实验性插件包）。

@@ -2,7 +2,7 @@
 
 本页管源码同步和本地开发回归。正式包、版本 Tag、Remis 锁定快照和 GitHub Release 由 [RELEASE_SPEC.md](RELEASE_SPEC.md) 管理。
 
-> **现有 `scripts/sync-upstream.ps1` 不是本地检查命令。** 无参数运行且 rebase 成功时会进入 `Finish-Sync`；`-Finish` 也会在构建验证后向 `origin` 原子推送 `master` 和 `feature/cjk-localization`，并对后者使用 `--force-with-lease`。当前脚本没有 `-NoPush`。只做本地同步时不要运行它；执行会推送的流程之前，单独确认目标和改动。
+> **`scripts/sync-upstream.ps1` 和 `-Finish` 只同步及验证本地分支。** 编译时临时注入中文，结束后恢复源码。不安装、不叠加旧数据包，也不推送远端；正式构建及发布另走发布规范。
 
 ## 1. 分支与同步边界
 
@@ -30,13 +30,13 @@ git switch feature/cjk-localization
 git rebase master
 ```
 
-每一步成功后再继续。上游修改接口时按语义适配，不整文件套用 ours/theirs；若删除汉化依赖或发生无法判断的冲突，停在 rebase 现场。处理后使用 `git rebase --continue`；以上本地流程不运行 `-Finish`。
+每一步成功后再继续。上游修改接口时按语义适配，不整文件套用 ours/theirs；若删除汉化依赖或发生无法判断的冲突，停在 rebase 现场。处理后使用 `git rebase --continue`；手动执行以上全部步骤不需要 `-Finish`；若是脚本因冲突退出且留下同步状态，则在完成 rebase 后运行 `./scripts/sync-upstream.ps1 -Finish`，仅完成本地验证。
 
-## 3. 本地回归和旧脚本限制
+## 3. 本地回归
 
 - 先运行 `python scripts/inject_hardcoded.py --check` 核对映射；显示只翻译展示层，保留查找键和存档键。核对 UTF-8 字符边界、CJK 断行、字形着色器、字体回退和纹理图集。
 - 使用仓库 MinGW 配置在本地构建环境中做编译和运行回归。需要注入译文时用隔离工作树，编译失败也须确认注入已还原；不能在源码差异里留下临时中文注入。
-- 旧脚本会在 `install/mingw/` 装配当前 `localization/zh_ui/`，且若文件存在，还会叠加 `releases/version-managed/continuous-cn/EndlessSky-continuous-zh-CN-data.zip`；**不核对该旧 ZIP 与当前提交是否对版，缺失时跳过主数据叠加**。因此同步成功只代表编译、安装验证和推送步骤成功，不证明译文对版或发布资产已验收。不要直接分发这棵安装树。
+- 同步脚本仅用严格注入后编译来检查改动，不更新 `install/mingw/`，也不碰缓存的旧滚动数据包。同步成功不代表构建了可分发版本。
 - 正式验证从发布规范选定 Tag / SHA / Remis 快照重新出独立产物，检查清单和 SHA-256，再试实际包。同步不上传 GitHub Release，也不替代版本发布。
 
 ## 4. 提交前核对

@@ -138,6 +138,16 @@ def http_json(url: str, payload: dict[str, Any] | None = None, timeout: int = 30
         ) from exc
 
 
+def verify_remis_snapshot(manifest: object, upstream_sha: str, requested_id: str | None) -> None:
+    if not isinstance(manifest, dict) or manifest.get("commit_sha") != upstream_sha:
+        raise SystemExit("Remis 返回的清单无效或上游提交不匹配")
+    actual_id = manifest.get("snapshot_id")
+    if not isinstance(actual_id, str) or not actual_id.strip():
+        raise SystemExit("Remis 未返回有效的快照 ID")
+    if requested_id is not None and actual_id != requested_id:
+        raise SystemExit("Remis 返回的快照 ID 与请求的 --snapshot-id 不一致")
+
+
 def sha256_file(path: Path) -> str:
     digest = hashlib.sha256()
     with path.open("rb") as f:
@@ -387,7 +397,10 @@ def render_release_notes(manifest: dict[str, Any]) -> str:
             "- **Android**：`*-android-unsigned.apk` 需签名后才能安装。"
         )
     lines.extend([
-        "- **已有 CJK 引擎仅需更新译文**：下载 `*-zh-CN-data.zip` 直接覆盖游戏 `data/` 目录。",
+        "- **仅更新译文**：`*-zh-CN-data.zip` 仅限同一上游基线且匹配的 CJK 构建。"
+        "请核对包内 `release_package_manifest.json` 的 `commit_sha` 与已安装版本对应的 "
+        "`release-manifest.json` 的 `upstream_sha`，完整 SHA 必须一致。"
+        "若不同或无法确认，请在新目录安装完整版，不要覆盖旧目录。",
         "",
     ])
     return "\n".join(lines)
@@ -582,10 +595,7 @@ def main() -> None:
         },
         timeout=600,
     )
-    if remis_manifest["commit_sha"] != upstream_sha or not remis_manifest.get("snapshot_id"):
-        raise SystemExit("Remis 返回的快照与请求的上游提交不一致")
-    if args.snapshot_id and remis_manifest["snapshot_id"] != args.snapshot_id:
-        raise SystemExit("Remis 返回的快照与锁定快照 ID 不一致")
+    verify_remis_snapshot(remis_manifest, upstream_sha, args.snapshot_id)
     log(
         f"Remis 导出完成: {remis_manifest['files_packaged']} 文件, "
         f"覆盖率 {remis_manifest['coverage_pct']}% "
@@ -638,7 +648,7 @@ def main() -> None:
         ver = args.version_label
         data_zip = out_dir / f"EndlessSky-{ver}-zh-CN-data.zip"
         build_data_zip(export_dir, data_zip)
-        register_artifact(data_zip, "独立译文覆盖包（覆盖游戏 data/ 目录，含主数据与 _ui 汉化）")
+        register_artifact(data_zip, "独立译文覆盖包（含主数据与 _ui，仅限同一上游基线且匹配的 CJK 构建；不确定时请在新目录安装完整版）")
 
         if args.include_plugin:
             plugin_zip = out_dir / f"EndlessSky-{ver}-zh-CN-plugin.zip"

@@ -7,7 +7,6 @@ Set-StrictMode -Version Latest
 
 $repoRoot = Split-Path -Parent $PSScriptRoot
 $featureBranch = "feature/cjk-localization"
-$installDir = Join-Path $repoRoot "install/mingw"
 $originalLocation = Get-Location
 $injectionActive = $false
 
@@ -85,29 +84,6 @@ function Resolve-Python {
 	throw "找不到可用的 Python 解释器；请安装 Python 或修改 Resolve-Python 中的候选路径。"
 }
 
-function Overlay-ChineseData {
-	param([string]$TargetInstallDir)
-
-	$targetData = Join-Path $TargetInstallDir "data"
-	$dataZip = Join-Path $repoRoot "releases/version-managed/continuous-cn/EndlessSky-continuous-zh-CN-data.zip"
-	if (Test-Path -LiteralPath $dataZip) {
-		Write-Host "叠加 continuous-cn 汉化数据包: $dataZip" -ForegroundColor Yellow
-		& $script:pythonPath -c "import sys, zipfile; z=zipfile.ZipFile(sys.argv[1]); [z.extract(m, sys.argv[2]) for m in z.namelist() if m.startswith('data/') and not m.endswith('/')]" $dataZip $TargetInstallDir
-		Assert-LastExitCode "解压汉化数据包"
-	}
-
-	$zhUiDir = Join-Path $repoRoot "localization/zh_ui"
-	if (Test-Path -LiteralPath $zhUiDir) {
-		$targetUi = Join-Path $targetData "_ui"
-		New-Item -ItemType Directory -Force -Path $targetUi | Out-Null
-		$uiFiles = @(Get-ChildItem -LiteralPath $zhUiDir -Filter "*.txt" -File)
-		foreach ($f in $uiFiles) {
-			Copy-Item -LiteralPath $f.FullName -Destination (Join-Path $targetUi $f.Name) -Force
-		}
-		Write-Host "已叠加 $($uiFiles.Count) 个 _ui 汉化文件至 $targetUi" -ForegroundColor Green
-	}
-}
-
 function Invoke-BuildValidation {
 	$script:injectionActive = $true
 	$restoreFailed = $false
@@ -116,11 +92,6 @@ function Invoke-BuildValidation {
 		Assert-LastExitCode "注入中文"
 		& cmake --build build/mingw --config Release
 		Assert-LastExitCode "构建验证"
-		& cmake --install build/mingw --config Release
-		Assert-LastExitCode "安装资源"
-		Overlay-ChineseData $installDir
-		$installed = @(Get-ChildItem -LiteralPath $installDir -Recurse -File)
-		Write-Host "已生成可分发版本: $installDir ($($installed.Count) 个文件)" -ForegroundColor Green
 	}
 	finally {
 		if ($script:injectionActive) {
@@ -138,12 +109,12 @@ function Finish-Sync {
 	param([string]$StateFile)
 
 	if (-not (Test-Path -LiteralPath $StateFile)) {
-		throw "缺少同步状态，不能安全执行验证和推送。"
+		throw "缺少同步状态，不能安全执行验证。"
 	}
 	Assert-NoRebase
 	Assert-CleanTrackedTree
 	if ((& git branch --show-current) -ne $featureBranch) {
-		throw "验证和推送必须在 $featureBranch 分支执行。"
+		throw "验证必须在 $featureBranch 分支执行。"
 	}
 
 	$syncState = @(Get-Content -LiteralPath $StateFile)
@@ -151,23 +122,14 @@ function Finish-Sync {
 		throw "同步状态格式无效，请由 Agent 检查。"
 	}
 	$oldMaster = $syncState[0]
-	$expectedFeature = $syncState[1]
+	# Preserve the two-line state format for interrupted syncs; origin SHA is informational only.
 
 	Write-Host "构建验证汉化分支..." -ForegroundColor Yellow
 	Invoke-BuildValidation
 	Assert-CleanTrackedTree
 
-	Write-Host "原子推送 master 和 $featureBranch..." -ForegroundColor Yellow
-	& git push --atomic `
-		"--force-with-lease=refs/heads/${featureBranch}:$expectedFeature" `
-		origin `
-		master `
-		"+${featureBranch}:${featureBranch}"
-	Assert-LastExitCode "原子推送"
-
 	Remove-Item -LiteralPath $StateFile
-	Write-Host "=== 同步完成 ===" -ForegroundColor Green
-	Write-Host "可分发版本: $installDir"
+	Write-Host "=== 本地编译验证完成，未安装、未推送 ===" -ForegroundColor Green
 	Write-Host "上游更新摘要:"
 	& git log --oneline "$oldMaster..master"
 	Assert-LastExitCode "生成上游更新摘要"
