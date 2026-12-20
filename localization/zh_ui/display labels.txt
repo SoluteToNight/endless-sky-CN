@@ -1761,3 +1761,108 @@ tip "display label: % firing hull / shot:"
 
 tip "display label: % firing shields / shot:"
 	"% 开火护盾消耗 / 发:"
+
+# Main menu credits localization (standalone CJK source build).
+# Uses the "credits: " prefix so winmm Chinese.zip generation keeps its own
+# plugin-author attribution in panels/MenuPanel.json without conflict.
+
+tip "credits: Welcome to Endless Sky!"
+	"欢迎来到《无尽星空》！"
+
+tip "credits: version format"
+	"版本 <version> · 简中独立版"
+
+tip "credits: The player's manual and other"
+	"汉化：园丁号（SoluteToNight）"
+	"QQ交流群：619684526"
+
+tip "credits: resources are available at:"
+	"开源：https://github.com/"
+	"SoluteToNight/endless-sky-CN"
+
+tip "credits: https://endless-sky.github.io"
+	"免费开源严禁倒卖，欢迎加群反馈"
+
+tip "credits: This game is open source."
+	"本游戏为开源项目，版权归原作者"
+
+tip "credits: To report bugs, give feedback,"
+	"如需反馈原版问题、提出建议，"
+
+tip "credits: or contribute to story writing,"
+	"或参与剧情、美术与程序开发，"
+
+tip "credits: artwork, or programming, visit:"
+	"请访问官方开源主页与社区："
+
+tip "credits: - https://endless-sky.github.io"
+	"- endless-sky.github.io"
+
+tip "credits: - The game's Steam forums"
+	"- 游戏 Steam 讨论区"
+
+tip "credits: - Discord (invite: ZeuASSx)"
+	"- Discord (ZeuASSx)"
+
+tip "credits: Creator and Lead Programmer"
+	"创始人兼首席程序"
+
+tip "credits: Developers"
+	"核心开发团队"
+
+tip "credits: Major Programming"
+	"主要程序贡献"
+
+tip "credits: Storyline & Faction Authors"
+	"剧情与阵营作者"
+
+tip "credits: Editors & Proofreaders"
+	"文本编辑与校对"
+
+tip "credits: Artwork"
+	"美术设计"
+
+tip "credits: Photos from Wikimedia Commons"
+	"维基共享资源摄影素材"
+
+tip "credits: and other photographers"
+	"及其他摄影师作品"
+
+tip "credits: and from public domain sources"
+	"及公有领域素材"
+
+tip "credits: Sounds from public domain sources"
+	"公有领域音效素材"
+
+tip "credits: For a full list of attributions,"
+	"完整署名与版权清单，"
+
+tip `credits: see the "copyright" file.`
+	"请参阅 copyright 文件。"
+
+tip "credits: Beta Testers"
+	"测试人员"
+
+tip "credits: Thank you to all the following"
+	"衷心感谢以下所有在 GitHub"
+
+tip "credits: people on GitHub who have"
+	"为《无尽星空》作出贡献的"
+
+tip "credits: contributed to Endless Sky:"
+	"开源社区成员："
+
+tip "credits: Special thanks to MCOfficer for"
+	"特别鸣谢 MCOfficer 创建、"
+
+tip "credits: creating, managing, and hosting"
+	"维护并托管 ESLauncher、"
+
+tip "credits: the ESLauncher, nightly, &"
+	"每夜构建版及持续集成服务，"
+
+tip "credits: continuous builds that make so"
+	"让本项目众多开发工作"
+
+tip "credits: much of this work possible."
+	"得以顺利开展。"

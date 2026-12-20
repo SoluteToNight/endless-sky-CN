@@ -12,31 +12,31 @@
 
 ## 2. 本地同步
 
-先确认当前分支、已跟踪改动、rebase 状态及 `scripts/.injected_state.json`；发现注入状态先检查，不要带着注入文件 rebase 或提交。下载上游引用后先看本地与远端汉化分支是否分叉：
+在 PowerShell 7 的仓库根目录运行。先确认位于 `feature/cjk-localization`，已跟踪改动已处理，没有未完成的 rebase 或 `scripts/.injected_state.json`。正常更新只需：
 
 ```powershell
-git status --short --branch
-git fetch upstream --tags
-git fetch origin
-git log --left-right --oneline feature/cjk-localization...origin/feature/cjk-localization
+./scripts/sync-upstream.ps1
 ```
 
-仅当工作树无待保留的已跟踪改动、远端汉化提交已核对且需要同步时，再执行：
+脚本拉取两个远端，核对分叉，快进本地 `master`，再将汉化分支 rebase 到本次目标。若远端汉化分支有本地未包含的提交，先用 `git log --left-right --oneline feature/cjk-localization...origin/feature/cjk-localization` 核对，处理后重新运行上面的命令。不要强推或绕过检查。
+
+只有脚本已留下同步状态时才续跑：
+
+- **rebase 冲突**：按语义解决，`git add` 对应文件并执行 `git rebase --continue`，重复至结束。不要整文件套用 ours/theirs。
+- **基线未对齐**：核对上游改动、UI 键、译文及注入映射，再更新并提交 `localization/baseline.json` 和相关文件。`upstream_ref` 为 `continuous`，`upstream_commit` 为脚本给出的完整目标 SHA；变更输入的 SHA-256 按 Git blob 内容计算。不要只改版本号来跳过审查。
+- **编译失败**：先确认注入已还原，修复后保持工作树干净。若本地 `master` 在中途移动，先核实目标，不要直接删除状态。
 
 ```powershell
-git switch master
-git merge --ff-only upstream/master
-git switch feature/cjk-localization
-git rebase master
+./scripts/sync-upstream.ps1 -Finish
 ```
 
-每一步成功后再继续。上游修改接口时按语义适配，不整文件套用 ours/theirs；若删除汉化依赖或发生无法判断的冲突，停在 rebase 现场。处理后使用 `git rebase --continue`；手动执行以上全部步骤不需要 `-Finish`；若是脚本因冲突退出且留下同步状态，则在完成 rebase 后运行 `./scripts/sync-upstream.ps1 -Finish`，仅完成本地验证。
+续跑不再拉取或 rebase。首次和续跑均在构建前核对目标是否已进入当前分支、已提交的版本锁及输入哈希；失败不自动改锁，保留状态供重试。只有全部验证成功才清除状态。
 
 ## 3. 本地回归
 
 - 先运行 `python scripts/inject_hardcoded.py --check` 核对映射；显示只翻译展示层，保留查找键和存档键。核对 UTF-8 字符边界、CJK 断行、字形着色器、字体回退和纹理图集。
 - 使用仓库 MinGW 配置在本地构建环境中做编译和运行回归。需要注入译文时用隔离工作树，编译失败也须确认注入已还原；不能在源码差异里留下临时中文注入。
-- 同步脚本仅用严格注入后编译来检查改动，不更新 `install/mingw/`，也不碰缓存的旧滚动数据包。同步成功不代表构建了可分发版本。
+- 同步脚本核对基线后严格注入并编译，不更新 `install/mingw/`，也不碰缓存的旧滚动数据包。同步成功不代表构建了可分发版本。
 - 正式验证从发布规范选定 Tag / SHA / Remis 快照重新出独立产物，检查清单和 SHA-256，再试实际包。同步不上传 GitHub Release，也不替代版本发布。
 
 ## 4. 提交前核对

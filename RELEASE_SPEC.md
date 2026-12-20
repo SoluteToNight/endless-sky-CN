@@ -6,12 +6,18 @@
 
 ## 1. 架构原则与权威边界
 
+本项目长期并行维护**两条分发路径**，共用同一套 AgenticRemis 译文与 UI 词表、汉化作者署名「园丁号（SoluteToNight）」、开源地址 `https://github.com/SoluteToNight/endless-sky-CN` 与 QQ 交流群 `619684526`：
+
+1. **路径一：`winmm.dll` 插件对应文本包（`EndlessSky-<ver>-zh-CN-winmm-Chinese.zip`）**：面向原版 / Steam 游戏 + 农科院葡萄猪的 `winmm.dll` 汉化插件，在 `localization/winmm_compat/panels_seed.json`（`panels/MenuPanel.json`）与 `rules.json` 中显式保留「插件作者：农科院葡萄猪」署名及共用声明。
+2. **路径二：独立源码修改版（`endless-sky-CN` CJK 引擎构建）**：通过 `source/MenuPanel.cpp` + `source/text/DisplayLabel.h` + `localization/zh_ui/display labels.txt`（`credits:` 前缀）在运行时本地化基础 `credits.txt` 滚动区（不含 `winmm.dll` 插件作者行），保持上游 `credits.txt` 原样零冲突。
+
 | 资产类型 | 权威位置 | 版本管理方式 |
 |---|---|---|
 | CJK 渲染引擎源码与字体 | `endless-sky-CN` Git 仓库（`source/`、`shaders/`、`data/*.ttf|otf`） | 随分支/Tag 严格锁定 |
 | 硬编码 C++ 汉化字典 | `endless-sky-CN/localization/hardcoded_zh.json` | 随分支/Tag 纳入 Git 统一对齐 |
-| UI 界面译文（`_ui`） | `endless-sky-CN/localization/zh_ui/` | 随分支/Tag 纳入 Git 统一对齐 |
-| 硬编码注入与发布脚本 | `endless-sky-CN/scripts/` | 随分支/Tag 纳入 Git |
+| UI 界面与开始界面声明译文（`_ui`） | `endless-sky-CN/localization/zh_ui/` | 随分支/Tag 纳入 Git 统一对齐 |
+| `winmm.dll` 兼容词库与插件署名配置 | `endless-sky-CN/localization/winmm_compat/` | 随分支/Tag 纳入 Git 统一对齐 |
+| 硬编码注入、词库导出与发布脚本 | `endless-sky-CN/scripts/` | 随分支/Tag 纳入 Git |
 | 游戏主数据译文（剧情/舰船/星系等） | `AgenticRemis`（本地 HTTP API `http://127.0.0.1:1453`） | 通过 `/api/agent/endless-sky/package-release` 固定英文和译文快照，复建使用原快照 ID |
 
 每个面向发布的汉化提交中的 `localization/baseline.json` 记录对应的上游完整 SHA、UI 覆盖范围、硬编码迁移结果，以及 `zh_ui`、映射表和注入脚本的 Git blob SHA-256。出包前核对清单和实际提交。比较历史版本时，以各自上游的 `data/_ui` 为结构基准，翻译显示字段，保留节点键、条件、命令、占位符和布局。
@@ -54,12 +60,13 @@ feature/cjk-localization   ← 滚动汉化主线（持续向前维护，定期�
 | # | 文件名 | 类型 | 内部结构与说明 |
 |---|---|---|---|
 | 1 | `EndlessSky-<ver>-zh-CN-data.zip` | 独立译文覆盖包 | 根目录含 `data/`（Remis 导出的对齐译文 + 该版本 `localization/zh_ui/*` 覆盖到 `data/_ui/`）与 `release_package_manifest.json`。仅供对应 CJK 构建且上游完整 SHA 一致的安装覆盖 `data/`；不确定时在新目录安装完整版。 |
-| 2 | `EndlessSky-<ver>-zh-CN-win64-hardcoded.zip` | 硬编码注入版便携包 | CJK 引擎 + `inject_hardcoded.py` 注入后的 `Endless Sky.exe` + 完整中文 `data/`（含 `_ui` 与字体）+ DLL + 完整游戏资源。 |
-| 3 | `EndlessSky-<ver>-zh-CN-win64-hardcoded-setup.exe` | 硬编码注入版安装程序 | 与 #2 完全一致内容的 NSIS 安装程序（CPack 生成）。 |
-| 4 | `EndlessSky-<ver>-zh-CN-win64-clean.zip` | 无硬编码注入版便携包 | 纯净英文 C++ 源码编译的 CJK 引擎 + 完整中文 `data/`（含 `_ui` 与字体）+ DLL + 完整游戏资源。 |
-| 5 | `EndlessSky-<ver>-zh-CN-win64-clean-setup.exe` | 无硬编码注入版安装程序 | 与 #4 完全一致内容的 NSIS 安装程序（CPack 生成）。 |
-| 6 | `SHA256SUMS.txt` | 校验文件 | 上述全部制品的 SHA-256 校验和。 |
-| 7 | `release-manifest.json` | 机器可读元数据 | 记录上游 Ref/SHA、汉化 Ref/SHA、Remis 覆盖率与分层命中数、硬编码注入命中率、`_ui` 覆盖列表及所有制品的校验和与大小。 |
+| 2 | `EndlessSky-<ver>-zh-CN-winmm-Chinese.zip` | 原版 `winmm.dll` 兼容词库包 | 由本次 Remis 英文源 ZIP、中文译文树、`_ui` 与 `hardcoded_zh.json` 同步生成的 `winmm.dll v7.3.x` 词库包（含 `global.json`、`rules.json`、`entities/*.json`、`panels/*.json`）。原版/Steam 钩子方案下载后改名为 `Chinese.zip` 放入游戏目录即可；可用 `--skip-winmm-zip` / `-SkipWinmmZip` 跳过。 |
+| 3 | `EndlessSky-<ver>-zh-CN-win64-hardcoded.zip` | 硬编码注入版便携包 | CJK 引擎 + `inject_hardcoded.py` 注入后的 `Endless Sky.exe` + 完整中文 `data/`（含 `_ui` 与字体）+ DLL + 完整游戏资源。 |
+| 4 | `EndlessSky-<ver>-zh-CN-win64-hardcoded-setup.exe` | 硬编码注入版安装程序 | 与 #3 完全一致内容的 NSIS 安装程序（CPack 生成）。 |
+| 5 | `EndlessSky-<ver>-zh-CN-win64-clean.zip` | 无硬编码注入版便携包 | 纯净英文 C++ 源码编译的 CJK 引擎 + 完整中文 `data/`（含 `_ui` 与字体）+ DLL + 完整游戏资源。 |
+| 6 | `EndlessSky-<ver>-zh-CN-win64-clean-setup.exe` | 无硬编码注入版安装程序 | 与 #5 完全一致内容的 NSIS 安装程序（CPack 生成）。 |
+| 7 | `SHA256SUMS.txt` | 校验文件 | 上述全部制品的 SHA-256 校验和。 |
+| 8 | `release-manifest.json` | 机器可读元数据 | 记录上游 Ref/SHA、汉化 Ref/SHA、Remis 覆盖率与分层命中数、winmm 词库统计、硬编码注入命中率、`_ui` 覆盖列表及所有制品的校验和与大小。 |
 
 - Android 可选制品为签名 APK、Android 源码补丁 ZIP；数据包、APK、源码包及清单均从同版锁定输入生成。未发布的本地 APK 不列入公开下载指引。
 

@@ -73,7 +73,7 @@
   ],
   "sha256": {
     "localization/zh_ui/capacities.txt": "5b116c4c3645ef1dff8139d02a2366d14b464d02c5d2256030775223d9e4c23f",
-    "localization/zh_ui/display labels.txt": "ab1c8afefdd6733994c306d4c6b7a2930c52976238bb4f29e6460f031bb37ed7",
+    "localization/zh_ui/display labels.txt": "036ae097c00c0fbe616d948b899c5922bdfa8ff1f97f38e0308658f586283da8",
     "localization/zh_ui/flight checks.txt": "39fa72fc2b3f711b70458bff368618c45c09d86dba6758e8ce35b2492a668ade",
     "localization/zh_ui/help.txt": "bb637421ef21af2dff2c93c4350ac86355eb34bc5aead9fc18d51395aca6543c",
     "localization/zh_ui/interfaces.txt": "7e66f4f42e5a42db672d2344b100e107a72e850c48c98a50a5bce8b392d5617d",
@@ -81,8 +81,8 @@
     "localization/zh_ui/messages.txt": "e48f69d020f54c59ac22164c7d47e15b408e67db0fb5ba2202bc6c5c5522864b",
     "localization/zh_ui/ratings.txt": "6aae80dea0237898a27e89d4f51380b9dc18d7a443cff897a50e602bc1e7d04f",
     "localization/zh_ui/swizzles.txt": "c7569e2c031d86a3157f905d78a3b242d978d9f1da913ed0e9e5551228f18b2c",
-    "localization/zh_ui/tooltips.txt": "3ebef7ad191e84fe78140332af8b55f7d5f5518379135928b9903c519ecbe0f7",
-    "localization/hardcoded_zh.json": "b67d452e8ffcbe5145e36da3bb124c029f958f260e619b684034a0b1fb639764",
+    "localization/zh_ui/tooltips.txt": "ff17d1025c6edb6e5741cf86c74b027e606bc0f4abfbc2e23c6e8d4eb03c02a3",
+    "localization/hardcoded_zh.json": "b0657bdb10990217045705fadb965aa251e166d917c368994bce5d20b2f6ec27",
     "scripts/inject_hardcoded.py": "9731237fe7870dda8617281a67d4e383a5488943c076638453efbb35ee5f8d27"
   }
 }

@@ -3033,6 +3033,91 @@
       "file": "source/Mission.cpp",
       "line": "\t\t\t\treturn planet->DisplayName() + \" in the \" + planet->GetSystem()->DisplayName() + \" system\";",
       "zh": "\t\t\t\treturn CjkDisplay::ObjectLabel(\"system\", planet->GetSystem()->DisplayName()) + \"星系的\" + CjkDisplay::ObjectLabel(\"planet\", planet->DisplayName());"
+    },
+    {
+      "file": "source/Account.cpp",
+      "line": "\t\t\t\tout << \"You missed a mortgage payment.\";",
+      "zh": "\t\t\t\tout << \"你逾期未还一笔按揭贷款。\";"
+    },
+    {
+      "file": "source/Account.cpp",
+      "line": "\tout << \"You paid \";",
+      "zh": "\tout << \"你支付了\";"
+    },
+    {
+      "file": "source/Account.cpp",
+      "line": "\t\ttypesPaid[\"crew salaries\"] = salariesPaid;",
+      "zh": "\t\ttypesPaid[\"船员工资\"] = salariesPaid;"
+    },
+    {
+      "file": "source/Account.cpp",
+      "line": "\t\ttypesPaid[\"maintenance\"] = maintenancePaid;",
+      "zh": "\t\ttypesPaid[\"维护费\"] = maintenancePaid;"
+    },
+    {
+      "file": "source/Account.cpp",
+      "line": "\t\ttypesPaid[\"mortgages\"] = mortgagesPaid;",
+      "zh": "\t\ttypesPaid[\"按揭贷款\"] = mortgagesPaid;"
+    },
+    {
+      "file": "source/Account.cpp",
+      "line": "\t\ttypesPaid[\"fines\"] = finesPaid;",
+      "zh": "\t\ttypesPaid[\"罚款\"] = finesPaid;"
+    },
+    {
+      "file": "source/Account.cpp",
+      "line": "\t\ttypesPaid[\"debt\"] = debtPaid;",
+      "zh": "\t\ttypesPaid[\"债务\"] = debtPaid;"
+    },
+    {
+      "file": "source/Account.cpp",
+      "line": "\t\ttypesPaid[\"death benefits\"] = deathBenefitsPaid;",
+      "zh": "\t\ttypesPaid[\"阵亡抚恤金\"] = deathBenefitsPaid;"
+    },
+    {
+      "file": "source/Account.cpp",
+      "line": "\t\ttypesPaid[\"crew bonuses\"] = crewBonusesPaid;",
+      "zh": "\t\ttypesPaid[\"船员奖金\"] = crewBonusesPaid;"
+    },
+    {
+      "file": "source/Account.cpp",
+      "line": "\t\t\treturn Format::CreditString(it.second) + \" in \" + it.first;",
+      "zh": "\t\t\treturn Format::CreditString(it.second) + \"的\" + it.first;"
+    },
+    {
+      "file": "source/Account.cpp",
+      "line": "\tout << '.';",
+      "zh": "\tout << \"。\";"
+    },
+    {
+      "file": "source/Mission.cpp",
+      "line": "\tsubs[\"<conditions>\"] = toAccept.Test() ? \"meet\" : \"do not meet\";",
+      "zh": "\tsubs[\"<conditions>\"] = toAccept.Test() ? \"满足\" : \"不满足\";"
+    },
+    {
+      "file": "source/Mission.cpp",
+      "line": "\t\tout << (bunksNeeded == 1 ? \"another bunk\" : to_string(bunksNeeded) + \" more bunks\");",
+      "zh": "\t\tout << (bunksNeeded == 1 ? \"1 个额外床位\" : to_string(bunksNeeded) + \" 个额外床位\");"
+    },
+    {
+      "file": "source/Mission.cpp",
+      "line": "\t\tout << \" and \";",
+      "zh": "\t\tout << \"和\";"
+    },
+    {
+      "file": "source/Mission.cpp",
+      "line": "\t\tout << (cargoNeeded == 1 ? \"another ton\" : to_string(cargoNeeded) + \" more tons\") << \" of cargo space\";",
+      "zh": "\t\tout << (cargoNeeded == 1 ? \"1 吨额外\" : to_string(cargoNeeded) + \" 吨额外\") << \"货舱空间\";"
+    },
+    {
+      "file": "source/Mission.cpp",
+      "line": "\t\tout << \"no additional space\";",
+      "zh": "\t\tout << \"无需额外空间\";"
+    },
+    {
+      "file": "source/main.cpp",
+      "line": "\t\t\t\t\tmemoryString = \"MEM: \" + Format::Number(virtualMemoryUse / 1048576., 2, false) + \" MB\";",
+      "zh": "\t\t\t\t\tmemoryString = \"内存：\" + Format::Number(virtualMemoryUse / 1048576., 2, false) + \" MB\";"
     }
   ]
 }

@@ -1,0 +1,861 @@
+[
+  {
+    "id": "load.delete_pilot_confirm",
+    "pattern": "^Are you sure you want to delete the selected pilot, \"([^\"]+)\", and all their saved games\\?$",
+    "replace": "确定要删除选中的飞行员“$1”及其所有存档吗？",
+    "raw_groups": [
+      1
+    ]
+  },
+  {
+    "id": "load.delete_save_confirm",
+    "pattern": "^Are you sure you want to delete the selected saved game file, \"([^\"]+)\"\\?$",
+    "replace": "确定要删除选中的存档文件“$1”吗？",
+    "raw_groups": [
+      1
+    ]
+  },
+  {
+    "id": "conversation.name_line",
+    "pattern": "^\\t\\tName: (.+?)\\.\\n?$",
+    "replace": "\t\t姓名：$1。\n",
+    "raw_groups": [
+      1
+    ]
+  },
+  {
+    "id": "hud.merchant_ship_comm",
+    "pattern": "^Merchant ship \"([^\"]+)\": (.+)$",
+    "replace": "商船“$1”：$2",
+    "raw_groups": [
+      1
+    ]
+  },
+  {
+    "id": "hud.generic_ship_comm",
+    "pattern": "^([A-Z][A-Za-z0-9 \\'\\-]+?) (ship|vessel|drone|fighter|interceptor|freighter|warship|transport|station) \"([^\"]+)\": (.+)$",
+    "replace": "$1$2“$3”：$4",
+    "raw_groups": [
+      3
+    ]
+  },
+  {
+    "panel": "",
+    "pattern": "^You have ([0-9,]+) credits\\.$",
+    "replace": "你当前持有 $1 信用点。",
+    "id": "rule.you_have_0_9_credits.bb7109"
+  },
+  {
+    "panel": "",
+    "pattern": "^([0-9,]+) credits$",
+    "replace": "$1 信用点",
+    "id": "rule.0_9_credits.814991"
+  },
+  {
+    "panel": "",
+    "pattern": "^(-?[0-9.,]+) tons?$",
+    "replace": "$1 吨",
+    "id": "unit.tons"
+  },
+  {
+    "panel": "",
+    "pattern": "^([0-9.,]+) ton$",
+    "replace": "$1 吨",
+    "id": "unit.ton_singular"
+  },
+  {
+    "panel": "",
+    "pattern": "^([0-9,]+) days?$",
+    "replace": "$1 天",
+    "id": "rule.0_9_days.9d9078"
+  },
+  {
+    "panel": "",
+    "pattern": "^cost \\(([0-9]+)%\\):$",
+    "replace": "价格 ($1%)：",
+    "id": "rule.cost_0_9.c1c17d"
+  },
+  {
+    "panel": "",
+    "pattern": "^sells for \\(([0-9]+)%\\):$",
+    "replace": "售价 ($1%)：",
+    "id": "rule.sells_for_0_9.a5192d"
+  },
+  {
+    "panel": "",
+    "pattern": "^continuous \\(([0-9]+)%\\)$",
+    "replace": "持续 ($1%)",
+    "id": "rule.continuous_0_9.105d84"
+  },
+  {
+    "panel": "",
+    "pattern": "^(.+) License$",
+    "replace": "$1 许可证",
+    "id": "license.generic"
+  },
+  {
+    "panel": "",
+    "pattern": "^(.+) bays:$",
+    "replace": "$1机库：",
+    "id": "rule.bays.801350"
+  },
+  {
+    "panel": "",
+    "pattern": "^(.+) needed:$",
+    "replace": "所需$1：",
+    "id": "outfit.attribute.needed"
+  },
+  {
+    "panel": "",
+    "pattern": "^(.+) added:$",
+    "replace": "增加$1：",
+    "id": "rule.added.40ab82"
+  },
+  {
+    "panel": "",
+    "pattern": "^(.+) / second:$",
+    "replace": "每秒$1：",
+    "id": "rule.second.d7f446"
+  },
+  {
+    "panel": "",
+    "pattern": "^(.+) / shot:$",
+    "replace": "每发$1：",
+    "id": "rule.shot.26f96e"
+  },
+  {
+    "panel": "",
+    "pattern": "^CPU: ([0-9.]+%)$",
+    "replace": "CPU：$1",
+    "id": "rule.cpu_0_9.77ce28"
+  },
+  {
+    "panel": "",
+    "pattern": "^GPU: ([0-9.]+%)$",
+    "replace": "GPU：$1",
+    "id": "rule.gpu_0_9.2906e3"
+  },
+  {
+    "panel": "",
+    "pattern": "^MEM: (.+)$",
+    "replace": "内存：$1",
+    "id": "rule.mem.322aad"
+  },
+  {
+    "panel": "BankPanel",
+    "pattern": "^Your credit score is ([0-9]+)\\.$",
+    "replace": "你的信用评分为 $1。",
+    "id": "rule.your_credit_score_is_0_9.4de3cd"
+  },
+  {
+    "panel": "BankPanel",
+    "pattern": "^Mortgage \\((.+)\\)$",
+    "replace": "按揭贷款 ($1)",
+    "id": "rule.mortgage.41586a"
+  },
+  {
+    "panel": "BankPanel",
+    "pattern": "^Fine \\((.+)\\)$",
+    "replace": "罚金 ($1)",
+    "id": "rule.fine.354af1"
+  },
+  {
+    "panel": "BankPanel",
+    "pattern": "^Loan \\((.+)\\)$",
+    "replace": "贷款 ($1)",
+    "id": "rule.loan.77a96f"
+  },
+  {
+    "pattern": "^(-?[0-9.,]+) tons? of (.+?)\\.$",
+    "replace": "$1吨$2。",
+    "id": "cargo.tons_of.period"
+  },
+  {
+    "pattern": "^(-?[0-9.,]+) tons? of (.+)$",
+    "replace": "$1吨$2",
+    "id": "cargo.tons_of"
+  },
+  {
+    "panel": "MissionPanel",
+    "pattern": "^([0-9,]+) passengers?$",
+    "replace": "$1 名乘客",
+    "id": "rule.0_9_passengers.226c3a"
+  },
+  {
+    "panel": "HiringPanel",
+    "pattern": "^([0-9,]+) credits/day$",
+    "replace": "$1 信用点/天",
+    "id": "rule.0_9_credits_day.a200bd"
+  },
+  {
+    "panel": "",
+    "pattern": "^Selected system: unexplored system \\(1 jump away\\)$",
+    "replace": "当前星系：未探索星系（距离1跳）",
+    "id": "rule.selected_system_unexplored_s.8d6612"
+  },
+  {
+    "panel": "",
+    "pattern": "^Selected system: unexplored system \\(([0-9,]+) jumps away\\)$",
+    "replace": "当前星系：未探索星系（距离$1跳）",
+    "id": "rule.selected_system_unexplored_s.abe99e"
+  },
+  {
+    "panel": "",
+    "pattern": "^Selected system: (.+) \\(1 jump away\\)$",
+    "replace": "当前星系：$1（距离1跳）",
+    "id": "rule.selected_system_1_jump_away.622dd1"
+  },
+  {
+    "panel": "",
+    "pattern": "^Selected system: (.+) \\(([0-9,]+) jumps away\\)$",
+    "replace": "当前星系：$1（距离$2跳）",
+    "id": "rule.selected_system_0_9_jumps_aw.ccb5e0"
+  },
+  {
+    "panel": "",
+    "pattern": "^Selected system: (.+)$",
+    "replace": "当前星系：$1",
+    "id": "rule.selected_system.570894"
+  },
+  {
+    "panel": "",
+    "pattern": "^installed: ([0-9,]+)$",
+    "replace": "已安装：$1",
+    "id": "rule.installed_0_9.00287a"
+  },
+  {
+    "panel": "",
+    "pattern": "^in cargo: ([0-9,]+)$",
+    "replace": "货舱中：$1",
+    "id": "rule.in_cargo_0_9.4273df"
+  },
+  {
+    "panel": "",
+    "pattern": "^in storage: ([0-9,]+)$",
+    "replace": "仓库中：$1",
+    "id": "rule.in_storage_0_9.487294"
+  },
+  {
+    "panel": "",
+    "pattern": "^in fleet: ([0-9,]+)$",
+    "replace": "舰队中：$1",
+    "id": "rule.in_fleet_0_9.c1b328"
+  },
+  {
+    "panel": "",
+    "pattern": "^([0-9,]+) bunks?$",
+    "replace": "$1 个床位",
+    "id": "rule.0_9_bunks.875f53"
+  },
+  {
+    "panel": "",
+    "pattern": "^([0-9,]+) passengers?$",
+    "replace": "$1 名乘客",
+    "id": "rule.0_9_passengers.226c3a_2"
+  },
+  {
+    "panel": "",
+    "pattern": "^(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun), ([0-9]+) Jan ([0-9]+)$",
+    "replace": "$2年1月$1日",
+    "id": "rule.mon_tue_wed_thu_fri_sat_sun_.a7d8aa"
+  },
+  {
+    "panel": "",
+    "pattern": "^(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun), ([0-9]+) Feb ([0-9]+)$",
+    "replace": "$2年2月$1日",
+    "id": "rule.mon_tue_wed_thu_fri_sat_sun_.ba9d95"
+  },
+  {
+    "panel": "",
+    "pattern": "^(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun), ([0-9]+) Mar ([0-9]+)$",
+    "replace": "$2年3月$1日",
+    "id": "rule.mon_tue_wed_thu_fri_sat_sun_.c456a0"
+  },
+  {
+    "panel": "",
+    "pattern": "^(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun), ([0-9]+) Apr ([0-9]+)$",
+    "replace": "$2年4月$1日",
+    "id": "rule.mon_tue_wed_thu_fri_sat_sun_.7fd4d1"
+  },
+  {
+    "panel": "",
+    "pattern": "^(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun), ([0-9]+) May ([0-9]+)$",
+    "replace": "$2年5月$1日",
+    "id": "rule.mon_tue_wed_thu_fri_sat_sun_.466027"
+  },
+  {
+    "panel": "",
+    "pattern": "^(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun), ([0-9]+) Jun ([0-9]+)$",
+    "replace": "$2年6月$1日",
+    "id": "rule.mon_tue_wed_thu_fri_sat_sun_.30f04d"
+  },
+  {
+    "panel": "",
+    "pattern": "^(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun), ([0-9]+) Jul ([0-9]+)$",
+    "replace": "$2年7月$1日",
+    "id": "rule.mon_tue_wed_thu_fri_sat_sun_.317e6a"
+  },
+  {
+    "panel": "",
+    "pattern": "^(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun), ([0-9]+) Aug ([0-9]+)$",
+    "replace": "$2年8月$1日",
+    "id": "rule.mon_tue_wed_thu_fri_sat_sun_.6292a5"
+  },
+  {
+    "panel": "",
+    "pattern": "^(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun), ([0-9]+) Sep ([0-9]+)$",
+    "replace": "$2年9月$1日",
+    "id": "rule.mon_tue_wed_thu_fri_sat_sun_.d65dc8"
+  },
+  {
+    "panel": "",
+    "pattern": "^(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun), ([0-9]+) Oct ([0-9]+)$",
+    "replace": "$2年10月$1日",
+    "id": "rule.mon_tue_wed_thu_fri_sat_sun_.851a67"
+  },
+  {
+    "panel": "",
+    "pattern": "^(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun), ([0-9]+) Nov ([0-9]+)$",
+    "replace": "$2年11月$1日",
+    "id": "rule.mon_tue_wed_thu_fri_sat_sun_.1a8d7d"
+  },
+  {
+    "panel": "",
+    "pattern": "^(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun), ([0-9]+) Dec ([0-9]+)$",
+    "replace": "$2年12月$1日",
+    "id": "rule.mon_tue_wed_thu_fri_sat_sun_.691881"
+  },
+  {
+    "panel": "",
+    "pattern": "^Rush delivery to (.+)$",
+    "replace": "加急货运至 $1",
+    "id": "rule.rush_delivery_to.a805d1"
+  },
+  {
+    "panel": "",
+    "pattern": "^Bulk delivery to (.+)$",
+    "replace": "大宗货运至 $1",
+    "id": "rule.bulk_delivery_to.400b26"
+  },
+  {
+    "panel": "",
+    "pattern": "^Frontier delivery to (.+)$",
+    "replace": "边疆货运至 $1",
+    "id": "rule.frontier_delivery_to.70045c"
+  },
+  {
+    "panel": "",
+    "pattern": "^Cargo delivery to (.+)$",
+    "replace": "货物运输至 $1",
+    "id": "rule.cargo_delivery_to.8d19db"
+  },
+  {
+    "panel": "",
+    "pattern": "^Delivery to (.+)$",
+    "replace": "货运至 $1",
+    "id": "rule.delivery_to.88213e"
+  },
+  {
+    "panel": "",
+    "pattern": "^Passenger transport to (.+)$",
+    "replace": "客运至 $1",
+    "id": "rule.passenger_transport_to.ca9e3d"
+  },
+  {
+    "panel": "",
+    "pattern": "^Passenger to (.+)$",
+    "replace": "客运至 $1",
+    "id": "rule.passenger_to.dd1646"
+  },
+  {
+    "panel": "",
+    "pattern": "^Prisoner transport to (.+)$",
+    "replace": "押送囚犯至 $1",
+    "id": "rule.prisoner_transport_to.4daa1d"
+  },
+  {
+    "panel": "",
+    "pattern": "^Bring tourists to (.+)$",
+    "replace": "载游客前往 $1",
+    "id": "rule.bring_tourists_to.95f5b4"
+  },
+  {
+    "panel": "",
+    "pattern": "^Transport workers to (.+)$",
+    "replace": "运送工人至 $1",
+    "id": "rule.transport_workers_to.572070"
+  },
+  {
+    "panel": "",
+    "pattern": "^Transport miners to (.+)$",
+    "replace": "运送矿工至 $1",
+    "id": "rule.transport_miners_to.fe57fe"
+  },
+  {
+    "panel": "",
+    "pattern": "^Transport scientists to (.+)$",
+    "replace": "运送科学家至 $1",
+    "id": "rule.transport_scientists_to.fa99c3"
+  },
+  {
+    "panel": "",
+    "pattern": "^Transport colonists to (.+)$",
+    "replace": "运送殖民者至 $1",
+    "id": "rule.transport_colonists_to.9470d2"
+  },
+  {
+    "panel": "",
+    "pattern": "^Spacediving at (.+)$",
+    "replace": "$1 太空跳伞",
+    "id": "rule.spacediving_at.024f74"
+  },
+  {
+    "panel": "",
+    "pattern": "^Escort to (.+)$",
+    "replace": "护航至 $1",
+    "id": "rule.escort_to.03f49a"
+  },
+  {
+    "panel": "",
+    "pattern": "^Bounty: (.+)$",
+    "replace": "悬赏：$1",
+    "id": "rule.bounty.6418b7"
+  },
+  {
+    "panel": "",
+    "pattern": "^Wanted: (.+)$",
+    "replace": "通缉：$1",
+    "id": "rule.wanted.8ab643"
+  },
+  {
+    "panel": "",
+    "pattern": "^Pirate raid near (.+)$",
+    "replace": "$1 附近海盗袭扰",
+    "id": "rule.pirate_raid_near.3c852e"
+  },
+  {
+    "panel": "MenuPanel",
+    "pattern": "^version ([0-9.]+.*)$",
+    "replace": "版本 $1 · 简中文本包",
+    "id": "rule.menupanel_version_cn"
+  },
+  {
+    "panel": "",
+    "pattern": "^version ([0-9.]+.*)$",
+    "replace": "版本 $1",
+    "id": "rule.version_0_9.966df5"
+  },
+  {
+    "panel": "",
+    "pattern": "^Enter a name for your brand new (.+)! \\(Or leave it blank to use a randomly chosen name\\.\\)$",
+    "replace": "为你全新的 $1 取个名字吧！（留空则使用随机名称。）",
+    "id": "rule.enter_a_name_for_your_brand_.d4037f"
+  },
+  {
+    "panel": "",
+    "pattern": "^([0-9]+)h ([0-9]+)m ([0-9]+)s$",
+    "replace": "$1小时 $2分 $3秒",
+    "id": "rule.0_9_h_0_9_m_0_9_s.08ecea"
+  },
+  {
+    "panel": "",
+    "pattern": "^([0-9]+)m ([0-9]+)s$",
+    "replace": "$1分 $2秒",
+    "id": "rule.0_9_m_0_9_s.350a0b"
+  },
+  {
+    "panel": "",
+    "pattern": "^([0-9]+)s$",
+    "replace": "$1秒",
+    "id": "rule.0_9_s.21457d"
+  },
+  {
+    "panel": "",
+    "pattern": "^Abort mission \"(.+)\"\\?$",
+    "replace": "是否放弃任务“$1”？",
+    "id": "rule.abort_mission.80d579"
+  },
+  {
+    "panel": "",
+    "pattern": "^You qualify for a new loan of up to ([0-9,]+) credits\\.$",
+    "replace": "你符合申请最高 $1 信用点新贷款的条件。",
+    "id": "rule.you_qualify_for_a_new_loan_o.b7c11a"
+  },
+  {
+    "panel": "",
+    "pattern": "^([+-]?[0-9,]+) credit$",
+    "replace": "$1 信用点",
+    "id": "rule.0_9_credit.9e7fa7"
+  },
+  {
+    "panel": "",
+    "pattern": "^(.+) in the (.+) system$",
+    "replace": "$2星系的$1",
+    "id": "rule.in_the_system.e3b9a8"
+  },
+  {
+    "panel": "",
+    "pattern": "^Deliver ([0-9.,]+ tons? of .+) to (.+)\\. Payment is ([0-9,]+ credits?)\\.$",
+    "replace": "将$1运送至$2。报酬为$3。",
+    "id": "rule.deliver_0_9_tons_of_to_payme.be7832"
+  },
+  {
+    "panel": "",
+    "pattern": "^You have ([0-9,]+) credits?\\.$",
+    "replace": "你目前拥有 $1 信用点。",
+    "id": "rule.you_have_0_9_credits.7187dc"
+  },
+  {
+    "panel": "",
+    "pattern": "^Paid ([0-9,]+) credits? for (.+)\\.$",
+    "replace": "为$2支付了 $1 信用点。",
+    "id": "rule.paid_0_9_credits_for.d83aa3"
+  },
+  {
+    "pattern": "^(another bunk|[0-9,]+ more bunks) and (another ton of cargo space|[0-9,]+ more tons of cargo space)$",
+    "replace": "$1和$2",
+    "id": "rule.another_bunk_0_9_more_bunks_.64c618"
+  },
+  {
+    "pattern": "^another bunk$",
+    "replace": "1个额外床位",
+    "id": "rule.another_bunk.0c6f76"
+  },
+  {
+    "pattern": "^([0-9,]+) more bunks$",
+    "replace": "$1个额外床位",
+    "id": "rule.0_9_more_bunks.8929b6"
+  },
+  {
+    "pattern": "^another ton of cargo space$",
+    "replace": "1吨额外货舱空间",
+    "id": "rule.another_ton_of_cargo_space.a4c5ae"
+  },
+  {
+    "pattern": "^([0-9,]+) more tons of cargo space$",
+    "replace": "$1吨额外货舱空间",
+    "id": "rule.0_9_more_tons_of_cargo_space.d0a6da"
+  },
+  {
+    "pattern": "^([0-9,]+) shields / ([0-9,]+) hull$",
+    "replace": "$1护盾 / $2船体",
+    "id": "ship.shields_hull"
+  },
+  {
+    "pattern": "^([a-z0-9 \\-]+(?:capacity|space)) required:$",
+    "replace": "所需$1：",
+    "id": "outfit.attribute.required"
+  },
+  {
+    "pattern": "^(\\d+) - (harmless|mostly harmless|not entirely helpless|borderline competent|almost dangerous|moderately intimidating|not to be trifled with|seasoned fighter|respected enemy|force to be reckoned with|fearsome scrapper|formidable adversary|dread warrior|veteran battle-lord|legendary foe|war-hungry lunatic|absurdly bloodthirsty|terror of the galaxy|inconceivably destructive|agent of mass extinction|genocidal maniac|destroyer of worlds)$",
+    "replace": "$1 - $2",
+    "id": "player.combat_rating"
+  },
+  {
+    "pattern": "^cargo: (minimal|slim pickings|fair amount|profitable|quite valuable|abundant|bountiful|tons of plunder|copious wealth|untold riches)$",
+    "replace": "货舱诱惑：$1",
+    "id": "player.piracy.cargo_rating"
+  },
+  {
+    "pattern": "^fleet: (sitting duck|minimal weaponry|puny defenses|somewhat vulnerable|well-protected|reasonably dangerous|heavily armed|serious threat|deadly armament|unassailable)$",
+    "replace": "舰队威慑：$1",
+    "id": "player.piracy.fleet_rating"
+  },
+  {
+    "pattern": "^\\((Republic|Free Worlds|Syndicate|Pirate|Pirates|Merchant|Independent|Neutral|Hai|Remnant|Quarg|Korath|Wanderer|Coalition|Heliarch|Pug|Avgi|Successors|Gegno|Unfettered)\\)$",
+    "replace": "（$1）",
+    "id": "map.faction_paren"
+  },
+  {
+    "pattern": "^To purchase this ship you must have an? (.+? License) and an? (.+? License)\\.$",
+    "replace": "购买该舰船需要持有$1和$2。",
+    "id": "ship.purchase.dual_license"
+  },
+  {
+    "pattern": "^To purchase this outfit you must have an? (.+? License) and an? (.+? License)\\.$",
+    "replace": "购买该装备需要持有$1和$2。",
+    "id": "outfit.purchase.dual_license"
+  },
+  {
+    "pattern": "^To purchase this ship you must have an? (.+? License)\\.$",
+    "replace": "购买该舰船需要持有$1。",
+    "id": "ship.purchase.single_license"
+  },
+  {
+    "pattern": "^To purchase this outfit you must have an? (.+? License)\\.$",
+    "replace": "购买该装备需要持有$1。",
+    "id": "outfit.purchase.single_license"
+  },
+  {
+    "pattern": "^Press \"([^\"]+)\" to bring up your map\\. Select a destination, then close the map and press \"([^\"]+)\" to jump\\. Press \"([^\"]+)\" to land\\.$",
+    "replace": "按“$1”打开星图。选择目的地，然后关闭星图并按“$2”进行跃迁。按“$3”着陆。",
+    "id": "hud.keybind.map_jump_land"
+  },
+  {
+    "pattern": "^When you reach a new system, you can press \"([^\"]+)\" to land on any inhabited planets that are there\\.$",
+    "replace": "抵达新的星系后，你可以按“$1”在当地任何有人居住的行星上着陆。",
+    "id": "hud.keybind.land_inhabited"
+  },
+  {
+    "pattern": "^\"(.+?) (Wake up, sheeple!|Do your own research!|If you still don\\'t see the truth, I feel sorry for you\\.|Leave the Matrix!|You are being lied to!|Break the conditioning!)\"$",
+    "replace": "“$1$2”",
+    "id": "news.truth_seeker.suffix"
+  },
+  {
+    "pattern": "^\"How do you know that your Betelgeuse ship (.+?)\\? (.+?)\\. These precautions will ensure that you\\'re not (duped into buying a|conned with a counterfeit|purchasing a) (ship assembled by|stolen ship from|hijacked ship from|patchy ship from) (a gang of|a bunch of|some unsavory|untrustworthy) (pirates|bootleggers|criminals)\\. Buy a genuine Betelgeuse ship today!\"$",
+    "replace": "“你如何确认自己的参宿四飞船$1？$2。这些预防措施能确保你不会$3$5$6$4。今天就购买一艘正版参宿四飞船吧！”",
+    "id": "news.betelgeuse.ad"
+  },
+  {
+    "panel": "",
+    "pattern": "^\"([^\\r\\n\"]{6,})\"$",
+    "replace": "“$1”",
+    "id": "quote.generic"
+  },
+  {
+    "panel": "",
+    "pattern": "^Please be advised: a travel advisory remains in effect for (.+)\\.$",
+    "replace": "请注意：前往$1的旅行警告仍然有效。",
+    "id": "rule.please_be_advised_a_travel_a.c64652"
+  },
+  {
+    "panel": "",
+    "pattern": "^The Republic Navy strongly discourages travel to (.+)\\.$",
+    "replace": "共和国海军强烈建议不要前往$1。",
+    "id": "rule.the_republic_navy_strongly_d.6d67c6"
+  },
+  {
+    "panel": "",
+    "pattern": "^The Republic Navy Civilian Safety Board considers travel to (.+) to represent an unacceptable risk\\.$",
+    "replace": "共和国海军民用安全委员会认为前往$1存在不可接受的风险。",
+    "id": "rule.the_republic_navy_civilian_s.f0ca6c"
+  },
+  {
+    "panel": "",
+    "pattern": "^The Republic Navy Civilian Safety Board considers travel to (.+) to be extremely dangerous\\.$",
+    "replace": "共和国海军民用安全委员会认为前往$1极其危险。",
+    "id": "rule.the_republic_navy_civilian_s.f17ba1"
+  },
+  {
+    "panel": "",
+    "pattern": "^The Republic Navy Civilian Safety Board considers travel to (.+) to place Navy rescue personnel in unnecessary danger\\.$",
+    "replace": "共和国海军民用安全委员会认为前往$1会使海军救援人员陷入不必要的危险。",
+    "id": "rule.the_republic_navy_civilian_s.19ce25"
+  },
+  {
+    "panel": "",
+    "pattern": "^Navigational hazard: (.+) - dangerous conditions\\.$",
+    "replace": "航行危险：$1——环境危险。",
+    "id": "rule.navigational_hazard_dangerou.ae1fab"
+  },
+  {
+    "panel": "",
+    "pattern": "^Navigational hazard: (.+) - threat to life and property\\.$",
+    "replace": "航行危险：$1——危及生命与财产安全。",
+    "id": "rule.navigational_hazard_threat_t.ed7391"
+  },
+  {
+    "panel": "",
+    "pattern": "^Navigational hazard: (.+) - violent non-state actors\\.$",
+    "replace": "航行危险：$1——存在暴力非国家武装。",
+    "id": "rule.navigational_hazard_violent_.4ef6b8"
+  },
+  {
+    "panel": "",
+    "pattern": "^DAYS SINCE LAST ACCIDENT: ([0-9]{2})$",
+    "replace": "距离上次事故天数：$1",
+    "id": "rule.days_since_last_accident_0_9.ef6bb7"
+  },
+  {
+    "panel": "",
+    "pattern": "^Hey! Where's platform ([A-Za-z0-9-]+)\\? I need to board there in a few minutes!$",
+    "replace": "喂！$1号站台在哪儿？我几分钟后就得在那里登船！",
+    "id": "rule.hey_where_s_platform_a_za_z0.2b7c49"
+  },
+  {
+    "panel": "",
+    "pattern": "^I'm writing a new song called '([^']+)\\.' Nobody seems to like it\\. What do you think\\?$",
+    "replace": "我正在写一首叫《$1》的新歌，好像没人喜欢。你觉得怎么样？",
+    "id": "rule.i_m_writing_a_new_song_calle.c9e068"
+  },
+  {
+    "panel": "",
+    "pattern": "^Dear traveler: we recommend you to have dinner in our local pub '([^']+)'\\. You will not be disappointed\\.$",
+    "replace": "尊敬的旅客：我们推荐您在本地酒吧“$1”享用晚餐，定不会让您失望。",
+    "id": "rule.dear_traveler_we_recommend_y.06ef68"
+  },
+  {
+    "panel": "",
+    "pattern": "^Dear traveler: we recommend you to have dinner in our local restaurant '([^']+)'\\. You will not be disappointed\\.$",
+    "replace": "尊敬的旅客：我们推荐您在本地餐厅“$1”享用晚餐，定不会让您失望。",
+    "id": "rule.dear_traveler_we_recommend_y.ccc479"
+  },
+  {
+    "panel": "",
+    "pattern": "^Dear traveler: we recommend you to have dinner in our local cafe '([^']+)'\\. You will not be disappointed\\.$",
+    "replace": "尊敬的旅客：我们推荐您在本地咖啡馆“$1”享用晚餐，定不会让您失望。",
+    "id": "rule.dear_traveler_we_recommend_y.5ba120"
+  },
+  {
+    "panel": "",
+    "pattern": "^This is the final boarding call for passengers ([^,]+), ([^,]+), and ([^.]+)\\. Please proceed to platform ([A-Za-z0-9-]+) for immediate boarding\\.$",
+    "replace": "这是旅客 $1、$2 与 $3 的最后登船广播。请立即前往$4号站台登船。",
+    "id": "rule.this_is_the_final_boarding_c.8ad76f"
+  },
+  {
+    "panel": "",
+    "pattern": "^Yo, yo, yo, what's up, suckers! I'm high on ([^!]+)! Wanna freebie\\? No\\? Coward!$",
+    "replace": "哟哟哟，伙计们怎么样！我正嗨着$1呢！想来点免费的吗？不要？胆小鬼！",
+    "id": "rule.yo_yo_yo_what_s_up_suckers_i.46c726"
+  },
+  {
+    "panel": "",
+    "pattern": "^Whatever you do, don't try the ([^.]+)\\. That stuff's nasty\\.$",
+    "replace": "不管怎样，千万别碰$1。那玩意儿太要命了。",
+    "id": "rule.whatever_you_do_don_t_try_th.a23717"
+  },
+  {
+    "panel": "",
+    "pattern": "^Incoming Korath Fleet in ([0-9A-F]{2}) days ([0-9A-F]{2}) hours\\. Threat Sierra-([0-9A-F]{2})\\.$",
+    "replace": "科拉斯舰队预计在$1天$2小时后抵达。威胁等级：塞拉-$3。",
+    "id": "rule.incoming_korath_fleet_in_0_9.b680fd"
+  },
+  {
+    "panel": "",
+    "pattern": "^Incoming Korath Ship in ([0-9A-F]{2}) days ([0-9A-F]{2}) hours\\. Threat Sierra-([0-9A-F]{2})\\.$",
+    "replace": "科拉斯舰船预计在$1天$2小时后抵达。威胁等级：塞拉-$3。",
+    "id": "rule.incoming_korath_ship_in_0_9a.bfcaad"
+  },
+  {
+    "panel": "",
+    "pattern": "^A (Shuttle|Heavy Shuttle|Star Barge|Berserker|Fury|Hawk|Wasp|Scrapper) lands on a pad meant for heavier ships\\. Air traffic control is immediately upon the captain to move (?:his|her|their) vessel, but the captain (.+)$",
+    "replace": "一艘$1降落在了专供重型舰船使用的停机坪上。空中交通管制立即要求舰长移开飞船，但舰长$2",
+    "id": "rule.a_shuttle_heavy_shuttle_star.23b50c"
+  },
+  {
+    "panel": "",
+    "pattern": "^\\t?Following Plume's videos step by step, the whole procedure turns out to be quite straightforward and clean\\. After a little more than an hour your cargo bay has filled with Ka'het machinery of all kinds, connected to the Research Laboratory with a series of increasingly cumbersome adapters\\. You label them with the name of the Ka'het, which appears to have been ([^.]+)\\. Now that the job is done, you could spend some more time looting the slug's conventional outfits - with the caveat that the chances of another Ka'het noticing your presence would be quite high\\.$",
+    "replace": "\t按照普卢姆的视频一步步操作，整个过程出乎意料地顺利而利落。一个多小时后，你的货舱里装满了各式卡赫特机械装置，它们通过一连串越来越笨重的转接器连向研究实验室。你给这些装置贴上了那只卡赫特的名字标签——它似乎名为$1。既然任务已经完成，你可以再花些时间搜刮这只巨虫的常规装备，不过另一只卡赫特察觉你存在的风险也会随之大增。",
+    "id": "rule.t_following_plume_s_videos_s.9d4765"
+  },
+  {
+    "panel": "",
+    "pattern": "^You paid ([0-9,]+ credits) in (crew salaries|maintenance|mortgages|fines|debt)\\.$",
+    "replace": "你支付了$1的$2。",
+    "id": "rule.you_paid_0_9_credits_in_crew.d27fc8"
+  },
+  {
+    "panel": "",
+    "pattern": "^You paid ([0-9,]+ credits) in (crew salaries|maintenance|mortgages|fines|debt) and ([0-9,]+ credits) in (crew salaries|maintenance|mortgages|fines|debt)\\.$",
+    "replace": "你支付了$1的$2以及$3的$4。",
+    "id": "rule.you_paid_0_9_credits_in_crew.29d4ab"
+  },
+  {
+    "panel": "",
+    "pattern": "^Sell (.+) for ([0-9,]+ credits)\\?$",
+    "replace": "以$2出售$1？",
+    "id": "rule.sell_for_0_9_credits.9172aa"
+  },
+  {
+    "panel": "",
+    "pattern": "^and ([0-9,.]+ tons?) more\\.$",
+    "replace": "以及其他$1。",
+    "id": "rule.and_0_9_tons_more.e2b885"
+  },
+  {
+    "panel": "",
+    "pattern": "^and ([0-9,]+) more\\.$",
+    "replace": "以及其他$1项。",
+    "id": "rule.and_0_9_more.3958b0"
+  },
+  {
+    "panel": "",
+    "pattern": "^installed: ([0-9,]+) - ([0-9,]+)$",
+    "replace": "已安装：$1 - $2",
+    "id": "rule.installed_0_9_0_9.c5e2a6"
+  },
+  {
+    "panel": "",
+    "pattern": "^You jettisoned ([0-9,]+ credits) worth of cargo\\.$",
+    "replace": "你抛弃了价值$1的货物。",
+    "id": "rule.you_jettisoned_0_9_credits_w.0bddc7"
+  },
+  {
+    "panel": "",
+    "pattern": "^You jettisoned ([0-9,]+) (.+)$",
+    "replace": "你抛弃了$1件$2",
+    "id": "rule.you_jettisoned_0_9.5e8ecd"
+  },
+  {
+    "panel": "PlayerInfoPanel",
+    "pattern": "^cargo: (.+)$",
+    "replace": "货舱：$1",
+    "id": "player.piracy.cargo_generic"
+  },
+  {
+    "panel": "PlayerInfoPanel",
+    "pattern": "^fleet: (.+)$",
+    "replace": "舰队：$1",
+    "id": "player.piracy.fleet_generic"
+  },
+  {
+    "panel": "MapPanel",
+    "pattern": "^ - ([0-9,]+) on (.+)$",
+    "replace": " - $1台位于$2",
+    "id": "rule.0_9_on.e4765b"
+  },
+  {
+    "panel": "",
+    "pattern": "^This (.+) is carrying:$",
+    "replace": "这艘$1载有：",
+    "id": "rule.this_is_carrying.eaf557"
+  },
+  {
+    "panel": "",
+    "pattern": "^This (.+) is not carrying any cargo\\.$",
+    "replace": "这艘$1未装载任何货物。",
+    "id": "rule.this_is_not_carrying_any_car.ce1595"
+  },
+  {
+    "panel": "",
+    "pattern": "^Your scanners cannot make any sense of the interior of the (.+)\\.$",
+    "replace": "你的扫描仪无法解析这艘$1的内部结构。",
+    "id": "rule.your_scanners_cannot_make_an.a09751"
+  },
+  {
+    "panel": "",
+    "pattern": "^This (.+) is equipped with:$",
+    "replace": "这艘$1装备有：",
+    "id": "rule.this_is_equipped_with.b1befb"
+  },
+  {
+    "panel": "",
+    "pattern": "^This (.+) is not equipped with any outfits\\.$",
+    "replace": "这艘$1未安装任何装备。",
+    "id": "rule.this_is_not_equipped_with_an.52f3fa"
+  },
+  {
+    "panel": "",
+    "pattern": "^Unable to hail target (.+)\\.$",
+    "replace": "无法向目标$1发起通信。",
+    "id": "rule.unable_to_hail_target.977fb4"
+  },
+  {
+    "panel": "",
+    "pattern": "^Unable to send hail: (.+) is entering hyperspace\\.$",
+    "replace": "无法发送通信：$1正在进入超空间。",
+    "id": "rule.unable_to_send_hail_is_enter.b27384"
+  },
+  {
+    "panel": "",
+    "pattern": "^Unable to send hail: (.+) is not inhabited\\.$",
+    "replace": "无法发送通信：$1无人居住。",
+    "id": "rule.unable_to_send_hail_is_not_i.cb826b"
+  },
+  {
+    "panel": "",
+    "pattern": "^and ([0-9,]+) other unique outfits\\.$",
+    "replace": "以及其他$1件独特装备。",
+    "id": "rule.and_0_9_other_unique_outfits.41fa5f"
+  }
+]

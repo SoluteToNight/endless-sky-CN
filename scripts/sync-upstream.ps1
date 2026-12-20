@@ -105,6 +105,31 @@ function Invoke-BuildValidation {
 	}
 }
 
+function Assert-SyncBaseline {
+	param([string]$Target)
+
+	& git merge-base --is-ancestor $Target HEAD
+	Assert-LastExitCode "确认当前分支已包含同步目标 $Target"
+	# Read the committed lock and reuse the release checks without contacting Remis.
+	$check = @'
+import json, sys
+sys.path.insert(0, 'scripts')
+from build_release import read_git_file, verify_localization_inputs
+try:
+    lock = json.loads(read_git_file('HEAD', 'localization/baseline.json'))
+    current = lock.get('upstream_commit')
+    if lock.get('upstream_ref') != 'continuous' or current != sys.argv[1]:
+        sys.exit(f'当前基线: {lock.get("upstream_ref")} / {current}')
+    verify_localization_inputs('HEAD', lock)
+except (ValueError, AttributeError, KeyError, TypeError) as error:
+    sys.exit(f'基线文件无效: {error}')
+'@
+	& $script:pythonPath -B -c $check $Target
+	if ($LASTEXITCODE -ne 0) {
+		throw "基线校验失败。期望 continuous / $Target。请核对并提交 localization/baseline.json 和相关译文，再运行 ./scripts/sync-upstream.ps1 -Finish。"
+	}
+}
+
 function Finish-Sync {
 	param([string]$StateFile)
 
@@ -118,11 +143,17 @@ function Finish-Sync {
 	}
 
 	$syncState = @(Get-Content -LiteralPath $StateFile)
-	if ($syncState.Count -ne 2) {
+	if ($syncState.Count -notin 2, 3) {
 		throw "同步状态格式无效，请由 Agent 检查。"
 	}
 	$oldMaster = $syncState[0]
-	# Preserve the two-line state format for interrupted syncs; origin SHA is informational only.
+	$target = & git rev-parse --verify refs/heads/master
+	Assert-LastExitCode "读取本地 master"
+	# Older two-line states did not record the target; use the fast-forwarded master.
+	if ($syncState.Count -eq 3 -and $syncState[2] -cne $target) {
+		throw "本地 master 已变化（当前 $target，期望 $($syncState[2])），请核对本次同步目标。"
+	}
+	Assert-SyncBaseline $target
 
 	Write-Host "构建验证汉化分支..." -ForegroundColor Yellow
 	Invoke-BuildValidation
@@ -188,12 +219,16 @@ try {
 	if ($behindOrigin -ne 0) {
 		throw "$featureBranch 落后于 origin；请由 Agent 先整合远端提交。"
 	}
-	Set-Content -LiteralPath $stateFile -Value @($oldMaster, $expectedFeature) -Encoding utf8NoBOM
+	$target = & git rev-parse --verify refs/remotes/upstream/master
+	Assert-LastExitCode "读取上游同步目标"
+	& git merge-base --is-ancestor $oldMaster $target
+	Assert-LastExitCode "确认本地 master 可快进至 $target"
+	Set-Content -LiteralPath $stateFile -Value @($oldMaster, $expectedFeature, $target) -Encoding utf8NoBOM
 
 	Write-Host "更新本地 master..." -ForegroundColor Yellow
 	& git switch master
 	Assert-LastExitCode "切换 master"
-	& git merge upstream/master --ff-only
+	& git merge --ff-only $target
 	Assert-LastExitCode "快进 master"
 
 	Write-Host "Rebase $featureBranch..." -ForegroundColor Yellow

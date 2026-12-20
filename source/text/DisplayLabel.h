@@ -6,6 +6,7 @@
 #include "../GameData.h"
 
 #include <string>
+#include <vector>
 
 namespace CjkDisplay {
 	inline std::string LookupRaw(const std::string &text)
@@ -59,6 +60,57 @@ namespace CjkDisplay {
 		}
 
 		return text;
+	}
+
+	inline std::vector<std::string> CreditsLines(const std::string &rawLine)
+	{
+		std::string line = rawLine;
+		if(!line.empty() && line.back() == '\r')
+			line.pop_back();
+		if(line.empty())
+			return {""};
+
+		if(line.size() > 8 && line.compare(0, 8, "version ") == 0)
+		{
+			std::string fmt = GameData::Tooltip("credits: version format");
+			if(!fmt.empty() && fmt.back() == '\n')
+				fmt.pop_back();
+			if(!fmt.empty())
+			{
+				const std::string placeholder = "<version>";
+				size_t pos = fmt.find(placeholder);
+				if(pos != std::string::npos)
+					fmt.replace(pos, placeholder.size(), line.substr(8));
+				return {fmt};
+			}
+			return {line};
+		}
+
+		std::string translated = GameData::Tooltip("credits: " + line);
+		if(translated.empty())
+			return {line};
+		if(translated.back() == '\n')
+			translated.pop_back();
+
+		std::vector<std::string> lines;
+		size_t start = 0;
+		bool first = true;
+		while(true)
+		{
+			size_t end = translated.find('\n', start);
+			std::string piece = (end == std::string::npos)
+				? translated.substr(start)
+				: translated.substr(start, end - start);
+			// Paragraphs::LoadSingle prepends a single tab to every line after the first.
+			if(!first && !piece.empty() && piece.front() == '\t')
+				piece.erase(piece.begin());
+			lines.push_back(std::move(piece));
+			if(end == std::string::npos)
+				break;
+			start = end + 1;
+			first = false;
+		}
+		return lines;
 	}
 }
 

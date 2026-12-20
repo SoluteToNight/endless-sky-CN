@@ -18,6 +18,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "audio/Audio.h"
 #include "Command.h"
 #include "Files.h"
+#include "text/DisplayLabel.h"
 #include "text/Font.h"
 #include "text/FontSet.h"
 #include "text/Format.h"
@@ -68,7 +69,16 @@ MenuPanel::MenuPanel(PlayerInfo &player, UI &gamePanels)
 			auto credit = Format::Split(Files::Read(source / "credits.txt"), "\n");
 			if((credit.size() > 1) || !credit.front().empty())
 			{
-				credits.insert(credits.end(), credit.begin(), credit.end());
+				if(source == Files::Resources())
+				{
+					for(const string &line : credit)
+					{
+						auto localized = CjkDisplay::CreditsLines(line);
+						credits.insert(credits.end(), localized.begin(), localized.end());
+					}
+				}
+				else
+					credits.insert(credits.end(), credit.begin(), credit.end());
 				credits.insert(credits.end(), 15, "");
 			}
 		}

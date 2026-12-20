@@ -245,7 +245,7 @@ def build_plugin_zip(
         'about "注意：本插件仅提供数据层中文译文，需配合支持 FreeType CJK 渲染的 Endless Sky 中文版引擎使用。"\n'
         f'version "{release_tag}"\n'
         "authors\n"
-        '\t"SoluteToNight & Endless Sky CN Contributors"\n'
+        '\t"园丁号（SoluteToNight）"\n'
         "tags\n"
         '\t"localization"\n'
         '\t"zh-CN"\n'
@@ -354,6 +354,9 @@ def render_release_notes(manifest: dict[str, Any]) -> str:
     lines = [
         f"# Endless Sky 简体中文版 `{manifest['release_tag']}`",
         "",
+        "- **汉化作者**：园丁号（SoluteToNight）",
+        "- **开源地址**：https://github.com/SoluteToNight/endless-sky-CN",
+        "- **QQ交流群**：619684526（免费开源严禁倒卖，欢迎加群反馈）",
         f"- **上游基准**：`{manifest['upstream_ref']}` (`{manifest['upstream_sha'][:9]}`)",
         f"- **汉化源码**：`{manifest['build_ref']}` (`{manifest['build_sha'][:9]}`)",
         f"- **构建时间 (UTC)**：`{manifest['built_at_utc']}`",
@@ -397,12 +400,17 @@ def render_release_notes(manifest: dict[str, Any]) -> str:
             "- **Android**：`*-android-unsigned.apk` 需签名后才能安装。"
         )
     lines.extend([
-        "- **仅更新译文**：`*-zh-CN-data.zip` 仅限同一上游基线且匹配的 CJK 构建。"
+        "- **仅更新译文（CJK 构建）**：`*-zh-CN-data.zip` 仅限同一上游基线且匹配的 CJK 构建。"
         "请核对包内 `release_package_manifest.json` 的 `commit_sha` 与已安装版本对应的 "
         "`release-manifest.json` 的 `upstream_sha`，完整 SHA 必须一致。"
         "若不同或无法确认，请在新目录安装完整版，不要覆盖旧目录。",
-        "",
     ])
+    if any("-winmm-Chinese.zip" in art["name"] for art in manifest["artifacts"]):
+        lines.append(
+            "- **原版 / Steam + `winmm.dll` 插件文本包（插件作者：农科院葡萄猪）**：下载 `*-zh-CN-winmm-Chinese.zip`，"
+            "将其重命名为 `Chinese.zip` 后与 `winmm.dll`、`font.ttf` 一同放入原版游戏目录即可使用最新 Remis 译文。"
+        )
+    lines.append("")
     return "\n".join(lines)
 
 
@@ -481,6 +489,7 @@ def main() -> None:
     parser.add_argument("--zh-ui-dir", help="可选：显式指定 zh_ui 目录路径")
     parser.add_argument("--strict-hardcoded", action="store_true", help="硬编码注入存在未命中条目时中止构建")
     parser.add_argument("--skip-build", action="store_true", help="跳过 Windows 构建，可单独构建 Android")
+    parser.add_argument("--skip-winmm-zip", action="store_true", help="跳过生成原版 + winmm.dll (v7.3.x) 兼容词库包 Chinese.zip")
     parser.add_argument("--include-plugin", action="store_true", help="实验性：额外生成插件化译文包（默认关闭，因 ES 插件合并机制会产生重复任务警告与双语追加）")
     parser.add_argument("--skip-installer", action="store_true", help="跳过 NSIS 安装程序生成")
     parser.add_argument("--android-repo", type=Path, help="包含 Android 汉化提交的 endless-mobile Git 仓库")
@@ -607,6 +616,7 @@ def main() -> None:
     worktree_created = False
     hardcoded_report: dict[str, Any] | None = None
     android_meta: dict[str, Any] | None = None
+    winmm_meta: dict[str, Any] | None = None
     artifacts_meta: list[dict[str, Any]] = []
     zh_ui_overlaid: list[str] = []
 
@@ -644,11 +654,36 @@ def main() -> None:
             json.dumps(export_manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
         )
 
-        # 4. Package data zip (and optional experimental plugin zip)
+        # 4. Package data zip (and winmm.dll compatible Chinese.zip / optional experimental plugin zip)
         ver = args.version_label
         data_zip = out_dir / f"EndlessSky-{ver}-zh-CN-data.zip"
         build_data_zip(export_dir, data_zip)
         register_artifact(data_zip, "独立译文覆盖包（含主数据与 _ui，仅限同一上游基线且匹配的 CJK 构建；不确定时请在新目录安装完整版）")
+
+        if not args.skip_winmm_zip:
+            scripts_dir = str(Path(__file__).resolve().parent)
+            if scripts_dir not in sys.path:
+                sys.path.insert(0, scripts_dir)
+            from build_winmm_chinese_zip import build_winmm_chinese_zip
+
+            winmm_zip = out_dir / f"EndlessSky-{ver}-zh-CN-winmm-Chinese.zip"
+            hc_mapping_path = out_dir / "inputs" / "hardcoded_zh.json"
+            winmm_meta = build_winmm_chinese_zip(
+                source_zip=Path(remis_manifest["source_zip_path"]),
+                export_dir=export_dir,
+                output_zip=winmm_zip,
+                compat_dir=REPO_ROOT / "localization" / "winmm_compat",
+                hardcoded_json=hc_mapping_path if hc_mapping_path.is_file() else None,
+            )
+            log(
+                f"winmm 兼容词库包生成完成: {winmm_zip.name} "
+                f"(global={winmm_meta['global_entries']}, templates={winmm_meta['template_entries']}, "
+                f"planets={winmm_meta['entities']['planets']}, systems={winmm_meta['entities']['systems']})"
+            )
+            register_artifact(
+                winmm_zip,
+                "原版 Endless Sky + winmm.dll (v7.3.x) 兼容词库包（改名为 Chinese.zip 放入原版目录即可）",
+            )
 
         if args.include_plugin:
             plugin_zip = out_dir / f"EndlessSky-{ver}-zh-CN-plugin.zip"
@@ -829,6 +864,8 @@ def main() -> None:
     manifest_file = out_dir / "release-manifest.json"
     if android_meta:
         manifest["android"] = android_meta
+    if winmm_meta:
+        manifest["winmm_chinese_zip"] = winmm_meta
     manifest_file.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     notes_file = out_dir / "RELEASE_NOTES.md"

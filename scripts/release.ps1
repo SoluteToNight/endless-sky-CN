@@ -18,6 +18,7 @@
 	[string]$AndroidCommit = "",
 	[switch]$StrictHardcoded,
 	[switch]$SkipBuild,
+	[switch]$SkipWinmmZip,
 	[switch]$IncludePlugin,
 	[switch]$SkipInstaller,
 	[switch]$KeepWorktree,
@@ -80,6 +81,7 @@ if ($OutputRoot) { $pyArgs += @("--output-root", $OutputRoot) }
 if ($ZhUiDir) { $pyArgs += @("--zh-ui-dir", $ZhUiDir) }
 if ($StrictHardcoded) { $pyArgs += "--strict-hardcoded" }
 if ($SkipBuild) { $pyArgs += "--skip-build" }
+if ($SkipWinmmZip) { $pyArgs += "--skip-winmm-zip" }
 if ($IncludePlugin) { $pyArgs += "--include-plugin" }
 if ($SkipInstaller) { $pyArgs += "--skip-installer" }
 if ($AndroidRepo) { $pyArgs += @("--android-repo", $AndroidRepo) }

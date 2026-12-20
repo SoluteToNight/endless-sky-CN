@@ -132,44 +132,44 @@ tip "ship: drone bays:"
 
 
 ## Ship heat and energy summary fields:
-tip "ship: idle:"
+tip "ship: table: idle:"
 	`飞船闲置时（即不开火、不移动、不使用任何其他系统）每秒产生的能量与热量。`
 
-tip "ship: moving:"
+tip "ship: table: moving:"
 	`飞船转向和推进时每秒消耗的能量与产生的热量。若已装备加力燃烧室则包含其耗用；若反向推力的耗用高于正向推力，则以反向推力的耗用计入。这是在“闲置”量之外的部分。`
 
-tip "ship: thrusting:"
+tip "ship: table: thrusting:"
 	`飞船推进时每秒消耗的能量与产生的热量。这是在“闲置”量之外的部分。`
 
-tip "ship: reversing:"
+tip "ship: table: reversing:"
 	`飞船使用反向推进器时每秒消耗的能量与产生的热量。这是在“闲置”量之外的部分。`
 
-tip "ship: afterburner:"
+tip "ship: table: afterburner:"
 	`飞船使用加力燃烧室时每秒消耗的能量与产生的热量。这是在“闲置”量之外的部分。`
 
-tip "ship: turning energy:"
+tip "ship: table: turning:"
 	`飞船转向时每秒消耗的能量与产生的热量。这是在“闲置”量之外的部分。`
 
-tip "ship: firing:"
+tip "ship: table: firing:"
 	`飞船开火所有武器时每秒消耗的能量与产生的热量。这是在“闲置”量之外的部分。请注意，武器在开火瞬间消耗或产生的能量与热量可能高于此值，此处显示的是随时间变化的平均值。`
 
-tip "ship: shields / hull:"
+tip "ship: table: shields / hull:"
 	`飞船同时为护盾充能并修复船体时每秒消耗的能量与产生的热量。这是在“闲置”量之外的部分。`
 
-tip "ship: repairing hull:"
+tip "ship: table: repairing hull:"
 	`飞船修复船体时每秒消耗的能量与产生的热量。这是在“闲置”量之外的部分。`
 
-tip "ship: charging shields:"
+tip "ship: table: charging shields:"
 	`飞船为护盾充能时每秒消耗的能量与产生的热量。这是在“闲置”量之外的部分。`
 
-tip "ship: net change:"
+tip "ship: table: net change:"
 	`以上各项每秒消耗的能量与产生的热量之和，代表所有可能的系统同时运行时的最坏情况。`
 
-tip "ship: capacity:"
+tip "ship: table: capacity:"
 	`能量容量允许飞船临时提取超出自身发电量的能量，安装电池可提升此值。`
 	`热量上限是飞船在不会最终过热的前提下所能承受的最高发热量，并受飞船质量影响。若热量的“净变化”数值大于此值，飞船就可能自行过热。单发热量很高的武器即使“净变化”低于热量上限，也可能使你过热。`
 
-tip "ship: surge:"
+tip "ship: table: surge:"
 	`此船没有能量储存。因此，这是船上任一系统在同一瞬间可提取的最大能量，例如一件武器单发所需的能量。启动所需能量超过此值的系统将无法使用。`
 
 
