@@ -670,7 +670,7 @@ interface "plugins"
 		center -1 -20
 	sprite "ui/very wide button"
 		center -194 210
-	button c "控制[_C]"
+	button c "控制[_c]"
 		center -300 -230
 		dimensions 90 30
 		color medium
@@ -684,7 +684,7 @@ interface "plugins"
 		center -300 -150
 		dimensions 90 30
 		color bright
-	button a "音频[_A]"
+	button a "音频[_a]"
 		center -300 -110
 		dimensions 90 30
 		color medium
@@ -719,7 +719,7 @@ interface "audio"
 		center 285 -82
 	sprite "ui/settings base panel"
 		center -1 -20
-	button c "控制[_C]"
+	button c "控制[_c]"
 		center -300 -230
 		dimensions 90 30
 		color medium
@@ -2513,11 +2513,11 @@ interface "map buttons" bottom right
 	sprite "ui/zoom"
 		from 0 -80 to -90 -130
 	active if "!max zoom"
-	button + "放大[_+]"
+	button + "+"
 		from -10 -90 to -40 -120
 		size 18
 	active if "!min zoom"
-	button - "缩小[_-]"
+	button - "-"
 		from -50 -90 to -80 -120
 		size 18
 
@@ -2568,11 +2568,11 @@ interface "map buttons (small screen)" bottom right
 	sprite "ui/zoom"
 		from 0 -80 to -90 -130
 	active if "!max zoom"
-	button + "放大[_+]"
+	button + "+"
 		from -10 -90 to -40 -120
 		size 18
 	active if "!min zoom"
-	button - "缩小[_-]"
+	button - "-"
 		from -50 -90 to -80 -120
 		size 18
 
@@ -2594,11 +2594,11 @@ interface "map buttons (simplified)" bottom right
 	sprite "ui/zoom"
 		from 0 -80 to -90 -130
 	active if "!max zoom"
-	button + "放大[_+]"
+	button + "+"
 		from -10 -90 to -40 -120
 		size 18
 	active if "!min zoom"
-	button - "缩小[_-]"
+	button - "-"
 		from -50 -90 to -80 -120
 		size 18
 
