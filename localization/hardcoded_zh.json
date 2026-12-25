@@ -572,13 +572,13 @@
     },
     {
       "file": "source/HailPanel.cpp",
-      "line": "\t\t\t\tMessages::Add({\"You bribed the authorities on \" + planet->DisplayName() + \" \"",
-      "zh": "\t\t\t\tMessages::Add({\"你贿赂了 \" + planet->DisplayName() + \" \""
+      "line": "\t\t\t\tstring message = isBribe ? \"You bribed the authorities on \" : \"You paid a landing fee to \";",
+      "zh": "\t\t\t\tstring message = isBribe ? \"你向当地当局支付了贿款：\" : \"你缴纳了降落费：\";"
     },
     {
       "file": "source/HailPanel.cpp",
       "line": "\t\t\t\t\t+ Format::CreditString(bribe) + \" to permit you to land.\",",
-      "zh": "\t\t\t\t\t+ Format::CreditString(bribe) + \" 的当局以获准降落。\","
+      "zh": "\t\t\t\t\t+ Format::CreditString(bribe) + \"，已获准降落。\","
     },
     {
       "file": "source/HailPanel.cpp",
@@ -793,8 +793,8 @@
     },
     {
       "file": "source/PreferencesPanel.cpp",
-      "line": "\t\tGetUI().Push(DialogPanel::Info(\"Menu keybind is not bound or has conflicts.\"));",
-      "zh": "\t\tGetUI().Push(DialogPanel::Info(\"菜单按键未绑定或有冲突。\"));"
+      "line": "\t\t\tmessage = \"The \\\"Show main menu\\\" keybind is not bound or has conflicts. \"",
+      "zh": "\t\t\tmessage = \"“显示主菜单”的按键未绑定或存在冲突。\""
     },
     {
       "file": "source/PreferencesPanel.cpp",
@@ -3118,6 +3118,101 @@
       "file": "source/main.cpp",
       "line": "\t\t\t\t\tmemoryString = \"MEM: \" + Format::Number(virtualMemoryUse / 1048576., 2, false) + \" MB\";",
       "zh": "\t\t\t\t\tmemoryString = \"内存：\" + Format::Number(virtualMemoryUse / 1048576., 2, false) + \" MB\";"
+    },
+    {
+      "file": "source/HailPanel.cpp",
+      "line": "\t\t\tinfo.SetString(\"payment\", requestedToBribeShip ? \"_Pay _Bribe\" : \"_Offer _Bribe\");",
+      "zh": "\t\t\tinfo.SetString(\"payment\", requestedToBribeShip ? \"支付贿款[_P]\" : \"行贿[_P]\");"
+    },
+    {
+      "file": "source/HailPanel.cpp",
+      "line": "\t\tinfo.SetString(\"payment\", ((gov && gov->IsEnemy()) || planet->GetPort().LandingPaymentIsBribe()) ? \"_Pay _Bribe\"",
+      "zh": "\t\tinfo.SetString(\"payment\", ((gov && gov->IsEnemy()) || planet->GetPort().LandingPaymentIsBribe()) ? \"支付贿款[_P]\""
+    },
+    {
+      "file": "source/HailPanel.cpp",
+      "line": "\t\t\t: \"_Pay Landing Fee\");",
+      "zh": "\t\t\t: \"支付降落费[_P]\");"
+    },
+    {
+      "file": "source/PreferencesPanel.cpp",
+      "line": "\t\t\t\t\"A profile cannot be saved without a valid menu keybind.\\n\";",
+      "zh": "\t\t\t\t\"未设置有效的菜单快捷键，无法保存控制方案。\\n\";"
+    },
+    {
+      "file": "source/PreferencesPanel.cpp",
+      "line": "\t\t\tmessage = \"Select \\\"Save\\\" to save your changes. \"",
+      "zh": "\t\t\tmessage = \"选择“保存”以保存更改。\""
+    },
+    {
+      "file": "source/PreferencesPanel.cpp",
+      "line": "\t\t\t\t\"A custom profile may not have the same name as a default profile.\\n\";",
+      "zh": "\t\t\t\t\"自定义控制方案不得与默认方案同名。\\n\";"
+    },
+    {
+      "file": "source/PreferencesPanel.cpp",
+      "line": "\t\t\t\"Select \\\"Discard\\\" to revert all unsaved changes.\\n\" +",
+      "zh": "\t\t\t\"选择“放弃”以撤销所有尚未保存的更改。\\n\" +"
+    },
+    {
+      "file": "source/PreferencesPanel.cpp",
+      "line": "\t\t\t\"Select \\\"Cancel\\\" to close this dialog and make further changes.\",",
+      "zh": "\t\t\t\"选择“取消”以关闭此对话框并继续修改。\","
+    },
+    {
+      "file": "source/PreferencesPanel.cpp",
+      "line": "\t\t\tDialogPanel::FunctionButton(this, \"Save\", 's', &PreferencesPanel::RequestSaveControls),",
+      "zh": "\t\t\tDialogPanel::FunctionButton(this, \"保存\", 's', &PreferencesPanel::RequestSaveControls),"
+    },
+    {
+      "file": "source/PreferencesPanel.cpp",
+      "line": "\t\t\tDialogPanel::FunctionButton(\"Discard\", 'd',",
+      "zh": "\t\t\tDialogPanel::FunctionButton(\"放弃\", 'd',"
+    },
+    {
+      "file": "source/PreferencesPanel.cpp",
+      "line": "\t\t\t\"Are you sure you want to save over top of the selected controls profile file, \\\"\"",
+      "zh": "\t\t\t\"确定要覆盖选中的控制方案文件“\""
+    },
+    {
+      "file": "source/PreferencesPanel.cpp",
+      "line": "\t\t\t+ profileName + \"\\\"?\", Truncate::NONE, true));",
+      "zh": "\t\t\t+ profileName + \"”吗？\", Truncate::NONE, true));"
+    },
+    {
+      "file": "source/PreferencesPanel.cpp",
+      "line": "\t\t\"Select a saved controls profile:\",",
+      "zh": "\t\t\"请选择已保存的控制方案：\","
+    },
+    {
+      "file": "source/PreferencesPanel.cpp",
+      "line": "\t\tDialogPanel::FunctionButton(this, \"Load\", 'l', &PreferencesPanel::LoadProfile),",
+      "zh": "\t\tDialogPanel::FunctionButton(this, \"加载\", 'l', &PreferencesPanel::LoadProfile),"
+    },
+    {
+      "file": "source/PreferencesPanel.cpp",
+      "line": "\t\tDialogPanel::FunctionButton(this, \"Delete\", SDLK_DELETE,",
+      "zh": "\t\tDialogPanel::FunctionButton(this, \"删除\", SDLK_DELETE,"
+    },
+    {
+      "file": "source/PreferencesPanel.cpp",
+      "line": "\t\t\t\t\tGetUI().Push(DialogPanel::Info(\"Deleting pilot files failed.\"));",
+      "zh": "\t\t\t\t\tGetUI().Push(DialogPanel::Info(\"删除控制方案文件失败。\"));"
+    },
+    {
+      "file": "source/PreferencesPanel.cpp",
+      "line": "\t\t\"Are you sure you want to delete the selected controls profile file, \\\"\"",
+      "zh": "\t\t\"确定要删除选中的控制方案文件“\""
+    },
+    {
+      "file": "source/PreferencesPanel.cpp",
+      "line": "\t\t+ profileName + \"\\\"?\", 1, Truncate::NONE, true));",
+      "zh": "\t\t+ profileName + \"”吗？\", 1, Truncate::NONE, true));"
+    },
+    {
+      "file": "source/OutfitterPanel.cpp",
+      "line": "\t\tresult = MoveOutfit(OutfitLocation::Storage, OutfitLocation::Cargo, \"load\");",
+      "zh": "\t\tresult = MoveOutfit(OutfitLocation::Storage, OutfitLocation::Cargo, \"装入\");"
     }
   ]
 }

@@ -174,9 +174,6 @@ tip "display label: Default max escort count"
 tip "display label: Default max escort crew"
 	"默认护航舰船员上限"
 
-tip "display label: Defer loading images"
-	"延迟加载图像"
-
 tip "display label: Depreciation Settings"
 	"折旧设置"
 

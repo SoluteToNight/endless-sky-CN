@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "upstream_ref": "continuous",
-  "upstream_commit": "8d2a587513f1013887064d196c4fde668b51b98c",
+  "upstream_commit": "a7adf423583b4b9b0cdfada68e0a123ea1d8121a",
   "ui_coverage": {
     "flight checks.txt": {
       "display_tokens": 10,
@@ -12,8 +12,10 @@
       "translated_tokens": 115
     },
     "interfaces.txt": {
-      "display_tokens": 246,
-      "translated_tokens": 243
+      "display_tokens": 217,
+      "translated_tokens": 208,
+      "intentional_literal_tokens": 6,
+      "empty_tokens": 3
     },
     "landing messages.txt": {
       "display_tokens": 8,
@@ -32,8 +34,8 @@
       "translated_tokens": 0
     },
     "tooltips.txt": {
-      "display_tokens": 806,
-      "translated_tokens": 806
+      "display_tokens": 805,
+      "translated_tokens": 805
     },
     "capacities.txt": {
       "display_tokens": 15,
@@ -53,7 +55,11 @@
     "rule_prompt_moved": 17,
     "reviewed_replacements": 19,
     "display_labels_for_version": 481,
-    "post_baseline_rows_migrated_to_display": 40
+    "post_baseline_rows_migrated_to_display": 40,
+    "sync_exact_entries": 625,
+    "sync_new_display_entries": 19,
+    "sync_replaced_stale_entries": 2,
+    "sync_adjusted_existing_display_entries": 1
   },
   "unmatched_donor_rows": [
     {
@@ -73,16 +79,16 @@
   ],
   "sha256": {
     "localization/zh_ui/capacities.txt": "5b116c4c3645ef1dff8139d02a2366d14b464d02c5d2256030775223d9e4c23f",
-    "localization/zh_ui/display labels.txt": "3128cda6b4b1ee3a6488c171245a75acd10e97077c35aa96bdf5c87f303265ab",
+    "localization/zh_ui/display labels.txt": "466623518b6f99dd134af35161e5e1d122aa07cb067111a082d6ef2eea33c64d",
     "localization/zh_ui/flight checks.txt": "39fa72fc2b3f711b70458bff368618c45c09d86dba6758e8ce35b2492a668ade",
     "localization/zh_ui/help.txt": "bb637421ef21af2dff2c93c4350ac86355eb34bc5aead9fc18d51395aca6543c",
-    "localization/zh_ui/interfaces.txt": "e81a7c293780b87121ece1ec26011250b40c6d35b775fc7bca2d34a65ed13b7d",
+    "localization/zh_ui/interfaces.txt": "0150b661dd13708d3f64679f5851977261a788809153279761373d656f701c8d",
     "localization/zh_ui/landing messages.txt": "33768672191d0a78db9ec247cdc2a85ee4af56bd1d02c0cb702d47edda42f6a5",
     "localization/zh_ui/messages.txt": "e48f69d020f54c59ac22164c7d47e15b408e67db0fb5ba2202bc6c5c5522864b",
     "localization/zh_ui/ratings.txt": "6aae80dea0237898a27e89d4f51380b9dc18d7a443cff897a50e602bc1e7d04f",
     "localization/zh_ui/swizzles.txt": "c7569e2c031d86a3157f905d78a3b242d978d9f1da913ed0e9e5551228f18b2c",
-    "localization/zh_ui/tooltips.txt": "ff17d1025c6edb6e5741cf86c74b027e606bc0f4abfbc2e23c6e8d4eb03c02a3",
-    "localization/hardcoded_zh.json": "b0657bdb10990217045705fadb965aa251e166d917c368994bce5d20b2f6ec27",
+    "localization/zh_ui/tooltips.txt": "028df6b5cf818f2a4e6fcfd4bdd5fae930a842546b51991de40c21fd01952a95",
+    "localization/hardcoded_zh.json": "02e2defba0cbdac1f16dab1af2ef54c53343c89b248a7577d6e2daa5f97d1530",
     "scripts/inject_hardcoded.py": "9731237fe7870dda8617281a67d4e383a5488943c076638453efbb35ee5f8d27"
   }
 }

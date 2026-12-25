@@ -1674,9 +1674,6 @@ tip "Render motion blur"
 tip "Reduce large graphics"
 	`将非常大（≥100万像素）或所有图形的大小缩小至一半。UI精灵除外。（不建议在高分辨率显示器上使用，但可用于释放内存。需要重启游戏。）`
 
-tip "Defer loading images"
-	`延迟加载某些图像，使其在需要时才加载，而非在游戏首次打开时加载。这将加快启动速度并降低显存使用，但可能会在精灵加载时出现闪现。建议显存低的系统使用。（需重启游戏。）`
-
 tip "Draw background haze"
 	`在飞行时显示背景阴霾。`
 
