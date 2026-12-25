@@ -81,8 +81,8 @@ public:
 
 private:
 	void Wrap();
-	void AdjustLine(size_t &lineBegin, int &lineWidth, bool isEnd);
-	int Space(char c) const;
+	void AdjustLine(size_t &lineBegin, float &lineWidth, bool isEnd);
+	float Space(char c) const;
 
 
 private:
@@ -93,12 +93,12 @@ private:
 
 		size_t Index() const;
 		size_t Length() const;
-		Point Pos() const;
+		Point Pos(const Point &topLeft) const;
 
 	private:
 		size_t index = 0;
 		size_t length = 0;
-		int x = 0;
+		float x = 0.f;
 		int y = 0;
 
 		friend class WrappedText;
@@ -108,7 +108,7 @@ private:
 private:
 	const Font *font = nullptr;
 
-	int space = 0;
+	float space = 0.f;
 	int wrapWidth = 1000;
 	int tabWidth = 0;
 	int lineHeight = 0;

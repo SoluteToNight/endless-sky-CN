@@ -80,12 +80,12 @@ void Font::Load(const vector<filesystem::path> &fontPaths, int size)
 	// Extract metrics from the primary font.
 	FT_Face primary = faces[0];
 	height = (primary->size->metrics.height >> 6) / renderScale;
-	ascender = (primary->size->metrics.ascender >> 6) / renderScale;
+	ascender = primary->size->metrics.ascender / (64.f * renderScale);
 
 	// Measure space width.
 	FT_UInt spaceIndex = FT_Get_Char_Index(primary, ' ');
 	if(spaceIndex && !FT_Load_Glyph(primary, spaceIndex, FT_LOAD_DEFAULT))
-		space = (primary->glyph->advance.x >> 6) / renderScale;
+		space = primary->glyph->advance.x / (64.f * renderScale);
 
 	widthEllipses = WidthRawString("...");
 	SetUpShader();
@@ -111,7 +111,9 @@ GlyphCache &Font::GetGlyphMetrics(char32_t codepoint) const
 		FT_GlyphSlot slot = face->glyph;
 		glyph.face = face;
 		glyph.index = index;
-		glyph.advance = (slot->advance.x >> 6) / renderScale;
+		// Keep fractional logical pixels from the oversampled raster. Rounding
+		// each glyph here compresses words and causes cumulative layout error.
+		glyph.advance = slot->advance.x / (64.f * renderScale);
 		if(slot->format == FT_GLYPH_FORMAT_BITMAP)
 			glyph.isWhitespace = !slot->bitmap.width || !slot->bitmap.rows;
 		else if(slot->format == FT_GLYPH_FORMAT_OUTLINE)
@@ -194,8 +196,10 @@ bool Font::LoadGlyphBitmap(GlyphCache &glyph) const
 
 	page->Upload(x, y, bitmap.width, bitmap.rows, pixels);
 	glyph.texture = page->Texture();
-	glyph.bearingX = slot->bitmap_left / renderScale;
-	glyph.bearingY = slot->bitmap_top / renderScale;
+	// bitmap_left and bitmap_top are integer raster pixels, not logical pixels.
+	// Retain their fractional bearing so every glyph uses the same baseline.
+	glyph.bearingX = static_cast<float>(slot->bitmap_left) / renderScale;
+	glyph.bearingY = static_cast<float>(slot->bitmap_top) / renderScale;
 	glyph.bitmapW = bitmap.width;
 	glyph.bitmapH = bitmap.rows;
 	glyph.uvRect[0] = static_cast<float>(x) / page->Width();
@@ -263,27 +267,27 @@ Font::Batch::Batch(const Font &font, const Color &color) noexcept
 
 void Font::Batch::Add(string_view text, const Point &point)
 {
-	AddAliased(text, round(point.X()), round(point.Y()));
+	AddAliased(text, point.X(), round(point.Y()));
 }
 
 
 
 void Font::Batch::Add(const DisplayText &text, const Point &point)
 {
-	AddAliased(text, round(point.X()), round(point.Y()));
+	AddAliased(text, point.X(), round(point.Y()));
 }
 
 
 
 void Font::Batch::AddAliased(const DisplayText &text, double x, double y)
 {
-	int width = -1;
+	float width = -1.f;
 	const string truncText = font.TruncateText(text, width);
 	const auto &layout = text.GetLayout();
 	if(width >= 0)
 	{
 		if(layout.align == Alignment::CENTER)
-			x += (layout.width - width) / 2;
+			x += trunc((layout.width - width) / 2.f);
 		else if(layout.align == Alignment::RIGHT)
 			x += layout.width - width;
 	}
@@ -463,23 +467,23 @@ void Font::DrawBatch(GLuint texture, const GLfloat *color, const vector<GLfloat>
 
 int Font::Width(const string &str, char after) const
 {
-	return WidthRawString(str, after);
+	return static_cast<int>(ceil(WidthRawString(str, after)));
 }
 
 
 
 int Font::Width(const char *str, size_t length, char after) const
 {
-	return WidthRawString(string_view(str, length), after);
+	return static_cast<int>(ceil(WidthRawString(string_view(str, length), after)));
 }
 
 
 
 int Font::FormattedWidth(const DisplayText &text, char after) const
 {
-	int width = -1;
+	float width = -1.f;
 	const string truncText = TruncateText(text, width);
-	return width < 0 ? WidthRawString(truncText.c_str(), after) : width;
+	return static_cast<int>(ceil(width < 0.f ? WidthRawString(truncText.c_str(), after) : width));
 }
 
 
@@ -493,7 +497,7 @@ int Font::Height() const noexcept
 
 int Font::Space() const noexcept
 {
-	return space;
+	return static_cast<int>(ceil(space));
 }
 
 
@@ -505,9 +509,9 @@ void Font::ShowUnderlines(bool show) noexcept
 
 
 
-int Font::WidthRawString(string_view str, char after) const
+float Font::WidthRawString(string_view str, char after) const
 {
-	int width = 0;
+	float width = 0.f;
 	size_t pos = 0;
 	// Preserve the old C-string width behavior for embedded NULs.
 	const string_view sv = str.substr(0, str.find('\0'));
@@ -542,7 +546,7 @@ int Font::WidthRawString(string_view str, char after) const
 
 
 
-string Font::TruncateText(const DisplayText &text, int &width) const
+string Font::TruncateText(const DisplayText &text, float &width) const
 {
 	width = -1;
 	const auto &layout = text.GetLayout();
@@ -567,7 +571,7 @@ string Font::TruncateText(const DisplayText &text, int &width) const
 
 
 
-string Font::TruncateBack(const string &str, int &width) const
+string Font::TruncateBack(const string &str, float &width) const
 {
 	return TruncateEndsOrMiddle(str, width,
 		[](const string &str, const vector<size_t> &offsets, int charCount)
@@ -578,7 +582,7 @@ string Font::TruncateBack(const string &str, int &width) const
 
 
 
-string Font::TruncateFront(const string &str, int &width) const
+string Font::TruncateFront(const string &str, float &width) const
 {
 	return TruncateEndsOrMiddle(str, width,
 		[](const string &str, const vector<size_t> &offsets, int charCount)
@@ -589,7 +593,7 @@ string Font::TruncateFront(const string &str, int &width) const
 
 
 
-string Font::TruncateMiddle(const string &str, int &width) const
+string Font::TruncateMiddle(const string &str, float &width) const
 {
 	return TruncateEndsOrMiddle(str, width,
 		[](const string &str, const vector<size_t> &offsets, int charCount)
@@ -604,10 +608,10 @@ string Font::TruncateMiddle(const string &str, int &width) const
 
 
 
-string Font::TruncateEndsOrMiddle(const string &str, int &width,
+string Font::TruncateEndsOrMiddle(const string &str, float &width,
 	function<string(const string &, const vector<size_t> &, int)> getResultString) const
 {
-	int firstWidth = WidthRawString(str.c_str());
+	const float firstWidth = WidthRawString(str.c_str());
 	if(firstWidth <= width)
 	{
 		width = firstWidth;
@@ -625,13 +629,13 @@ string Font::TruncateEndsOrMiddle(const string &str, int &width,
 	offsets.push_back(str.length());
 
 	int workingChars = 0;
-	int workingWidth = 0;
+	float workingWidth = widthEllipses;
 
 	int low = 0, high = offsets.size() - 2;
 	while(low <= high)
 	{
 		int nextChars = (low + high) / 2;
-		int nextWidth = WidthRawString(getResultString(str, offsets, nextChars).c_str());
+		const float nextWidth = WidthRawString(getResultString(str, offsets, nextChars).c_str());
 		if(nextWidth <= width)
 		{
 			if(nextChars > workingChars)

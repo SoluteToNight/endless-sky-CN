@@ -20,6 +20,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "Utf8.h"
 
 #include <algorithm>
+#include <cmath>
 #include <cstring>
 #include <string_view>
 
@@ -89,8 +90,8 @@ void WrappedText::SetFont(const Font &font)
 {
 	this->font = &font;
 
-	space = font.Space();
-	SetTabWidth(4 * space);
+	space = font.space;
+	SetTabWidth(static_cast<int>(ceil(4.f * space)));
 	SetLineHeight(font.Height() * 120 / 100);
 	SetParagraphBreak(font.Height() * 40 / 100);
 }
@@ -201,7 +202,7 @@ void WrappedText::Draw(const Point &topLeft, const Color &color) const
 
 	if(truncate == Truncate::NONE)
 		for(const Word &w : words)
-			batch.Add(source.substr(w.Index(), w.Length()), w.Pos() + topLeft);
+			batch.Add(source.substr(w.Index(), w.Length()), w.Pos(topLeft));
 	else
 	{
 		// Currently, we only apply truncation to a line if it contains a single word.
@@ -210,9 +211,9 @@ void WrappedText::Draw(const Point &topLeft, const Color &color) const
 		{
 			const Word &w = words[i];
 			if(h == w.y && (i != words.size() - 1 && w.y == words[i + 1].y))
-				batch.Add(source.substr(w.Index(), w.Length()), w.Pos() + topLeft);
+				batch.Add(source.substr(w.Index(), w.Length()), w.Pos(topLeft));
 			else
-				batch.Add({string(source.substr(w.Index(), w.Length())), {wrapWidth, truncate}}, w.Pos() + topLeft);
+				batch.Add({string(source.substr(w.Index(), w.Length())), {wrapWidth, truncate}}, w.Pos(topLeft));
 			h = w.y;
 		}
 	}
@@ -235,9 +236,13 @@ size_t WrappedText::Word::Length() const
 
 
 
-Point WrappedText::Word::Pos() const
+Point WrappedText::Word::Pos(const Point &topLeft) const
 {
-	return Point(x, y);
+	// Round the draw anchor as before, but keep the fractional part of the
+	// layout offset instead of rounding every word independently.
+	const float integralX = trunc(x);
+	return Point(round(topLeft.X() + integralX) + (x - integralX),
+		topLeft.Y() + y);
 }
 
 
@@ -257,7 +262,7 @@ void WrappedText::Wrap()
 
 	// Keep track of how wide the current line is. This is just so we know how
 	// much extra space must be allotted by the alignment code.
-	int lineWidth = 0;
+	float lineWidth = 0.f;
 	// This is the index in the "words" vector of the first word on this line.
 	size_t lineBegin = 0;
 
@@ -275,7 +280,7 @@ void WrappedText::Wrap()
 			// Break the string at this point, and measure the word's width.
 			text[charStart] = '\0';
 			word.length = charStart - word.index;
-			const int width = font->Width(text.c_str() + word.index, word.length, '\0');
+			const float width = font->WidthRawString(string_view(text).substr(word.index, word.length));
 			if(word.x + width > wrapWidth)
 			{
 				// If adding this word would overflow the length of the line,
@@ -315,7 +320,7 @@ void WrappedText::Wrap()
 			{
 				traversingWord = false;
 				word.length = charStart - word.index;
-				const int width = font->Width(text.c_str() + word.index, word.length, '\0');
+				const float width = font->WidthRawString(string_view(text).substr(word.index, word.length));
 				if(word.x + width > wrapWidth)
 				{
 					word.y += lineHeight;
@@ -336,7 +341,7 @@ void WrappedText::Wrap()
 				pos = next;
 			}
 			const size_t cjkLength = pos - charStart;
-			const int cjkWidth = font->Width(text.c_str() + charStart, cjkLength, '\0');
+			const float cjkWidth = font->WidthRawString(string_view(text).substr(charStart, cjkLength));
 			if(word.x + cjkWidth > wrapWidth && lineBegin < words.size())
 			{
 				word.y += lineHeight;
@@ -368,7 +373,7 @@ void WrappedText::Wrap()
 	if(traversingWord)
 	{
 		word.length = text.length() - word.index;
-		const int width = font->Width(text.c_str() + word.index, word.length, '\0');
+		const float width = font->WidthRawString(string_view(text).substr(word.index, word.length));
 		if(word.x + width > wrapWidth)
 		{
 			// If adding this word would overflow the length of the line,
@@ -401,13 +406,12 @@ void WrappedText::Wrap()
 
 
 
-void WrappedText::AdjustLine(size_t &lineBegin, int &lineWidth, bool isEnd)
+void WrappedText::AdjustLine(size_t &lineBegin, float &lineWidth, bool isEnd)
 {
 	int wordCount = static_cast<int>(words.size() - lineBegin);
-	int extraSpace = wrapWidth - lineWidth;
+	const float extraSpace = wrapWidth - lineWidth;
 
-	if(lineWidth > longestLineWidth)
-		longestLineWidth = lineWidth;
+	longestLineWidth = max(longestLineWidth, static_cast<int>(ceil(lineWidth)));
 
 	// Figure out how much space is left over. Depending on the alignment, we
 	// will add that space to the left, to the right, to both sides, or to the
@@ -426,18 +430,18 @@ void WrappedText::AdjustLine(size_t &lineBegin, int &lineWidth, bool isEnd)
 	}
 	else if(alignment == Alignment::CENTER || alignment == Alignment::RIGHT)
 	{
-		int shift = (alignment == Alignment::CENTER) ? extraSpace / 2 : extraSpace;
+		const float shift = (alignment == Alignment::CENTER) ? trunc(extraSpace / 2.f) : extraSpace;
 		for(int i = 0; i < wordCount; ++i)
 			words[lineBegin + i].x += shift;
 	}
 
 	lineBegin = words.size();
-	lineWidth = 0;
+	lineWidth = 0.f;
 }
 
 
 
-int WrappedText::Space(char c) const
+float WrappedText::Space(char c) const
 {
 	return (c == ' ') ? space : (c == '\t') ? tabWidth : 0;
 }

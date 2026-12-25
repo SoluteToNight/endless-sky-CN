@@ -42,7 +42,7 @@ class Point;
 class Font {
 public:
 	// A batch for one font and color on the current render target. Runs keep
-	// their original positions and order; a texture page change submits the
+	// their layout positions (including fractional x offsets) and order; a texture page change submits the
 	// preceding glyphs before the next page is used.
 	class Batch {
 	public:
@@ -99,14 +99,16 @@ private:
 	void DrawBatch(GLuint texture, const GLfloat *color, const std::vector<GLfloat> &vertices) const;
 	void SetUpShader();
 
-	int WidthRawString(std::string_view str, char after = ' ') const;
+	// Exact logical advance for wrapping, formatting and truncation. Public
+	// integer width queries round up the *whole* run, not individual glyphs.
+	float WidthRawString(std::string_view str, char after = ' ') const;
 
-	std::string TruncateText(const DisplayText &text, int &width) const;
-	std::string TruncateBack(const std::string &str, int &width) const;
-	std::string TruncateFront(const std::string &str, int &width) const;
-	std::string TruncateMiddle(const std::string &str, int &width) const;
+	std::string TruncateText(const DisplayText &text, float &width) const;
+	std::string TruncateBack(const std::string &str, float &width) const;
+	std::string TruncateFront(const std::string &str, float &width) const;
+	std::string TruncateMiddle(const std::string &str, float &width) const;
 
-	std::string TruncateEndsOrMiddle(const std::string &str, int &width,
+	std::string TruncateEndsOrMiddle(const std::string &str, float &width,
 		std::function<std::string(const std::string &, const std::vector<size_t> &, int)> getResultString) const;
 
 private:
@@ -118,14 +120,16 @@ private:
 	mutable std::unordered_map<char32_t, GlyphCache> cache;
 
 	int height = 0;
-	int ascender = 0;
-	int space = 0;
+	float ascender = 0.f;
+	float space = 0.f;
 	int renderScale = 2;
 	mutable int screenWidth = 0;
 	mutable int screenHeight = 0;
 	mutable GLfloat scale[2]{0.f, 0.f};
 
-	int widthEllipses = 0;
+	float widthEllipses = 0.f;
 
 	static constexpr int ATLAS_PAGE_SIZE = 1024;
+
+	friend class WrappedText;
 };
