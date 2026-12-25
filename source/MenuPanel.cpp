@@ -71,14 +71,14 @@ MenuPanel::MenuPanel(PlayerInfo &player, UI &gamePanels)
 			{
 				if(source == Files::Resources())
 				{
-					for(const string &line : credit)
+					auto notice = CjkDisplay::CreditsNoticeLines();
+					if(!notice.empty())
 					{
-						auto localized = CjkDisplay::CreditsLines(line);
-						credits.insert(credits.end(), localized.begin(), localized.end());
+						credits.insert(credits.end(), notice.begin(), notice.end());
+						credits.emplace_back();
 					}
 				}
-				else
-					credits.insert(credits.end(), credit.begin(), credit.end());
+				credits.insert(credits.end(), credit.begin(), credit.end());
 				credits.insert(credits.end(), 15, "");
 			}
 		}

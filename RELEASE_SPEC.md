@@ -9,7 +9,7 @@
 本项目长期并行维护**两条分发路径**，共用同一套 AgenticRemis 译文与 UI 词表、汉化作者署名「园丁号（SoluteToNight）」、开源地址 `https://github.com/SoluteToNight/endless-sky-CN` 与 QQ 交流群 `619684526`：
 
 1. **路径一：`winmm.dll` 插件对应文本包（`EndlessSky-<ver>-zh-CN-winmm-Chinese.zip`）**：面向原版 / Steam 游戏 + 农科院葡萄猪的 `winmm.dll` 汉化插件，在 `localization/winmm_compat/panels_seed.json`（`panels/MenuPanel.json`）与 `rules.json` 中显式保留「插件作者：农科院葡萄猪」署名及共用声明。
-2. **路径二：独立源码修改版（`endless-sky-CN` CJK 引擎构建）**：通过 `source/MenuPanel.cpp` + `source/text/DisplayLabel.h` + `localization/zh_ui/display labels.txt`（`credits:` 前缀）在运行时本地化基础 `credits.txt` 滚动区（不含 `winmm.dll` 插件作者行），保持上游 `credits.txt` 原样零冲突。
+2. **路径二：独立源码修改版（`endless-sky-CN` CJK 引擎构建）**：通过 `source/MenuPanel.cpp` + `source/text/DisplayLabel.h` + `localization/zh_ui/display labels.txt`（`tip "credits: notice"`）在原版 `credits.txt` 前加载自有中文声明（不含 `winmm.dll` 插件作者行），保持上游 `credits.txt` 及原作者声明原样不动。
 
 | 资产类型 | 权威位置 | 版本管理方式 |
 |---|---|---|
