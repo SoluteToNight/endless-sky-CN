@@ -15,18 +15,26 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 
 #pragma once
 
+#include "../opengl.h"
+
+#include <ft2build.h>
+#include FT_FREETYPE_H
 
 
-// Metadata for a single rendered glyph in the texture atlas.
+
+// Metrics are cached even when a glyph is only measured. Its bitmap and
+// texture coordinates are filled only on first draw.
 class GlyphCache {
 public:
-	float uvRect[4] = {0.f, 0.f, 0.f, 0.f};
+	FT_Face face = nullptr;
+	FT_UInt index = 0;
 	float advance = 0.f;
+	bool isWhitespace = false;
+
+	GLuint texture = 0;
+	float uvRect[4] = {0.f, 0.f, 0.f, 0.f};
 	float bearingX = 0.f;
 	float bearingY = 0.f;
-	float width = 0.f;
-	float height = 0.f;
 	int bitmapW = 0;
 	int bitmapH = 0;
-	bool isWhitespace = false;
 };

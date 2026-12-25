@@ -15,7 +15,6 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 
 #include "TextureAtlas.h"
 
-#include <cstring>
 #include <vector>
 
 using namespace std;
@@ -25,7 +24,10 @@ using namespace std;
 TextureAtlas::TextureAtlas(int width, int height)
 	: atlasWidth(width), atlasHeight(height)
 {
+	vector<unsigned char> empty(static_cast<size_t>(atlasWidth) * atlasHeight, 0);
 	glGenTextures(1, &texture);
+	if(!texture)
+		return;
 	glBindTexture(GL_TEXTURE_2D, texture);
 
 	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
@@ -35,10 +37,16 @@ TextureAtlas::TextureAtlas(int width, int height)
 
 	// Use sized internal format GL_R8 so both desktop OpenGL 3.0+ and OpenGL ES 3.0
 	// accept the single-channel atlas, and zero-initialize so glyph padding stays clear.
-	vector<unsigned char> empty(static_cast<size_t>(atlasWidth) * atlasHeight, 0);
 	glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
 	glTexImage2D(GL_TEXTURE_2D, 0, GL_R8, atlasWidth, atlasHeight, 0,
 		GL_RED, GL_UNSIGNED_BYTE, empty.data());
+	// Only check on page creation. If allocation failed, do not cache glyphs
+	// against a texture without storage.
+	if(glGetError() != GL_NO_ERROR)
+	{
+		glDeleteTextures(1, &texture);
+		texture = 0;
+	}
 	glPixelStorei(GL_UNPACK_ALIGNMENT, 4);
 }
 
@@ -54,20 +62,22 @@ TextureAtlas::~TextureAtlas()
 
 bool TextureAtlas::Allocate(int width, int height, int *x, int *y)
 {
-	// Add 1px padding to prevent bilinear sampling bleed.
+	if(!texture || width <= 0 || height <= 0 || width > atlasWidth - 2 || height > atlasHeight - 2)
+		return false;
+
+	// Add 1px padding to prevent bilinear sampling bleed. A failed fit must
+	// not consume the current row: a smaller glyph may still fit there.
 	width += 2;
 	height += 2;
-
-	// Check if we need to start a new row.
 	if(currentX + width > atlasWidth)
 	{
+		if(currentY + rowHeight + height > atlasHeight)
+			return false;
 		currentX = 0;
 		currentY += rowHeight;
 		rowHeight = 0;
 	}
-
-	// Check if we have enough vertical space.
-	if(currentY + height > atlasHeight)
+	else if(currentY + height > atlasHeight)
 		return false;
 
 	*x = currentX + 1;

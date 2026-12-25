@@ -24,6 +24,8 @@ class TextureAtlas {
 public:
 	TextureAtlas(int width, int height);
 	~TextureAtlas();
+	TextureAtlas(const TextureAtlas &) = delete;
+	TextureAtlas &operator=(const TextureAtlas &) = delete;
 
 	// Allocate space for a glyph in the atlas.
 	// Returns false if there is not enough space.

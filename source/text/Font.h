@@ -23,6 +23,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include <ft2build.h>
 #include FT_FREETYPE_H
 
+#include <array>
 #include <filesystem>
 #include <functional>
 #include <string>
@@ -40,6 +41,32 @@ class Point;
 // font stack fallback for CJK characters.
 class Font {
 public:
+	// A batch for one font and color on the current render target. Runs keep
+	// their original positions and order; a texture page change submits the
+	// preceding glyphs before the next page is used.
+	class Batch {
+	public:
+		Batch(const Font &font, const Color &color) noexcept;
+		Batch(const Batch &) = delete;
+		Batch &operator=(const Batch &) = delete;
+
+		void Add(std::string_view text, const Point &point);
+		void Add(const DisplayText &text, const Point &point);
+		void Flush();
+
+	private:
+		void AddAliased(std::string_view text, double x, double y);
+		void AddAliased(const DisplayText &text, double x, double y);
+		void AppendGlyph(const GlyphCache &glyph, float x, float y, float yOffset = 0.f);
+
+		const Font &font;
+		std::array<GLfloat, 4> color;
+		std::vector<GLfloat> vertices;
+		GLuint texture = 0;
+
+		friend class Font;
+	};
+
 	Font() noexcept = default;
 
 	void Load(const std::vector<std::filesystem::path> &fontPaths, int size);
@@ -66,10 +93,13 @@ public:
 
 
 private:
-	const GlyphCache &GetGlyph(char32_t codepoint) const;
+	GlyphCache &GetGlyphMetrics(char32_t codepoint) const;
+	bool LoadGlyphBitmap(GlyphCache &glyph) const;
+	TextureAtlas *AllocateGlyph(int width, int height, int &x, int &y) const;
+	void DrawBatch(GLuint texture, const GLfloat *color, const std::vector<GLfloat> &vertices) const;
 	void SetUpShader();
 
-	int WidthRawString(const char *str, char after = ' ') const noexcept;
+	int WidthRawString(std::string_view str, char after = ' ') const;
 
 	std::string TruncateText(const DisplayText &text, int &width) const;
 	std::string TruncateBack(const std::string &str, int &width) const;
@@ -83,7 +113,8 @@ private:
 	const Shader *shader = nullptr;
 
 	std::vector<FT_Face> faces;
-	std::unique_ptr<TextureAtlas> atlas;
+	mutable std::vector<std::unique_ptr<TextureAtlas>> atlasPages;
+	mutable GLint maxAtlasSize = 0;
 	mutable std::unordered_map<char32_t, GlyphCache> cache;
 
 	int height = 0;
@@ -96,6 +127,5 @@ private:
 
 	int widthEllipses = 0;
 
-	static constexpr int ATLAS_WIDTH = 4096;
-	static constexpr int ATLAS_HEIGHT = 4096;
+	static constexpr int ATLAS_PAGE_SIZE = 1024;
 };
