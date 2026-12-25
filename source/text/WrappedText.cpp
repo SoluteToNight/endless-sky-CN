@@ -196,9 +196,12 @@ void WrappedText::Draw(const Point &topLeft, const Color &color) const
 	if(words.empty())
 		return;
 
+	Font::Batch batch(*font, color);
+	const string_view source(text);
+
 	if(truncate == Truncate::NONE)
 		for(const Word &w : words)
-			font->Draw(string(text.c_str() + w.Index(), w.Length()), w.Pos() + topLeft, color);
+			batch.Add(source.substr(w.Index(), w.Length()), w.Pos() + topLeft);
 	else
 	{
 		// Currently, we only apply truncation to a line if it contains a single word.
@@ -207,12 +210,13 @@ void WrappedText::Draw(const Point &topLeft, const Color &color) const
 		{
 			const Word &w = words[i];
 			if(h == w.y && (i != words.size() - 1 && w.y == words[i + 1].y))
-				font->Draw(string(text.c_str() + w.Index(), w.Length()), w.Pos() + topLeft, color);
+				batch.Add(source.substr(w.Index(), w.Length()), w.Pos() + topLeft);
 			else
-				font->Draw({string(text.c_str() + w.Index(), w.Length()), {wrapWidth, truncate}}, w.Pos() + topLeft, color);
+				batch.Add({string(source.substr(w.Index(), w.Length())), {wrapWidth, truncate}}, w.Pos() + topLeft);
 			h = w.y;
 		}
 	}
+	batch.Flush();
 }
 
 

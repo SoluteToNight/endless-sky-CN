@@ -26,10 +26,12 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "Truncate.h"
 #include "Utf8.h"
 
+#include FT_BITMAP_H
+#include FT_OUTLINE_H
+
 #include <algorithm>
 #include <cmath>
 #include <cstdlib>
-#include <cstring>
 
 using namespace std;
 
@@ -63,8 +65,6 @@ void Font::Load(const vector<filesystem::path> &fontPaths, int size)
 
 	int renderSize = size * renderScale;
 
-	atlas = make_unique<TextureAtlas>(ATLAS_WIDTH, ATLAS_HEIGHT);
-
 	for(const auto &path : fontPaths)
 	{
 		FT_Face face = nullptr;
@@ -84,11 +84,8 @@ void Font::Load(const vector<filesystem::path> &fontPaths, int size)
 
 	// Measure space width.
 	FT_UInt spaceIndex = FT_Get_Char_Index(primary, ' ');
-	if(spaceIndex)
-	{
-		FT_Load_Glyph(primary, spaceIndex, FT_LOAD_RENDER);
+	if(spaceIndex && !FT_Load_Glyph(primary, spaceIndex, FT_LOAD_DEFAULT))
 		space = (primary->glyph->advance.x >> 6) / renderScale;
-	}
 
 	widthEllipses = WidthRawString("...");
 	SetUpShader();
@@ -96,59 +93,116 @@ void Font::Load(const vector<filesystem::path> &fontPaths, int size)
 
 
 
-const GlyphCache &Font::GetGlyph(char32_t codepoint) const
+GlyphCache &Font::GetGlyphMetrics(char32_t codepoint) const
 {
-	static const GlyphCache empty;
+	auto [it, inserted] = cache.try_emplace(codepoint);
+	GlyphCache &glyph = it->second;
+	if(!inserted)
+		return glyph;
 
-	auto it = cache.find(codepoint);
-	if(it != cache.end())
-		return it->second;
-
-	// Try each face in the font stack.
-	for(auto &face : faces)
+	// Keep the same hinting and face fallback as rasterization, but do not
+	// produce a bitmap. Missing glyphs keep their previous zero advance.
+	for(FT_Face face : faces)
 	{
-		FT_UInt glyphIndex = FT_Get_Char_Index(face, codepoint);
-		if(!glyphIndex)
-			continue;
-
-		if(FT_Load_Glyph(face, glyphIndex, FT_LOAD_RENDER))
+		FT_UInt index = FT_Get_Char_Index(face, codepoint);
+		if(!index || FT_Load_Glyph(face, index, FT_LOAD_DEFAULT))
 			continue;
 
 		FT_GlyphSlot slot = face->glyph;
-
-		GlyphCache glyph;
+		glyph.face = face;
+		glyph.index = index;
 		glyph.advance = (slot->advance.x >> 6) / renderScale;
-		glyph.bearingX = slot->bitmap_left / renderScale;
-		glyph.bearingY = slot->bitmap_top / renderScale;
-		glyph.width = slot->bitmap.width / renderScale;
-		glyph.height = slot->bitmap.rows / renderScale;
-		glyph.bitmapW = slot->bitmap.width;
-		glyph.bitmapH = slot->bitmap.rows;
-		glyph.isWhitespace = (slot->bitmap.width == 0 || slot->bitmap.rows == 0);
-
-		if(!glyph.isWhitespace && atlas)
+		if(slot->format == FT_GLYPH_FORMAT_BITMAP)
+			glyph.isWhitespace = !slot->bitmap.width || !slot->bitmap.rows;
+		else if(slot->format == FT_GLYPH_FORMAT_OUTLINE)
 		{
-			int ax = 0, ay = 0;
-			if(atlas->Allocate(glyph.bitmapW, glyph.bitmapH, &ax, &ay))
-			{
-				atlas->Upload(ax, ay, glyph.bitmapW, glyph.bitmapH, slot->bitmap.buffer);
-
-				float u0 = static_cast<float>(ax) / atlas->Width();
-				float v0 = static_cast<float>(ay) / atlas->Height();
-				float u1 = static_cast<float>(ax + glyph.bitmapW) / atlas->Width();
-				float v1 = static_cast<float>(ay + glyph.bitmapH) / atlas->Height();
-				glyph.uvRect[0] = u0;
-				glyph.uvRect[1] = v0;
-				glyph.uvRect[2] = u1;
-				glyph.uvRect[3] = v1;
-			}
+			// The normal renderer rounds the hinted outline bounds out to
+			// whole pixels. Preserve the legacy behavior for empty bitmaps.
+			FT_BBox box;
+			FT_Outline_Get_CBox(&slot->outline, &box);
+			glyph.isWhitespace = (box.xMin >> 6) == ((box.xMax + 63) >> 6)
+				|| (box.yMin >> 6) == ((box.yMax + 63) >> 6);
 		}
-
-		cache[codepoint] = glyph;
-		return cache[codepoint];
+		break;
 	}
 
-	return empty;
+	return glyph;
+}
+
+
+
+TextureAtlas *Font::AllocateGlyph(int width, int height, int &x, int &y) const
+{
+	if(!maxAtlasSize)
+		glGetIntegerv(GL_MAX_TEXTURE_SIZE, &maxAtlasSize);
+	if(width > maxAtlasSize - 2 || height > maxAtlasSize - 2)
+		return nullptr;
+
+	for(auto it = atlasPages.rbegin(); it != atlasPages.rend(); ++it)
+		if((*it)->Allocate(width, height, &x, &y))
+			return it->get();
+
+	const int pageSize = min(ATLAS_PAGE_SIZE, maxAtlasSize);
+	auto page = make_unique<TextureAtlas>(max(pageSize, width + 2), max(pageSize, height + 2));
+	if(!page->Allocate(width, height, &x, &y))
+		return nullptr;
+
+	atlasPages.push_back(std::move(page));
+	return atlasPages.back().get();
+}
+
+
+
+bool Font::LoadGlyphBitmap(GlyphCache &glyph) const
+{
+	if(glyph.texture)
+		return true;
+	if(!glyph.face || glyph.isWhitespace || FT_Load_Glyph(glyph.face, glyph.index, FT_LOAD_RENDER))
+		return false;
+
+	FT_GlyphSlot slot = glyph.face->glyph;
+	const FT_Bitmap &bitmap = slot->bitmap;
+	if(!bitmap.width || !bitmap.rows || !bitmap.buffer)
+		return false;
+
+	// The bundled fonts produce tightly packed gray bitmaps. Normalize
+	// other bitmap formats or row strides from a plugin font before upload.
+	struct ConvertedBitmap {
+		FT_Bitmap bitmap{};
+		~ConvertedBitmap()
+		{
+			if(bitmap.buffer)
+				FT_Bitmap_Done(ftLibrary, &bitmap);
+		}
+	} converted;
+	const unsigned char *pixels = bitmap.buffer;
+	if(bitmap.pixel_mode != FT_PIXEL_MODE_GRAY || bitmap.pitch != static_cast<int>(bitmap.width)
+		|| bitmap.num_grays != 256)
+	{
+		if(FT_Bitmap_Convert(ftLibrary, &bitmap, &converted.bitmap, 1))
+			return false;
+		if(converted.bitmap.num_grays > 1 && converted.bitmap.num_grays < 256)
+			for(size_t i = 0, size = static_cast<size_t>(bitmap.width) * bitmap.rows; i < size; ++i)
+				converted.bitmap.buffer[i] = converted.bitmap.buffer[i] * 255 / (converted.bitmap.num_grays - 1);
+		pixels = converted.bitmap.buffer;
+	}
+
+	int x = 0, y = 0;
+	TextureAtlas *page = AllocateGlyph(bitmap.width, bitmap.rows, x, y);
+	if(!page)
+		return false;
+
+	page->Upload(x, y, bitmap.width, bitmap.rows, pixels);
+	glyph.texture = page->Texture();
+	glyph.bearingX = slot->bitmap_left / renderScale;
+	glyph.bearingY = slot->bitmap_top / renderScale;
+	glyph.bitmapW = bitmap.width;
+	glyph.bitmapH = bitmap.rows;
+	glyph.uvRect[0] = static_cast<float>(x) / page->Width();
+	glyph.uvRect[1] = static_cast<float>(y) / page->Height();
+	glyph.uvRect[2] = static_cast<float>(x + glyph.bitmapW) / page->Width();
+	glyph.uvRect[3] = static_cast<float>(y + glyph.bitmapH) / page->Height();
+	return true;
 }
 
 
@@ -199,17 +253,32 @@ void Font::SetUpShader()
 
 
 
-void Font::Draw(const DisplayText &text, const Point &point, const Color &color) const
+Font::Batch::Batch(const Font &font, const Color &color) noexcept
+	: font(font)
 {
-	DrawAliased(text, round(point.X()), round(point.Y()), color);
+	copy_n(color.Get(), this->color.size(), this->color.begin());
 }
 
 
 
-void Font::DrawAliased(const DisplayText &text, double x, double y, const Color &color) const
+void Font::Batch::Add(string_view text, const Point &point)
+{
+	AddAliased(text, round(point.X()), round(point.Y()));
+}
+
+
+
+void Font::Batch::Add(const DisplayText &text, const Point &point)
+{
+	AddAliased(text, round(point.X()), round(point.Y()));
+}
+
+
+
+void Font::Batch::AddAliased(const DisplayText &text, double x, double y)
 {
 	int width = -1;
-	const string truncText = TruncateText(text, width);
+	const string truncText = font.TruncateText(text, width);
 	const auto &layout = text.GetLayout();
 	if(width >= 0)
 	{
@@ -218,51 +287,16 @@ void Font::DrawAliased(const DisplayText &text, double x, double y, const Color 
 		else if(layout.align == Alignment::RIGHT)
 			x += layout.width - width;
 	}
-	DrawAliased(truncText, x, y, color);
+	AddAliased(truncText, x, y);
 }
 
 
 
-void Font::Draw(const string &str, const Point &point, const Color &color) const
+void Font::Batch::AddAliased(string_view str, double x, double y)
 {
-	DrawAliased(str, round(point.X()), round(point.Y()), color);
-}
-
-
-
-void Font::DrawAliased(const string &str, double x, double y, const Color &color) const
-{
-	if(!shader || faces.empty())
+	if(!font.shader || font.faces.empty())
 		return;
 
-	glUseProgram(shader->Object());
-	glBindTexture(GL_TEXTURE_2D, atlas->Texture());
-	if(OpenGL::HasVaoSupport())
-		glBindVertexArray(vao);
-	else
-	{
-		glBindBuffer(GL_ARRAY_BUFFER, vbo);
-		constexpr auto stride = 4 * sizeof(GLfloat);
-		glEnableVertexAttribArray(vertI);
-		glVertexAttribPointer(vertI, 2, GL_FLOAT, GL_FALSE, stride, nullptr);
-		glEnableVertexAttribArray(texCoordI);
-		glVertexAttribPointer(texCoordI, 2, GL_FLOAT, GL_FALSE,
-			stride, reinterpret_cast<const GLvoid *>(2 * sizeof(GLfloat)));
-	}
-
-	glUniform4fv(colorI, 1, color.Get());
-
-	if(Screen::Width() != screenWidth || Screen::Height() != screenHeight)
-	{
-		screenWidth = Screen::Width();
-		screenHeight = Screen::Height();
-		scale[0] = 2.f / screenWidth;
-		scale[1] = -2.f / screenHeight;
-	}
-	glUniform2fv(scaleI, 1, scale);
-
-	// Build vertex data for all glyphs.
-	vector<GLfloat> vertices;
 	float textX = static_cast<float>(x - 1.);
 	float textY = static_cast<float>(y);
 	bool underlineChar = false;
@@ -284,63 +318,25 @@ void Font::DrawAliased(const string &str, double x, double y, const Color &color
 		if(c == '\r' || c == '\n')
 			continue;
 
-		const GlyphCache &glyph = GetGlyph(c);
+		GlyphCache &glyph = font.GetGlyphMetrics(c);
 		if(glyph.isWhitespace)
 		{
-			textX += space;
+			textX += font.space;
 			continue;
 		}
 
-		float gx = textX + glyph.bearingX;
-		float gy = textY + ascender - glyph.bearingY;
-		float gw = static_cast<float>(glyph.bitmapW) / renderScale;
-		float gh = static_cast<float>(glyph.bitmapH) / renderScale;
+		if(font.LoadGlyphBitmap(glyph))
+			AppendGlyph(glyph, textX, textY);
 
-		float u0 = glyph.uvRect[0];
-		float v0 = glyph.uvRect[1];
-		float u1 = glyph.uvRect[2];
-		float v1 = glyph.uvRect[3];
-
-		// Two triangles per glyph.
-		vertices.insert(vertices.end(), {gx, gy, u0, v0});
-		vertices.insert(vertices.end(), {gx, gy + gh, u0, v1});
-		vertices.insert(vertices.end(), {gx + gw, gy, u1, v0});
-		vertices.insert(vertices.end(), {gx + gw, gy, u1, v0});
-		vertices.insert(vertices.end(), {gx, gy + gh, u0, v1});
-		vertices.insert(vertices.end(), {gx + gw, gy + gh, u1, v1});
-
-		// Draw underline if needed.
 		if(underlineChar)
 		{
-			const GlyphCache &usGlyph = GetGlyph('_');
-			if(!usGlyph.isWhitespace)
+			GlyphCache &usGlyph = font.GetGlyphMetrics('_');
+			if(font.LoadGlyphBitmap(usGlyph))
 			{
-				float ux = textX + usGlyph.bearingX;
-				float uy = textY + ascender - usGlyph.bearingY;
-				float uw = static_cast<float>(usGlyph.bitmapW) / renderScale;
-				float uh = static_cast<float>(usGlyph.bitmapH) / renderScale;
-
-				float uu0 = usGlyph.uvRect[0];
-				float uv0 = usGlyph.uvRect[1];
-				float uu1 = usGlyph.uvRect[2];
-				float uv1 = usGlyph.uvRect[3];
-
-				vertices.insert(vertices.end(), {ux, uy, uu0, uv0});
-				vertices.insert(vertices.end(), {ux, uy + uh, uu0, uv1});
-				vertices.insert(vertices.end(), {ux + uw, uy, uu1, uv0});
-				vertices.insert(vertices.end(), {ux + uw, uy, uu1, uv0});
-				vertices.insert(vertices.end(), {ux, uy + uh, uu0, uv1});
-				vertices.insert(vertices.end(), {ux + uw, uy + uh, uu1, uv1});
-
+				AppendGlyph(usGlyph, textX, textY);
 				if(doubleUnderlineChar)
 				{
-					float dy = uy + UNDERLINE_OFFSET;
-					vertices.insert(vertices.end(), {ux, dy, uu0, uv0});
-					vertices.insert(vertices.end(), {ux, dy + uh, uu0, uv1});
-					vertices.insert(vertices.end(), {ux + uw, dy, uu1, uv0});
-					vertices.insert(vertices.end(), {ux + uw, dy, uu1, uv0});
-					vertices.insert(vertices.end(), {ux, dy + uh, uu0, uv1});
-					vertices.insert(vertices.end(), {ux + uw, dy + uh, uu1, uv1});
+					AppendGlyph(usGlyph, textX, textY, UNDERLINE_OFFSET);
 					doubleUnderlineChar = false;
 				}
 			}
@@ -349,28 +345,110 @@ void Font::DrawAliased(const string &str, double x, double y, const Color &color
 
 		textX += glyph.advance;
 	}
+}
 
-	// Upload and draw.
-	if(!vertices.empty())
+
+
+void Font::Batch::AppendGlyph(const GlyphCache &glyph, float x, float y, float yOffset)
+{
+	if(texture != glyph.texture)
 	{
-		glBindBuffer(GL_ARRAY_BUFFER, vbo);
-		glBufferData(GL_ARRAY_BUFFER, vertices.size() * sizeof(GLfloat),
-			vertices.data(), GL_STREAM_DRAW);
-
-		if(!OpenGL::HasVaoSupport())
-		{
-			constexpr auto stride = 4 * sizeof(GLfloat);
-			glEnableVertexAttribArray(vertI);
-			glVertexAttribPointer(vertI, 2, GL_FLOAT, GL_FALSE, stride, nullptr);
-			glEnableVertexAttribArray(texCoordI);
-			glVertexAttribPointer(texCoordI, 2, GL_FLOAT, GL_FALSE,
-				stride, reinterpret_cast<const GLvoid *>(2 * sizeof(GLfloat)));
-		}
-
-		glDrawArrays(GL_TRIANGLES, 0, vertices.size() / 4);
+		Flush();
+		texture = glyph.texture;
 	}
 
-	if(OpenGL::HasVaoSupport())
+	const float gx = x + glyph.bearingX;
+	const float gy = (y + font.ascender - glyph.bearingY) + yOffset;
+	const float gw = static_cast<float>(glyph.bitmapW) / font.renderScale;
+	const float gh = static_cast<float>(glyph.bitmapH) / font.renderScale;
+	const auto &[u0, v0, u1, v1] = glyph.uvRect;
+	vertices.insert(vertices.end(), {
+		gx, gy, u0, v0,
+		gx, gy + gh, u0, v1,
+		gx + gw, gy, u1, v0,
+		gx + gw, gy, u1, v0,
+		gx, gy + gh, u0, v1,
+		gx + gw, gy + gh, u1, v1
+	});
+}
+
+
+
+void Font::Batch::Flush()
+{
+	if(vertices.empty())
+		return;
+	font.DrawBatch(texture, color.data(), vertices);
+	vertices.clear();
+}
+
+
+
+void Font::Draw(const DisplayText &text, const Point &point, const Color &color) const
+{
+	DrawAliased(text, round(point.X()), round(point.Y()), color);
+}
+
+
+
+void Font::DrawAliased(const DisplayText &text, double x, double y, const Color &color) const
+{
+	Batch batch(*this, color);
+	batch.AddAliased(text, x, y);
+	batch.Flush();
+}
+
+
+
+void Font::Draw(const string &str, const Point &point, const Color &color) const
+{
+	DrawAliased(str, round(point.X()), round(point.Y()), color);
+}
+
+
+
+void Font::DrawAliased(const string &str, double x, double y, const Color &color) const
+{
+	Batch batch(*this, color);
+	batch.AddAliased(str, x, y);
+	batch.Flush();
+}
+
+
+
+void Font::DrawBatch(GLuint texture, const GLfloat *color, const vector<GLfloat> &vertices) const
+{
+	glUseProgram(shader->Object());
+	glBindTexture(GL_TEXTURE_2D, texture);
+	const bool useVao = OpenGL::HasVaoSupport();
+	if(useVao)
+		glBindVertexArray(vao);
+	glUniform4fv(colorI, 1, color);
+
+	if(Screen::Width() != screenWidth || Screen::Height() != screenHeight)
+	{
+		screenWidth = Screen::Width();
+		screenHeight = Screen::Height();
+		scale[0] = 2.f / screenWidth;
+		scale[1] = -2.f / screenHeight;
+	}
+	glUniform2fv(scaleI, 1, scale);
+
+	glBindBuffer(GL_ARRAY_BUFFER, vbo);
+	glBufferData(GL_ARRAY_BUFFER, vertices.size() * sizeof(GLfloat), vertices.data(), GL_STREAM_DRAW);
+	if(!useVao)
+	{
+		constexpr auto stride = 4 * sizeof(GLfloat);
+		glEnableVertexAttribArray(vertI);
+		glVertexAttribPointer(vertI, 2, GL_FLOAT, GL_FALSE, stride, nullptr);
+		glEnableVertexAttribArray(texCoordI);
+		glVertexAttribPointer(texCoordI, 2, GL_FLOAT, GL_FALSE, stride,
+			reinterpret_cast<const GLvoid *>(2 * sizeof(GLfloat)));
+	}
+
+	glDrawArrays(GL_TRIANGLES, 0, vertices.size() / 4);
+
+	if(useVao)
 		glBindVertexArray(0);
 	else
 	{
@@ -385,15 +463,14 @@ void Font::DrawAliased(const string &str, double x, double y, const Color &color
 
 int Font::Width(const string &str, char after) const
 {
-	return WidthRawString(str.c_str(), after);
+	return WidthRawString(str, after);
 }
 
 
 
 int Font::Width(const char *str, size_t length, char after) const
 {
-	string substr(str, length);
-	return WidthRawString(substr.c_str(), after);
+	return WidthRawString(string_view(str, length), after);
 }
 
 
@@ -428,11 +505,12 @@ void Font::ShowUnderlines(bool show) noexcept
 
 
 
-int Font::WidthRawString(const char *str, char after) const noexcept
+int Font::WidthRawString(string_view str, char after) const
 {
 	int width = 0;
 	size_t pos = 0;
-	string_view sv(str);
+	// Preserve the old C-string width behavior for embedded NULs.
+	const string_view sv = str.substr(0, str.find('\0'));
 
 	while(pos < sv.length())
 	{
@@ -443,7 +521,7 @@ int Font::WidthRawString(const char *str, char after) const noexcept
 		if(c == '\r' || c == '\n')
 			continue;
 
-		const GlyphCache &glyph = GetGlyph(c);
+		const GlyphCache &glyph = GetGlyphMetrics(c);
 		if(glyph.isWhitespace)
 			width += space;
 		else
@@ -454,7 +532,7 @@ int Font::WidthRawString(const char *str, char after) const noexcept
 	if(after && after != ' ')
 	{
 		char32_t afterC = static_cast<unsigned char>(after);
-		const GlyphCache &afterGlyph = GetGlyph(afterC);
+		const GlyphCache &afterGlyph = GetGlyphMetrics(afterC);
 		if(!afterGlyph.isWhitespace)
 			width += afterGlyph.advance;
 	}
